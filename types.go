@@ -53,6 +53,7 @@ const (
 	PlanFree   PlanSlug = "free"
 	PlanPro    PlanSlug = "pro"
 	PlanStudio PlanSlug = "studio"
+	PlanMax    PlanSlug = "max"
 )
 
 // JobType names a job type, such as JobTypeFfmpeg. The constants in this
