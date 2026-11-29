@@ -4840,6 +4840,7 @@ var (
 	ffmpegParamsFieldCommand = big.NewInt(1 << 0)
 	ffmpegParamsFieldTimeout = big.NewInt(1 << 1)
 	ffmpegParamsFieldCompute = big.NewInt(1 << 2)
+	ffmpegParamsFieldGpu     = big.NewInt(1 << 3)
 )
 
 // Params of the ffmpeg job.
@@ -4848,8 +4849,10 @@ type FfmpegParams struct {
 	Command string `json:"command" url:"command"`
 	// Max execution time in seconds (defaults to your plan's max job timeout)
 	Timeout *int `json:"timeout,omitempty" url:"timeout,omitempty"`
-	// Hardware target: auto (detect from command), cpu, or gpu (NVENC, Pro and Studio plans)
+	// Hardware target: auto (detect from command), cpu, or gpu (NVENC, paid plans)
 	Compute *FfmpegParamsCompute `json:"compute,omitempty" url:"compute,omitempty"`
+	// GPU card to start on: l4, l40s, rtx-pro-6000. The job runs on this card when one is free, and on another card when none is. Which cards you can name depends on your plan (limits.gpuCards on GET /account). Omit it to run on the first card that is free, smallest first. A job is billed for the card it ran on
+	Gpu *FfmpegParamsGpu `json:"gpu,omitempty" url:"gpu,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4877,6 +4880,13 @@ func (f *FfmpegParams) GetCompute() *FfmpegParamsCompute {
 		return nil
 	}
 	return f.Compute
+}
+
+func (f *FfmpegParams) GetGpu() *FfmpegParamsGpu {
+	if f == nil {
+		return nil
+	}
+	return f.Gpu
 }
 
 func (f *FfmpegParams) GetExtraProperties() map[string]interface{} {
@@ -4914,6 +4924,13 @@ func (f *FfmpegParams) SetTimeout(timeout *int) {
 func (f *FfmpegParams) SetCompute(compute *FfmpegParamsCompute) {
 	f.Compute = compute
 	f.require(ffmpegParamsFieldCompute)
+}
+
+// SetGpu sets the Gpu field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FfmpegParams) SetGpu(gpu *FfmpegParamsGpu) {
+	f.Gpu = gpu
+	f.require(ffmpegParamsFieldGpu)
 }
 
 func (f *FfmpegParams) UnmarshalJSON(data []byte) error {
@@ -4958,7 +4975,7 @@ func (f *FfmpegParams) String() string {
 	return fmt.Sprintf("%#v", f)
 }
 
-// Hardware target: auto (detect from command), cpu, or gpu (NVENC, Pro and Studio plans)
+// Hardware target: auto (detect from command), cpu, or gpu (NVENC, paid plans)
 type FfmpegParamsCompute string
 
 const (
@@ -4981,6 +4998,32 @@ func NewFfmpegParamsComputeFromString(s string) (FfmpegParamsCompute, error) {
 }
 
 func (f FfmpegParamsCompute) Ptr() *FfmpegParamsCompute {
+	return &f
+}
+
+// GPU card to start on: l4, l40s, rtx-pro-6000. The job runs on this card when one is free, and on another card when none is. Which cards you can name depends on your plan (limits.gpuCards on GET /account). Omit it to run on the first card that is free, smallest first. A job is billed for the card it ran on
+type FfmpegParamsGpu string
+
+const (
+	FfmpegParamsGpuL4         FfmpegParamsGpu = "l4"
+	FfmpegParamsGpuL40S       FfmpegParamsGpu = "l40s"
+	FfmpegParamsGpuRtxPro6000 FfmpegParamsGpu = "rtx-pro-6000"
+)
+
+func NewFfmpegParamsGpuFromString(s string) (FfmpegParamsGpu, error) {
+	switch s {
+	case "l4":
+		return FfmpegParamsGpuL4, nil
+	case "l40s":
+		return FfmpegParamsGpuL40S, nil
+	case "rtx-pro-6000":
+		return FfmpegParamsGpuRtxPro6000, nil
+	}
+	var t FfmpegParamsGpu
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FfmpegParamsGpu) Ptr() *FfmpegParamsGpu {
 	return &f
 }
 
@@ -19437,12 +19480,18 @@ var (
 	listJobsResponseMetaFieldTotal = big.NewInt(1 << 0)
 	listJobsResponseMetaFieldPage  = big.NewInt(1 << 1)
 	listJobsResponseMetaFieldLimit = big.NewInt(1 << 2)
+	listJobsResponseMetaFieldPages = big.NewInt(1 << 3)
 )
 
 type ListJobsResponseMeta struct {
+	// Total number of items
 	Total int `json:"total" url:"total"`
-	Page  int `json:"page" url:"page"`
+	// Current page number (1-indexed)
+	Page int `json:"page" url:"page"`
+	// Items per page
 	Limit int `json:"limit" url:"limit"`
+	// Total number of pages
+	Pages int `json:"pages" url:"pages"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -19470,6 +19519,13 @@ func (l *ListJobsResponseMeta) GetLimit() int {
 		return 0
 	}
 	return l.Limit
+}
+
+func (l *ListJobsResponseMeta) GetPages() int {
+	if l == nil {
+		return 0
+	}
+	return l.Pages
 }
 
 func (l *ListJobsResponseMeta) GetExtraProperties() map[string]interface{} {
@@ -19507,6 +19563,13 @@ func (l *ListJobsResponseMeta) SetPage(page int) {
 func (l *ListJobsResponseMeta) SetLimit(limit int) {
 	l.Limit = limit
 	l.require(listJobsResponseMetaFieldLimit)
+}
+
+// SetPages sets the Pages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListJobsResponseMeta) SetPages(pages int) {
+	l.Pages = pages
+	l.require(listJobsResponseMetaFieldPages)
 }
 
 func (l *ListJobsResponseMeta) UnmarshalJSON(data []byte) error {

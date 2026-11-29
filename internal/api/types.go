@@ -560,6 +560,2118 @@ func (a *APIKeyDisabledBy) String() string {
 }
 
 var (
+	assetUploadDeduplicatedFieldStatus = big.NewInt(1 << 0)
+	assetUploadDeduplicatedFieldData   = big.NewInt(1 << 1)
+)
+
+type AssetUploadDeduplicated struct {
+	Status AssetUploadDeduplicatedStatus `json:"status" url:"status"`
+	Data   *AssetUploadDeduplicatedData  `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadDeduplicated) GetStatus() AssetUploadDeduplicatedStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AssetUploadDeduplicated) GetData() *AssetUploadDeduplicatedData {
+	if a == nil {
+		return nil
+	}
+	return a.Data
+}
+
+func (a *AssetUploadDeduplicated) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadDeduplicated) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicated) SetStatus(status AssetUploadDeduplicatedStatus) {
+	a.Status = status
+	a.require(assetUploadDeduplicatedFieldStatus)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicated) SetData(data *AssetUploadDeduplicatedData) {
+	a.Data = data
+	a.require(assetUploadDeduplicatedFieldData)
+}
+
+func (a *AssetUploadDeduplicated) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadDeduplicated
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadDeduplicated(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadDeduplicated) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadDeduplicated
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadDeduplicated) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	assetUploadDeduplicatedDataFieldID           = big.NewInt(1 << 0)
+	assetUploadDeduplicatedDataFieldURL          = big.NewInt(1 << 1)
+	assetUploadDeduplicatedDataFieldOrgID        = big.NewInt(1 << 2)
+	assetUploadDeduplicatedDataFieldCreatedBy    = big.NewInt(1 << 3)
+	assetUploadDeduplicatedDataFieldLifecycle    = big.NewInt(1 << 4)
+	assetUploadDeduplicatedDataFieldStatus       = big.NewInt(1 << 5)
+	assetUploadDeduplicatedDataFieldSource       = big.NewInt(1 << 6)
+	assetUploadDeduplicatedDataFieldKind         = big.NewInt(1 << 7)
+	assetUploadDeduplicatedDataFieldScope        = big.NewInt(1 << 8)
+	assetUploadDeduplicatedDataFieldRegion       = big.NewInt(1 << 9)
+	assetUploadDeduplicatedDataFieldEtag         = big.NewInt(1 << 10)
+	assetUploadDeduplicatedDataFieldChecksum     = big.NewInt(1 << 11)
+	assetUploadDeduplicatedDataFieldDeclaredSize = big.NewInt(1 << 12)
+	assetUploadDeduplicatedDataFieldSizeBytes    = big.NewInt(1 << 13)
+	assetUploadDeduplicatedDataFieldContentType  = big.NewInt(1 << 14)
+	assetUploadDeduplicatedDataFieldMediaType    = big.NewInt(1 << 15)
+	assetUploadDeduplicatedDataFieldFilename     = big.NewInt(1 << 16)
+	assetUploadDeduplicatedDataFieldExpiresAt    = big.NewInt(1 << 17)
+	assetUploadDeduplicatedDataFieldMetadata     = big.NewInt(1 << 18)
+	assetUploadDeduplicatedDataFieldCreatedAt    = big.NewInt(1 << 19)
+	assetUploadDeduplicatedDataFieldUpdatedAt    = big.NewInt(1 << 20)
+)
+
+// assetUploadDeduplicatedDataNullableFields maps the wire names of AssetUploadDeduplicatedData's nullable fields (required or optional) to their field bits.
+var assetUploadDeduplicatedDataNullableFields = map[string]*big.Int{
+	"createdBy":    assetUploadDeduplicatedDataFieldCreatedBy,
+	"etag":         assetUploadDeduplicatedDataFieldEtag,
+	"checksum":     assetUploadDeduplicatedDataFieldChecksum,
+	"declaredSize": assetUploadDeduplicatedDataFieldDeclaredSize,
+	"sizeBytes":    assetUploadDeduplicatedDataFieldSizeBytes,
+	"contentType":  assetUploadDeduplicatedDataFieldContentType,
+	"mediaType":    assetUploadDeduplicatedDataFieldMediaType,
+	"filename":     assetUploadDeduplicatedDataFieldFilename,
+	"expiresAt":    assetUploadDeduplicatedDataFieldExpiresAt,
+	"metadata":     assetUploadDeduplicatedDataFieldMetadata,
+}
+
+type AssetUploadDeduplicatedData struct {
+	// Asset ID (e.g., asset_abc123def456)
+	ID string `json:"id" url:"id"`
+	// Stable content URL — pass this as a job input; resolves to a presigned GET at dispatch
+	URL string `json:"url" url:"url"`
+	// Organization ID that owns this asset
+	OrgID string `json:"orgId" url:"orgId"`
+	// User ID that created the asset
+	CreatedBy *string `json:"createdBy,omitempty" url:"createdBy,omitempty"`
+	// ephemeral | persisted
+	Lifecycle string `json:"lifecycle" url:"lifecycle"`
+	// pending | uploading | ready | failed | expired
+	Status string `json:"status" url:"status"`
+	// upload | url | job_output
+	Source string `json:"source" url:"source"`
+	// media | psd_template | font | other
+	Kind string `json:"kind" url:"kind"`
+	// org | system
+	Scope string `json:"scope" url:"scope"`
+	// auto | eu
+	Region string `json:"region" url:"region"`
+	// R2 etag recorded at finalize
+	Etag *string `json:"etag,omitempty" url:"etag,omitempty"`
+	// Client-declared sha256
+	Checksum *string `json:"checksum,omitempty" url:"checksum,omitempty"`
+	// Client-declared size at init
+	DeclaredSize *int `json:"declaredSize,omitempty" url:"declaredSize,omitempty"`
+	// Measured size at finalize
+	SizeBytes *int `json:"sizeBytes,omitempty" url:"sizeBytes,omitempty"`
+	// MIME content type
+	ContentType *string `json:"contentType,omitempty" url:"contentType,omitempty"`
+	// video | image | audio | font | other
+	MediaType *string `json:"mediaType,omitempty" url:"mediaType,omitempty"`
+	// Sanitized display filename
+	Filename *string `json:"filename,omitempty" url:"filename,omitempty"`
+	// Ephemeral TTL (Unix ms)
+	ExpiresAt *int `json:"expiresAt,omitempty" url:"expiresAt,omitempty"`
+	// JSON probe results
+	Metadata *string `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Creation timestamp (Unix ms)
+	CreatedAt int `json:"createdAt" url:"createdAt"`
+	// Last update timestamp (Unix ms)
+	UpdatedAt int `json:"updatedAt" url:"updatedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadDeduplicatedData) GetID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ID
+}
+
+func (a *AssetUploadDeduplicatedData) GetURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.URL
+}
+
+func (a *AssetUploadDeduplicatedData) GetOrgID() string {
+	if a == nil {
+		return ""
+	}
+	return a.OrgID
+}
+
+func (a *AssetUploadDeduplicatedData) GetCreatedBy() *string {
+	if a == nil {
+		return nil
+	}
+	return a.CreatedBy
+}
+
+func (a *AssetUploadDeduplicatedData) GetLifecycle() string {
+	if a == nil {
+		return ""
+	}
+	return a.Lifecycle
+}
+
+func (a *AssetUploadDeduplicatedData) GetStatus() string {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AssetUploadDeduplicatedData) GetSource() string {
+	if a == nil {
+		return ""
+	}
+	return a.Source
+}
+
+func (a *AssetUploadDeduplicatedData) GetKind() string {
+	if a == nil {
+		return ""
+	}
+	return a.Kind
+}
+
+func (a *AssetUploadDeduplicatedData) GetScope() string {
+	if a == nil {
+		return ""
+	}
+	return a.Scope
+}
+
+func (a *AssetUploadDeduplicatedData) GetRegion() string {
+	if a == nil {
+		return ""
+	}
+	return a.Region
+}
+
+func (a *AssetUploadDeduplicatedData) GetEtag() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Etag
+}
+
+func (a *AssetUploadDeduplicatedData) GetChecksum() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Checksum
+}
+
+func (a *AssetUploadDeduplicatedData) GetDeclaredSize() *int {
+	if a == nil {
+		return nil
+	}
+	return a.DeclaredSize
+}
+
+func (a *AssetUploadDeduplicatedData) GetSizeBytes() *int {
+	if a == nil {
+		return nil
+	}
+	return a.SizeBytes
+}
+
+func (a *AssetUploadDeduplicatedData) GetContentType() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ContentType
+}
+
+func (a *AssetUploadDeduplicatedData) GetMediaType() *string {
+	if a == nil {
+		return nil
+	}
+	return a.MediaType
+}
+
+func (a *AssetUploadDeduplicatedData) GetFilename() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Filename
+}
+
+func (a *AssetUploadDeduplicatedData) GetExpiresAt() *int {
+	if a == nil {
+		return nil
+	}
+	return a.ExpiresAt
+}
+
+func (a *AssetUploadDeduplicatedData) GetMetadata() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Metadata
+}
+
+func (a *AssetUploadDeduplicatedData) GetCreatedAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.CreatedAt
+}
+
+func (a *AssetUploadDeduplicatedData) GetUpdatedAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.UpdatedAt
+}
+
+func (a *AssetUploadDeduplicatedData) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadDeduplicatedData) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetID(id string) {
+	a.ID = id
+	a.require(assetUploadDeduplicatedDataFieldID)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetURL(url string) {
+	a.URL = url
+	a.require(assetUploadDeduplicatedDataFieldURL)
+}
+
+// SetOrgID sets the OrgID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetOrgID(orgID string) {
+	a.OrgID = orgID
+	a.require(assetUploadDeduplicatedDataFieldOrgID)
+}
+
+// SetCreatedBy sets the CreatedBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetCreatedBy(createdBy *string) {
+	a.CreatedBy = createdBy
+	a.require(assetUploadDeduplicatedDataFieldCreatedBy)
+}
+
+// SetLifecycle sets the Lifecycle field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetLifecycle(lifecycle string) {
+	a.Lifecycle = lifecycle
+	a.require(assetUploadDeduplicatedDataFieldLifecycle)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetStatus(status string) {
+	a.Status = status
+	a.require(assetUploadDeduplicatedDataFieldStatus)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetSource(source string) {
+	a.Source = source
+	a.require(assetUploadDeduplicatedDataFieldSource)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetKind(kind string) {
+	a.Kind = kind
+	a.require(assetUploadDeduplicatedDataFieldKind)
+}
+
+// SetScope sets the Scope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetScope(scope string) {
+	a.Scope = scope
+	a.require(assetUploadDeduplicatedDataFieldScope)
+}
+
+// SetRegion sets the Region field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetRegion(region string) {
+	a.Region = region
+	a.require(assetUploadDeduplicatedDataFieldRegion)
+}
+
+// SetEtag sets the Etag field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetEtag(etag *string) {
+	a.Etag = etag
+	a.require(assetUploadDeduplicatedDataFieldEtag)
+}
+
+// SetChecksum sets the Checksum field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetChecksum(checksum *string) {
+	a.Checksum = checksum
+	a.require(assetUploadDeduplicatedDataFieldChecksum)
+}
+
+// SetDeclaredSize sets the DeclaredSize field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetDeclaredSize(declaredSize *int) {
+	a.DeclaredSize = declaredSize
+	a.require(assetUploadDeduplicatedDataFieldDeclaredSize)
+}
+
+// SetSizeBytes sets the SizeBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetSizeBytes(sizeBytes *int) {
+	a.SizeBytes = sizeBytes
+	a.require(assetUploadDeduplicatedDataFieldSizeBytes)
+}
+
+// SetContentType sets the ContentType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetContentType(contentType *string) {
+	a.ContentType = contentType
+	a.require(assetUploadDeduplicatedDataFieldContentType)
+}
+
+// SetMediaType sets the MediaType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetMediaType(mediaType *string) {
+	a.MediaType = mediaType
+	a.require(assetUploadDeduplicatedDataFieldMediaType)
+}
+
+// SetFilename sets the Filename field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetFilename(filename *string) {
+	a.Filename = filename
+	a.require(assetUploadDeduplicatedDataFieldFilename)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetExpiresAt(expiresAt *int) {
+	a.ExpiresAt = expiresAt
+	a.require(assetUploadDeduplicatedDataFieldExpiresAt)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetMetadata(metadata *string) {
+	a.Metadata = metadata
+	a.require(assetUploadDeduplicatedDataFieldMetadata)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetCreatedAt(createdAt int) {
+	a.CreatedAt = createdAt
+	a.require(assetUploadDeduplicatedDataFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadDeduplicatedData) SetUpdatedAt(updatedAt int) {
+	a.UpdatedAt = updatedAt
+	a.require(assetUploadDeduplicatedDataFieldUpdatedAt)
+}
+
+func (a *AssetUploadDeduplicatedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadDeduplicatedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadDeduplicatedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, assetUploadDeduplicatedDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadDeduplicatedData) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadDeduplicatedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadDeduplicatedData) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+type AssetUploadDeduplicatedStatus string
+
+const (
+	AssetUploadDeduplicatedStatusDeduplicated AssetUploadDeduplicatedStatus = "deduplicated"
+)
+
+func NewAssetUploadDeduplicatedStatusFromString(s string) (AssetUploadDeduplicatedStatus, error) {
+	switch s {
+	case "deduplicated":
+		return AssetUploadDeduplicatedStatusDeduplicated, nil
+	}
+	var t AssetUploadDeduplicatedStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssetUploadDeduplicatedStatus) Ptr() *AssetUploadDeduplicatedStatus {
+	return &a
+}
+
+var (
+	assetUploadMultipartFieldStatus = big.NewInt(1 << 0)
+	assetUploadMultipartFieldData   = big.NewInt(1 << 1)
+	assetUploadMultipartFieldUpload = big.NewInt(1 << 2)
+)
+
+type AssetUploadMultipart struct {
+	Status AssetUploadMultipartStatus  `json:"status" url:"status"`
+	Data   *AssetUploadMultipartData   `json:"data" url:"data"`
+	Upload *AssetUploadMultipartUpload `json:"upload" url:"upload"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadMultipart) GetStatus() AssetUploadMultipartStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AssetUploadMultipart) GetData() *AssetUploadMultipartData {
+	if a == nil {
+		return nil
+	}
+	return a.Data
+}
+
+func (a *AssetUploadMultipart) GetUpload() *AssetUploadMultipartUpload {
+	if a == nil {
+		return nil
+	}
+	return a.Upload
+}
+
+func (a *AssetUploadMultipart) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadMultipart) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipart) SetStatus(status AssetUploadMultipartStatus) {
+	a.Status = status
+	a.require(assetUploadMultipartFieldStatus)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipart) SetData(data *AssetUploadMultipartData) {
+	a.Data = data
+	a.require(assetUploadMultipartFieldData)
+}
+
+// SetUpload sets the Upload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipart) SetUpload(upload *AssetUploadMultipartUpload) {
+	a.Upload = upload
+	a.require(assetUploadMultipartFieldUpload)
+}
+
+func (a *AssetUploadMultipart) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadMultipart
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadMultipart(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadMultipart) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadMultipart
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadMultipart) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	assetUploadMultipartDataFieldID           = big.NewInt(1 << 0)
+	assetUploadMultipartDataFieldURL          = big.NewInt(1 << 1)
+	assetUploadMultipartDataFieldOrgID        = big.NewInt(1 << 2)
+	assetUploadMultipartDataFieldCreatedBy    = big.NewInt(1 << 3)
+	assetUploadMultipartDataFieldLifecycle    = big.NewInt(1 << 4)
+	assetUploadMultipartDataFieldStatus       = big.NewInt(1 << 5)
+	assetUploadMultipartDataFieldSource       = big.NewInt(1 << 6)
+	assetUploadMultipartDataFieldKind         = big.NewInt(1 << 7)
+	assetUploadMultipartDataFieldScope        = big.NewInt(1 << 8)
+	assetUploadMultipartDataFieldRegion       = big.NewInt(1 << 9)
+	assetUploadMultipartDataFieldEtag         = big.NewInt(1 << 10)
+	assetUploadMultipartDataFieldChecksum     = big.NewInt(1 << 11)
+	assetUploadMultipartDataFieldDeclaredSize = big.NewInt(1 << 12)
+	assetUploadMultipartDataFieldSizeBytes    = big.NewInt(1 << 13)
+	assetUploadMultipartDataFieldContentType  = big.NewInt(1 << 14)
+	assetUploadMultipartDataFieldMediaType    = big.NewInt(1 << 15)
+	assetUploadMultipartDataFieldFilename     = big.NewInt(1 << 16)
+	assetUploadMultipartDataFieldExpiresAt    = big.NewInt(1 << 17)
+	assetUploadMultipartDataFieldMetadata     = big.NewInt(1 << 18)
+	assetUploadMultipartDataFieldCreatedAt    = big.NewInt(1 << 19)
+	assetUploadMultipartDataFieldUpdatedAt    = big.NewInt(1 << 20)
+)
+
+// assetUploadMultipartDataNullableFields maps the wire names of AssetUploadMultipartData's nullable fields (required or optional) to their field bits.
+var assetUploadMultipartDataNullableFields = map[string]*big.Int{
+	"createdBy":    assetUploadMultipartDataFieldCreatedBy,
+	"etag":         assetUploadMultipartDataFieldEtag,
+	"checksum":     assetUploadMultipartDataFieldChecksum,
+	"declaredSize": assetUploadMultipartDataFieldDeclaredSize,
+	"sizeBytes":    assetUploadMultipartDataFieldSizeBytes,
+	"contentType":  assetUploadMultipartDataFieldContentType,
+	"mediaType":    assetUploadMultipartDataFieldMediaType,
+	"filename":     assetUploadMultipartDataFieldFilename,
+	"expiresAt":    assetUploadMultipartDataFieldExpiresAt,
+	"metadata":     assetUploadMultipartDataFieldMetadata,
+}
+
+type AssetUploadMultipartData struct {
+	// Asset ID (e.g., asset_abc123def456)
+	ID string `json:"id" url:"id"`
+	// Stable content URL — pass this as a job input; resolves to a presigned GET at dispatch
+	URL string `json:"url" url:"url"`
+	// Organization ID that owns this asset
+	OrgID string `json:"orgId" url:"orgId"`
+	// User ID that created the asset
+	CreatedBy *string `json:"createdBy,omitempty" url:"createdBy,omitempty"`
+	// ephemeral | persisted
+	Lifecycle string `json:"lifecycle" url:"lifecycle"`
+	// pending | uploading | ready | failed | expired
+	Status string `json:"status" url:"status"`
+	// upload | url | job_output
+	Source string `json:"source" url:"source"`
+	// media | psd_template | font | other
+	Kind string `json:"kind" url:"kind"`
+	// org | system
+	Scope string `json:"scope" url:"scope"`
+	// auto | eu
+	Region string `json:"region" url:"region"`
+	// R2 etag recorded at finalize
+	Etag *string `json:"etag,omitempty" url:"etag,omitempty"`
+	// Client-declared sha256
+	Checksum *string `json:"checksum,omitempty" url:"checksum,omitempty"`
+	// Client-declared size at init
+	DeclaredSize *int `json:"declaredSize,omitempty" url:"declaredSize,omitempty"`
+	// Measured size at finalize
+	SizeBytes *int `json:"sizeBytes,omitempty" url:"sizeBytes,omitempty"`
+	// MIME content type
+	ContentType *string `json:"contentType,omitempty" url:"contentType,omitempty"`
+	// video | image | audio | font | other
+	MediaType *string `json:"mediaType,omitempty" url:"mediaType,omitempty"`
+	// Sanitized display filename
+	Filename *string `json:"filename,omitempty" url:"filename,omitempty"`
+	// Ephemeral TTL (Unix ms)
+	ExpiresAt *int `json:"expiresAt,omitempty" url:"expiresAt,omitempty"`
+	// JSON probe results
+	Metadata *string `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Creation timestamp (Unix ms)
+	CreatedAt int `json:"createdAt" url:"createdAt"`
+	// Last update timestamp (Unix ms)
+	UpdatedAt int `json:"updatedAt" url:"updatedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadMultipartData) GetID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ID
+}
+
+func (a *AssetUploadMultipartData) GetURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.URL
+}
+
+func (a *AssetUploadMultipartData) GetOrgID() string {
+	if a == nil {
+		return ""
+	}
+	return a.OrgID
+}
+
+func (a *AssetUploadMultipartData) GetCreatedBy() *string {
+	if a == nil {
+		return nil
+	}
+	return a.CreatedBy
+}
+
+func (a *AssetUploadMultipartData) GetLifecycle() string {
+	if a == nil {
+		return ""
+	}
+	return a.Lifecycle
+}
+
+func (a *AssetUploadMultipartData) GetStatus() string {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AssetUploadMultipartData) GetSource() string {
+	if a == nil {
+		return ""
+	}
+	return a.Source
+}
+
+func (a *AssetUploadMultipartData) GetKind() string {
+	if a == nil {
+		return ""
+	}
+	return a.Kind
+}
+
+func (a *AssetUploadMultipartData) GetScope() string {
+	if a == nil {
+		return ""
+	}
+	return a.Scope
+}
+
+func (a *AssetUploadMultipartData) GetRegion() string {
+	if a == nil {
+		return ""
+	}
+	return a.Region
+}
+
+func (a *AssetUploadMultipartData) GetEtag() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Etag
+}
+
+func (a *AssetUploadMultipartData) GetChecksum() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Checksum
+}
+
+func (a *AssetUploadMultipartData) GetDeclaredSize() *int {
+	if a == nil {
+		return nil
+	}
+	return a.DeclaredSize
+}
+
+func (a *AssetUploadMultipartData) GetSizeBytes() *int {
+	if a == nil {
+		return nil
+	}
+	return a.SizeBytes
+}
+
+func (a *AssetUploadMultipartData) GetContentType() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ContentType
+}
+
+func (a *AssetUploadMultipartData) GetMediaType() *string {
+	if a == nil {
+		return nil
+	}
+	return a.MediaType
+}
+
+func (a *AssetUploadMultipartData) GetFilename() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Filename
+}
+
+func (a *AssetUploadMultipartData) GetExpiresAt() *int {
+	if a == nil {
+		return nil
+	}
+	return a.ExpiresAt
+}
+
+func (a *AssetUploadMultipartData) GetMetadata() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Metadata
+}
+
+func (a *AssetUploadMultipartData) GetCreatedAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.CreatedAt
+}
+
+func (a *AssetUploadMultipartData) GetUpdatedAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.UpdatedAt
+}
+
+func (a *AssetUploadMultipartData) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadMultipartData) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetID(id string) {
+	a.ID = id
+	a.require(assetUploadMultipartDataFieldID)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetURL(url string) {
+	a.URL = url
+	a.require(assetUploadMultipartDataFieldURL)
+}
+
+// SetOrgID sets the OrgID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetOrgID(orgID string) {
+	a.OrgID = orgID
+	a.require(assetUploadMultipartDataFieldOrgID)
+}
+
+// SetCreatedBy sets the CreatedBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetCreatedBy(createdBy *string) {
+	a.CreatedBy = createdBy
+	a.require(assetUploadMultipartDataFieldCreatedBy)
+}
+
+// SetLifecycle sets the Lifecycle field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetLifecycle(lifecycle string) {
+	a.Lifecycle = lifecycle
+	a.require(assetUploadMultipartDataFieldLifecycle)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetStatus(status string) {
+	a.Status = status
+	a.require(assetUploadMultipartDataFieldStatus)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetSource(source string) {
+	a.Source = source
+	a.require(assetUploadMultipartDataFieldSource)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetKind(kind string) {
+	a.Kind = kind
+	a.require(assetUploadMultipartDataFieldKind)
+}
+
+// SetScope sets the Scope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetScope(scope string) {
+	a.Scope = scope
+	a.require(assetUploadMultipartDataFieldScope)
+}
+
+// SetRegion sets the Region field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetRegion(region string) {
+	a.Region = region
+	a.require(assetUploadMultipartDataFieldRegion)
+}
+
+// SetEtag sets the Etag field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetEtag(etag *string) {
+	a.Etag = etag
+	a.require(assetUploadMultipartDataFieldEtag)
+}
+
+// SetChecksum sets the Checksum field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetChecksum(checksum *string) {
+	a.Checksum = checksum
+	a.require(assetUploadMultipartDataFieldChecksum)
+}
+
+// SetDeclaredSize sets the DeclaredSize field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetDeclaredSize(declaredSize *int) {
+	a.DeclaredSize = declaredSize
+	a.require(assetUploadMultipartDataFieldDeclaredSize)
+}
+
+// SetSizeBytes sets the SizeBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetSizeBytes(sizeBytes *int) {
+	a.SizeBytes = sizeBytes
+	a.require(assetUploadMultipartDataFieldSizeBytes)
+}
+
+// SetContentType sets the ContentType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetContentType(contentType *string) {
+	a.ContentType = contentType
+	a.require(assetUploadMultipartDataFieldContentType)
+}
+
+// SetMediaType sets the MediaType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetMediaType(mediaType *string) {
+	a.MediaType = mediaType
+	a.require(assetUploadMultipartDataFieldMediaType)
+}
+
+// SetFilename sets the Filename field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetFilename(filename *string) {
+	a.Filename = filename
+	a.require(assetUploadMultipartDataFieldFilename)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetExpiresAt(expiresAt *int) {
+	a.ExpiresAt = expiresAt
+	a.require(assetUploadMultipartDataFieldExpiresAt)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetMetadata(metadata *string) {
+	a.Metadata = metadata
+	a.require(assetUploadMultipartDataFieldMetadata)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetCreatedAt(createdAt int) {
+	a.CreatedAt = createdAt
+	a.require(assetUploadMultipartDataFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartData) SetUpdatedAt(updatedAt int) {
+	a.UpdatedAt = updatedAt
+	a.require(assetUploadMultipartDataFieldUpdatedAt)
+}
+
+func (a *AssetUploadMultipartData) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadMultipartData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadMultipartData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, assetUploadMultipartDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadMultipartData) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadMultipartData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadMultipartData) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+type AssetUploadMultipartStatus string
+
+const (
+	AssetUploadMultipartStatusMultipart AssetUploadMultipartStatus = "multipart"
+)
+
+func NewAssetUploadMultipartStatusFromString(s string) (AssetUploadMultipartStatus, error) {
+	switch s {
+	case "multipart":
+		return AssetUploadMultipartStatusMultipart, nil
+	}
+	var t AssetUploadMultipartStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssetUploadMultipartStatus) Ptr() *AssetUploadMultipartStatus {
+	return &a
+}
+
+var (
+	assetUploadMultipartUploadFieldUploadID  = big.NewInt(1 << 0)
+	assetUploadMultipartUploadFieldPartSize  = big.NewInt(1 << 1)
+	assetUploadMultipartUploadFieldParts     = big.NewInt(1 << 2)
+	assetUploadMultipartUploadFieldExpiresAt = big.NewInt(1 << 3)
+)
+
+type AssetUploadMultipartUpload struct {
+	UploadID  string                                 `json:"uploadId" url:"uploadId"`
+	PartSize  int                                    `json:"partSize" url:"partSize"`
+	Parts     []*AssetUploadMultipartUploadPartsItem `json:"parts" url:"parts"`
+	ExpiresAt int                                    `json:"expiresAt" url:"expiresAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadMultipartUpload) GetUploadID() string {
+	if a == nil {
+		return ""
+	}
+	return a.UploadID
+}
+
+func (a *AssetUploadMultipartUpload) GetPartSize() int {
+	if a == nil {
+		return 0
+	}
+	return a.PartSize
+}
+
+func (a *AssetUploadMultipartUpload) GetParts() []*AssetUploadMultipartUploadPartsItem {
+	if a == nil {
+		return nil
+	}
+	return a.Parts
+}
+
+func (a *AssetUploadMultipartUpload) GetExpiresAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.ExpiresAt
+}
+
+func (a *AssetUploadMultipartUpload) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadMultipartUpload) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetUploadID sets the UploadID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartUpload) SetUploadID(uploadID string) {
+	a.UploadID = uploadID
+	a.require(assetUploadMultipartUploadFieldUploadID)
+}
+
+// SetPartSize sets the PartSize field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartUpload) SetPartSize(partSize int) {
+	a.PartSize = partSize
+	a.require(assetUploadMultipartUploadFieldPartSize)
+}
+
+// SetParts sets the Parts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartUpload) SetParts(parts []*AssetUploadMultipartUploadPartsItem) {
+	a.Parts = parts
+	a.require(assetUploadMultipartUploadFieldParts)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartUpload) SetExpiresAt(expiresAt int) {
+	a.ExpiresAt = expiresAt
+	a.require(assetUploadMultipartUploadFieldExpiresAt)
+}
+
+func (a *AssetUploadMultipartUpload) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadMultipartUpload
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadMultipartUpload(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadMultipartUpload) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadMultipartUpload
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadMultipartUpload) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	assetUploadMultipartUploadPartsItemFieldPartNumber = big.NewInt(1 << 0)
+	assetUploadMultipartUploadPartsItemFieldURL        = big.NewInt(1 << 1)
+)
+
+type AssetUploadMultipartUploadPartsItem struct {
+	PartNumber int    `json:"partNumber" url:"partNumber"`
+	URL        string `json:"url" url:"url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) GetPartNumber() int {
+	if a == nil {
+		return 0
+	}
+	return a.PartNumber
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) GetURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.URL
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetPartNumber sets the PartNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartUploadPartsItem) SetPartNumber(partNumber int) {
+	a.PartNumber = partNumber
+	a.require(assetUploadMultipartUploadPartsItemFieldPartNumber)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadMultipartUploadPartsItem) SetURL(url string) {
+	a.URL = url
+	a.require(assetUploadMultipartUploadPartsItemFieldURL)
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadMultipartUploadPartsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadMultipartUploadPartsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadMultipartUploadPartsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadMultipartUploadPartsItem) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	assetUploadPresignedFieldStatus = big.NewInt(1 << 0)
+	assetUploadPresignedFieldData   = big.NewInt(1 << 1)
+	assetUploadPresignedFieldUpload = big.NewInt(1 << 2)
+)
+
+type AssetUploadPresigned struct {
+	Status AssetUploadPresignedStatus  `json:"status" url:"status"`
+	Data   *AssetUploadPresignedData   `json:"data" url:"data"`
+	Upload *AssetUploadPresignedUpload `json:"upload" url:"upload"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadPresigned) GetStatus() AssetUploadPresignedStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AssetUploadPresigned) GetData() *AssetUploadPresignedData {
+	if a == nil {
+		return nil
+	}
+	return a.Data
+}
+
+func (a *AssetUploadPresigned) GetUpload() *AssetUploadPresignedUpload {
+	if a == nil {
+		return nil
+	}
+	return a.Upload
+}
+
+func (a *AssetUploadPresigned) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadPresigned) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresigned) SetStatus(status AssetUploadPresignedStatus) {
+	a.Status = status
+	a.require(assetUploadPresignedFieldStatus)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresigned) SetData(data *AssetUploadPresignedData) {
+	a.Data = data
+	a.require(assetUploadPresignedFieldData)
+}
+
+// SetUpload sets the Upload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresigned) SetUpload(upload *AssetUploadPresignedUpload) {
+	a.Upload = upload
+	a.require(assetUploadPresignedFieldUpload)
+}
+
+func (a *AssetUploadPresigned) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadPresigned
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadPresigned(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadPresigned) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadPresigned
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadPresigned) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	assetUploadPresignedDataFieldID           = big.NewInt(1 << 0)
+	assetUploadPresignedDataFieldURL          = big.NewInt(1 << 1)
+	assetUploadPresignedDataFieldOrgID        = big.NewInt(1 << 2)
+	assetUploadPresignedDataFieldCreatedBy    = big.NewInt(1 << 3)
+	assetUploadPresignedDataFieldLifecycle    = big.NewInt(1 << 4)
+	assetUploadPresignedDataFieldStatus       = big.NewInt(1 << 5)
+	assetUploadPresignedDataFieldSource       = big.NewInt(1 << 6)
+	assetUploadPresignedDataFieldKind         = big.NewInt(1 << 7)
+	assetUploadPresignedDataFieldScope        = big.NewInt(1 << 8)
+	assetUploadPresignedDataFieldRegion       = big.NewInt(1 << 9)
+	assetUploadPresignedDataFieldEtag         = big.NewInt(1 << 10)
+	assetUploadPresignedDataFieldChecksum     = big.NewInt(1 << 11)
+	assetUploadPresignedDataFieldDeclaredSize = big.NewInt(1 << 12)
+	assetUploadPresignedDataFieldSizeBytes    = big.NewInt(1 << 13)
+	assetUploadPresignedDataFieldContentType  = big.NewInt(1 << 14)
+	assetUploadPresignedDataFieldMediaType    = big.NewInt(1 << 15)
+	assetUploadPresignedDataFieldFilename     = big.NewInt(1 << 16)
+	assetUploadPresignedDataFieldExpiresAt    = big.NewInt(1 << 17)
+	assetUploadPresignedDataFieldMetadata     = big.NewInt(1 << 18)
+	assetUploadPresignedDataFieldCreatedAt    = big.NewInt(1 << 19)
+	assetUploadPresignedDataFieldUpdatedAt    = big.NewInt(1 << 20)
+)
+
+// assetUploadPresignedDataNullableFields maps the wire names of AssetUploadPresignedData's nullable fields (required or optional) to their field bits.
+var assetUploadPresignedDataNullableFields = map[string]*big.Int{
+	"createdBy":    assetUploadPresignedDataFieldCreatedBy,
+	"etag":         assetUploadPresignedDataFieldEtag,
+	"checksum":     assetUploadPresignedDataFieldChecksum,
+	"declaredSize": assetUploadPresignedDataFieldDeclaredSize,
+	"sizeBytes":    assetUploadPresignedDataFieldSizeBytes,
+	"contentType":  assetUploadPresignedDataFieldContentType,
+	"mediaType":    assetUploadPresignedDataFieldMediaType,
+	"filename":     assetUploadPresignedDataFieldFilename,
+	"expiresAt":    assetUploadPresignedDataFieldExpiresAt,
+	"metadata":     assetUploadPresignedDataFieldMetadata,
+}
+
+type AssetUploadPresignedData struct {
+	// Asset ID (e.g., asset_abc123def456)
+	ID string `json:"id" url:"id"`
+	// Stable content URL — pass this as a job input; resolves to a presigned GET at dispatch
+	URL string `json:"url" url:"url"`
+	// Organization ID that owns this asset
+	OrgID string `json:"orgId" url:"orgId"`
+	// User ID that created the asset
+	CreatedBy *string `json:"createdBy,omitempty" url:"createdBy,omitempty"`
+	// ephemeral | persisted
+	Lifecycle string `json:"lifecycle" url:"lifecycle"`
+	// pending | uploading | ready | failed | expired
+	Status string `json:"status" url:"status"`
+	// upload | url | job_output
+	Source string `json:"source" url:"source"`
+	// media | psd_template | font | other
+	Kind string `json:"kind" url:"kind"`
+	// org | system
+	Scope string `json:"scope" url:"scope"`
+	// auto | eu
+	Region string `json:"region" url:"region"`
+	// R2 etag recorded at finalize
+	Etag *string `json:"etag,omitempty" url:"etag,omitempty"`
+	// Client-declared sha256
+	Checksum *string `json:"checksum,omitempty" url:"checksum,omitempty"`
+	// Client-declared size at init
+	DeclaredSize *int `json:"declaredSize,omitempty" url:"declaredSize,omitempty"`
+	// Measured size at finalize
+	SizeBytes *int `json:"sizeBytes,omitempty" url:"sizeBytes,omitempty"`
+	// MIME content type
+	ContentType *string `json:"contentType,omitempty" url:"contentType,omitempty"`
+	// video | image | audio | font | other
+	MediaType *string `json:"mediaType,omitempty" url:"mediaType,omitempty"`
+	// Sanitized display filename
+	Filename *string `json:"filename,omitempty" url:"filename,omitempty"`
+	// Ephemeral TTL (Unix ms)
+	ExpiresAt *int `json:"expiresAt,omitempty" url:"expiresAt,omitempty"`
+	// JSON probe results
+	Metadata *string `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Creation timestamp (Unix ms)
+	CreatedAt int `json:"createdAt" url:"createdAt"`
+	// Last update timestamp (Unix ms)
+	UpdatedAt int `json:"updatedAt" url:"updatedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadPresignedData) GetID() string {
+	if a == nil {
+		return ""
+	}
+	return a.ID
+}
+
+func (a *AssetUploadPresignedData) GetURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.URL
+}
+
+func (a *AssetUploadPresignedData) GetOrgID() string {
+	if a == nil {
+		return ""
+	}
+	return a.OrgID
+}
+
+func (a *AssetUploadPresignedData) GetCreatedBy() *string {
+	if a == nil {
+		return nil
+	}
+	return a.CreatedBy
+}
+
+func (a *AssetUploadPresignedData) GetLifecycle() string {
+	if a == nil {
+		return ""
+	}
+	return a.Lifecycle
+}
+
+func (a *AssetUploadPresignedData) GetStatus() string {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AssetUploadPresignedData) GetSource() string {
+	if a == nil {
+		return ""
+	}
+	return a.Source
+}
+
+func (a *AssetUploadPresignedData) GetKind() string {
+	if a == nil {
+		return ""
+	}
+	return a.Kind
+}
+
+func (a *AssetUploadPresignedData) GetScope() string {
+	if a == nil {
+		return ""
+	}
+	return a.Scope
+}
+
+func (a *AssetUploadPresignedData) GetRegion() string {
+	if a == nil {
+		return ""
+	}
+	return a.Region
+}
+
+func (a *AssetUploadPresignedData) GetEtag() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Etag
+}
+
+func (a *AssetUploadPresignedData) GetChecksum() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Checksum
+}
+
+func (a *AssetUploadPresignedData) GetDeclaredSize() *int {
+	if a == nil {
+		return nil
+	}
+	return a.DeclaredSize
+}
+
+func (a *AssetUploadPresignedData) GetSizeBytes() *int {
+	if a == nil {
+		return nil
+	}
+	return a.SizeBytes
+}
+
+func (a *AssetUploadPresignedData) GetContentType() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ContentType
+}
+
+func (a *AssetUploadPresignedData) GetMediaType() *string {
+	if a == nil {
+		return nil
+	}
+	return a.MediaType
+}
+
+func (a *AssetUploadPresignedData) GetFilename() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Filename
+}
+
+func (a *AssetUploadPresignedData) GetExpiresAt() *int {
+	if a == nil {
+		return nil
+	}
+	return a.ExpiresAt
+}
+
+func (a *AssetUploadPresignedData) GetMetadata() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Metadata
+}
+
+func (a *AssetUploadPresignedData) GetCreatedAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.CreatedAt
+}
+
+func (a *AssetUploadPresignedData) GetUpdatedAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.UpdatedAt
+}
+
+func (a *AssetUploadPresignedData) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadPresignedData) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetID(id string) {
+	a.ID = id
+	a.require(assetUploadPresignedDataFieldID)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetURL(url string) {
+	a.URL = url
+	a.require(assetUploadPresignedDataFieldURL)
+}
+
+// SetOrgID sets the OrgID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetOrgID(orgID string) {
+	a.OrgID = orgID
+	a.require(assetUploadPresignedDataFieldOrgID)
+}
+
+// SetCreatedBy sets the CreatedBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetCreatedBy(createdBy *string) {
+	a.CreatedBy = createdBy
+	a.require(assetUploadPresignedDataFieldCreatedBy)
+}
+
+// SetLifecycle sets the Lifecycle field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetLifecycle(lifecycle string) {
+	a.Lifecycle = lifecycle
+	a.require(assetUploadPresignedDataFieldLifecycle)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetStatus(status string) {
+	a.Status = status
+	a.require(assetUploadPresignedDataFieldStatus)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetSource(source string) {
+	a.Source = source
+	a.require(assetUploadPresignedDataFieldSource)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetKind(kind string) {
+	a.Kind = kind
+	a.require(assetUploadPresignedDataFieldKind)
+}
+
+// SetScope sets the Scope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetScope(scope string) {
+	a.Scope = scope
+	a.require(assetUploadPresignedDataFieldScope)
+}
+
+// SetRegion sets the Region field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetRegion(region string) {
+	a.Region = region
+	a.require(assetUploadPresignedDataFieldRegion)
+}
+
+// SetEtag sets the Etag field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetEtag(etag *string) {
+	a.Etag = etag
+	a.require(assetUploadPresignedDataFieldEtag)
+}
+
+// SetChecksum sets the Checksum field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetChecksum(checksum *string) {
+	a.Checksum = checksum
+	a.require(assetUploadPresignedDataFieldChecksum)
+}
+
+// SetDeclaredSize sets the DeclaredSize field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetDeclaredSize(declaredSize *int) {
+	a.DeclaredSize = declaredSize
+	a.require(assetUploadPresignedDataFieldDeclaredSize)
+}
+
+// SetSizeBytes sets the SizeBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetSizeBytes(sizeBytes *int) {
+	a.SizeBytes = sizeBytes
+	a.require(assetUploadPresignedDataFieldSizeBytes)
+}
+
+// SetContentType sets the ContentType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetContentType(contentType *string) {
+	a.ContentType = contentType
+	a.require(assetUploadPresignedDataFieldContentType)
+}
+
+// SetMediaType sets the MediaType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetMediaType(mediaType *string) {
+	a.MediaType = mediaType
+	a.require(assetUploadPresignedDataFieldMediaType)
+}
+
+// SetFilename sets the Filename field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetFilename(filename *string) {
+	a.Filename = filename
+	a.require(assetUploadPresignedDataFieldFilename)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetExpiresAt(expiresAt *int) {
+	a.ExpiresAt = expiresAt
+	a.require(assetUploadPresignedDataFieldExpiresAt)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetMetadata(metadata *string) {
+	a.Metadata = metadata
+	a.require(assetUploadPresignedDataFieldMetadata)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetCreatedAt(createdAt int) {
+	a.CreatedAt = createdAt
+	a.require(assetUploadPresignedDataFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedData) SetUpdatedAt(updatedAt int) {
+	a.UpdatedAt = updatedAt
+	a.require(assetUploadPresignedDataFieldUpdatedAt)
+}
+
+func (a *AssetUploadPresignedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadPresignedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadPresignedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, assetUploadPresignedDataNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		a.require(presentFields)
+	}
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadPresignedData) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadPresignedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadPresignedData) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+type AssetUploadPresignedStatus string
+
+const (
+	AssetUploadPresignedStatusPresigned AssetUploadPresignedStatus = "presigned"
+)
+
+func NewAssetUploadPresignedStatusFromString(s string) (AssetUploadPresignedStatus, error) {
+	switch s {
+	case "presigned":
+		return AssetUploadPresignedStatusPresigned, nil
+	}
+	var t AssetUploadPresignedStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssetUploadPresignedStatus) Ptr() *AssetUploadPresignedStatus {
+	return &a
+}
+
+var (
+	assetUploadPresignedUploadFieldMethod    = big.NewInt(1 << 0)
+	assetUploadPresignedUploadFieldURL       = big.NewInt(1 << 1)
+	assetUploadPresignedUploadFieldExpiresAt = big.NewInt(1 << 2)
+)
+
+type AssetUploadPresignedUpload struct {
+	Method    AssetUploadPresignedUploadMethod `json:"method" url:"method"`
+	URL       string                           `json:"url" url:"url"`
+	ExpiresAt int                              `json:"expiresAt" url:"expiresAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssetUploadPresignedUpload) GetMethod() AssetUploadPresignedUploadMethod {
+	if a == nil {
+		return ""
+	}
+	return a.Method
+}
+
+func (a *AssetUploadPresignedUpload) GetURL() string {
+	if a == nil {
+		return ""
+	}
+	return a.URL
+}
+
+func (a *AssetUploadPresignedUpload) GetExpiresAt() int {
+	if a == nil {
+		return 0
+	}
+	return a.ExpiresAt
+}
+
+func (a *AssetUploadPresignedUpload) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssetUploadPresignedUpload) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetMethod sets the Method field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedUpload) SetMethod(method AssetUploadPresignedUploadMethod) {
+	a.Method = method
+	a.require(assetUploadPresignedUploadFieldMethod)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedUpload) SetURL(url string) {
+	a.URL = url
+	a.require(assetUploadPresignedUploadFieldURL)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssetUploadPresignedUpload) SetExpiresAt(expiresAt int) {
+	a.ExpiresAt = expiresAt
+	a.require(assetUploadPresignedUploadFieldExpiresAt)
+}
+
+func (a *AssetUploadPresignedUpload) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssetUploadPresignedUpload
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssetUploadPresignedUpload(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssetUploadPresignedUpload) MarshalJSON() ([]byte, error) {
+	type embed AssetUploadPresignedUpload
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssetUploadPresignedUpload) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+type AssetUploadPresignedUploadMethod string
+
+const (
+	AssetUploadPresignedUploadMethodPut AssetUploadPresignedUploadMethod = "PUT"
+)
+
+func NewAssetUploadPresignedUploadMethodFromString(s string) (AssetUploadPresignedUploadMethod, error) {
+	switch s {
+	case "PUT":
+		return AssetUploadPresignedUploadMethodPut, nil
+	}
+	var t AssetUploadPresignedUploadMethod
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssetUploadPresignedUploadMethod) Ptr() *AssetUploadPresignedUploadMethod {
+	return &a
+}
+
+var (
 	balanceDepletedDataFieldBalance            = big.NewInt(1 << 0)
 	balanceDepletedDataFieldBalanceFormatted   = big.NewInt(1 << 1)
 	balanceDepletedDataFieldTriggeredByJobID   = big.NewInt(1 << 2)

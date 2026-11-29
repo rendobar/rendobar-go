@@ -1249,7 +1249,7 @@ func (v CompressTargetParams) validate(c *check, path string) {
 	}
 }
 
-// Hardware target: auto (detect from command), cpu, or gpu (NVENC, Pro and Studio plans). Default: "auto".
+// Hardware target: auto (detect from command), cpu, or gpu (NVENC, paid plans). Default: "auto".
 //
 // Validate refuses a value outside the list below.
 type FfmpegCompute string
@@ -1269,14 +1269,36 @@ func (v FfmpegCompute) known() bool {
 	return false
 }
 
+// GPU card to start on: l4, l40s, rtx-pro-6000. The job runs on this card when one is free, and on another card when none is. Which cards you can name depends on your plan (limits.gpuCards on GET /account). Omit it to run on the first card that is free, smallest first. A job is billed for the card it ran on
+//
+// Validate refuses a value outside the list below.
+type FfmpegGPU string
+
+// The FfmpegGPU values this SDK knows.
+const (
+	FfmpegGPUL4         FfmpegGPU = "l4"
+	FfmpegGPUL40s       FfmpegGPU = "l40s"
+	FfmpegGPURtxPro6000 FfmpegGPU = "rtx-pro-6000"
+)
+
+func (v FfmpegGPU) known() bool {
+	switch v {
+	case FfmpegGPUL4, FfmpegGPUL40s, FfmpegGPURtxPro6000:
+		return true
+	}
+	return false
+}
+
 // FfmpegParams are the params of a ffmpeg job.
 type FfmpegParams struct {
 	// FFmpeg command string, such as "ffmpeg -i input.mp4 output.mp4". The leading "ffmpeg" is optional.
 	Command string `json:"command,omitempty"`
 	// Max execution time in seconds (defaults to your plan's max job timeout)
 	Timeout *int64 `json:"timeout,omitempty"`
-	// Hardware target: auto (detect from command), cpu, or gpu (NVENC, Pro and Studio plans). Default: "auto".
+	// Hardware target: auto (detect from command), cpu, or gpu (NVENC, paid plans). Default: "auto".
 	Compute FfmpegCompute `json:"compute,omitempty"`
+	// GPU card to start on: l4, l40s, rtx-pro-6000. The job runs on this card when one is free, and on another card when none is. Which cards you can name depends on your plan (limits.gpuCards on GET /account). Omit it to run on the first card that is free, smallest first. A job is billed for the card it ran on
+	GPU FfmpegGPU `json:"gpu,omitempty"`
 }
 
 // JobType returns JobTypeFfmpeg.
@@ -1307,6 +1329,9 @@ func (v FfmpegParams) validate(c *check, path string) {
 	}
 	if v.Compute != "" && !v.Compute.known() {
 		c.fail(join(path, "compute"), "is not one of the known values")
+	}
+	if v.GPU != "" && !v.GPU.known() {
+		c.fail(join(path, "gpu"), "is not one of the known values")
 	}
 }
 
@@ -3144,6 +3169,7 @@ type UpdateOrgSettingsParams struct {
 	DefaultRegion           Region `json:"defaultRegion,omitempty"`
 	RegionPinned            *bool  `json:"regionPinned,omitempty"`
 	ProductAnalyticsEnabled *bool  `json:"productAnalyticsEnabled,omitempty"`
+	RenewalReceiptsEnabled  *bool  `json:"renewalReceiptsEnabled,omitempty"`
 }
 
 func (v UpdateOrgSettingsParams) validate(c *check, path string) {
@@ -3259,13 +3285,37 @@ func (v CheckoutCreditsParams) validate(c *check, path string) {
 }
 
 // CheckoutPlanParams is what Billing.CheckoutPlan sends. It is checked before anything is sent.
+// Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
+//
+// Validate refuses a value outside the list below.
+type CheckoutPlanInterval string
+
+// The CheckoutPlanInterval values this SDK knows.
+const (
+	CheckoutPlanIntervalMonth CheckoutPlanInterval = "month"
+	CheckoutPlanIntervalYear  CheckoutPlanInterval = "year"
+)
+
+func (v CheckoutPlanInterval) known() bool {
+	switch v {
+	case CheckoutPlanIntervalMonth, CheckoutPlanIntervalYear:
+		return true
+	}
+	return false
+}
+
 type CheckoutPlanParams struct {
 	Plan PlanSlug `json:"plan,omitempty"`
+	// Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
+	Interval CheckoutPlanInterval `json:"interval,omitempty"`
 }
 
 func (v CheckoutPlanParams) validate(c *check, path string) {
 	if len(v.Plan) == 0 {
 		c.fail(join(path, "plan"), "is required")
+	}
+	if v.Interval != "" && !v.Interval.known() {
+		c.fail(join(path, "interval"), "is not one of the known values")
 	}
 }
 
@@ -3956,13 +4006,33 @@ type BillingStatePlanLimits struct {
 
 // BillingStatePlan is read from the API. Fields it does not send are zero.
 type BillingStatePlan struct {
-	// The plan id: free, pro, studio for a self-serve plan, or an enterprise plan's own id.
+	// The plan id: free, pro, studio, max for a self-serve plan, or an enterprise plan's own id.
 	Slug PlanSlug `json:"slug"`
 	// Display name
 	Name string `json:"name"`
 	// Monthly price in dollars
 	Price  float64                 `json:"price"`
 	Limits *BillingStatePlanLimits `json:"limits"`
+}
+
+// BillingStateSubscriptionScheduledChangeInterval is a value the API sends.
+//
+// The API may add values, so keep a default branch.
+type BillingStateSubscriptionScheduledChangeInterval string
+
+// The BillingStateSubscriptionScheduledChangeInterval values this SDK knows.
+const (
+	BillingStateSubscriptionScheduledChangeIntervalMonth BillingStateSubscriptionScheduledChangeInterval = "month"
+	BillingStateSubscriptionScheduledChangeIntervalYear  BillingStateSubscriptionScheduledChangeInterval = "year"
+)
+
+// A move waiting for the end of the paid period, or null
+type BillingStateSubscriptionScheduledChange struct {
+	// The plan it moves to
+	Plan     string                                          `json:"plan"`
+	Interval BillingStateSubscriptionScheduledChangeInterval `json:"interval"`
+	// Unix ms the move happens: the end of the current period
+	At int64 `json:"at"`
 }
 
 // BillingStateSubscription is read from the API. Fields it does not send are zero.
@@ -3973,6 +4043,10 @@ type BillingStateSubscription struct {
 	CurrentPeriodStart UnixMillis `json:"currentPeriodStart"`
 	// True when a change to another paid plan moves this subscription, billed or credited pro rata. False when it opens a checkout.
 	ChangesInPlace bool `json:"changesInPlace"`
+	// True when a move to a cheaper plan, or to monthly billing, waits for the end of the paid period instead of crediting the difference
+	DowngradesAtPeriodEnd bool `json:"downgradesAtPeriodEnd"`
+	// A move waiting for the end of the paid period, or null
+	ScheduledChange *BillingStateSubscriptionScheduledChange `json:"scheduledChange"`
 }
 
 // BillingStateUsage is read from the API. Fields it does not send are zero.
@@ -3989,6 +4063,22 @@ type BillingStateUsage struct {
 	SlotWaitSavedMs int64 `json:"slotWaitSavedMs"`
 	// Jobs whose saving passed the dispatch floor over the same window. Always 0 on Free.
 	SlotWaitSavedJobs int64 `json:"slotWaitSavedJobs"`
+}
+
+// BillingStateChargeableMethodsItem is read from the API. Fields it does not send are zero.
+type BillingStateChargeableMethodsItem struct {
+	ID   string `json:"id"`
+	Type string `json:"type"`
+	// The method as a person reads it, such as "Visa ending 4242" or "Link"
+	Label     string `json:"label"`
+	Brand     string `json:"brand"`
+	Last4     string `json:"last4"`
+	ExpMonth  *int64 `json:"expMonth"`
+	ExpYear   *int64 `json:"expYear"`
+	Wallet    string `json:"wallet"`
+	IsDefault bool   `json:"isDefault"`
+	// Charged once when the default is refused for a renewal or an automatic recharge
+	IsBackup bool `json:"isBackup"`
 }
 
 // BillingStateCreditsAdded is read from the API. Fields it does not send are zero.
@@ -4032,6 +4122,8 @@ type BillingState struct {
 	Usage        *BillingStateUsage        `json:"usage"`
 	// True on any paid plan
 	IsPro bool `json:"isPro"`
+	// The saved payment methods a credit purchase can charge directly, with no checkout page, the default first. A first plan and an automatic recharge charge the default. Empty when none can be.
+	ChargeableMethods []BillingStateChargeableMethodsItem `json:"chargeableMethods"`
 	// Bonus multiplier on credit purchases
 	CreditBonusRate float64                   `json:"creditBonusRate"`
 	CreditsAdded    *BillingStateCreditsAdded `json:"creditsAdded"`
@@ -4095,6 +4187,8 @@ type Transaction struct {
 	JobType JobType `json:"jobType"`
 	// Balance after transaction in dollars
 	BalanceAfter float64 `json:"balanceAfter"`
+	// How a credit purchase was paid, such as "Visa ending 4242"; null for other entries and for older purchases
+	PaymentMethod string `json:"paymentMethod"`
 	// Unix timestamp in milliseconds
 	CreatedAt UnixMillis `json:"createdAt"`
 }
@@ -4102,12 +4196,14 @@ type Transaction struct {
 // Invoice is read from the API. Fields it does not send are zero.
 type Invoice struct {
 	ID string `json:"id"`
-	// Amount in dollars
+	// Dollars
 	Amount      float64 `json:"amount"`
 	Currency    string  `json:"currency"`
 	Status      string  `json:"status"`
 	ProductName string  `json:"productName"`
-	// ISO 8601 creation date
+	// A payment for the plan (started, renewed or changed), not for credits
+	ForPlan bool `json:"forPlan"`
+	// ISO 8601
 	CreatedAt string `json:"createdAt"`
 }
 
@@ -4120,9 +4216,11 @@ type Checkout struct {
 // PaymentMethod is read from the API. Fields it does not send are zero.
 type PaymentMethod struct {
 	ID string `json:"id"`
-	// Payment method type (e.g., 'card')
+	// Payment method type as the provider names it (e.g., 'card', 'link')
 	Type string `json:"type"`
-	// Card brand (e.g., 'visa', 'mastercard')
+	// The method as a person reads it (e.g., 'Visa ending 4242', 'Link')
+	Label string `json:"label"`
+	// Card brand (e.g., 'visa', 'mastercard'). Null for a method that is not a card
 	Brand string `json:"brand"`
 	// Last 4 digits of card number
 	Last4 string `json:"last4"`
@@ -4134,6 +4232,8 @@ type PaymentMethod struct {
 	Wallet string `json:"wallet"`
 	// Whether this is the default payment method
 	IsDefault bool `json:"isDefault"`
+	// Whether this method is charged once when the default is refused for a renewal or an automatic recharge
+	IsBackup bool `json:"isBackup"`
 }
 
 // NotificationSeverity is a value the API sends.
@@ -4199,11 +4299,11 @@ type CurrentOrgDetails struct {
 
 // CurrentOrgSubscription is read from the API. Fields it does not send are zero.
 type CurrentOrgSubscription struct {
-	// Current plan ID (free|pro|studio)
+	// Current plan ID (free|pro|studio|max)
 	PlanID string `json:"planId"`
 	// Subscription status (active|cancelled|past_due|trialing)
 	Status string `json:"status"`
-	// Payment provider (polar|manual)
+	// Payment provider (stripe|polar|manual)
 	AdapterID string `json:"adapterId"`
 	// Period start (Unix ms)
 	CurrentPeriodStart UnixMillis `json:"currentPeriodStart"`
@@ -4263,6 +4363,8 @@ type OrgSettings struct {
 	RegionPinned bool `json:"regionPinned"`
 	// Whether Rendobar may use this org's usage data for product analytics. Off stops analytics events, signup-source attribution and dashboard browser analytics; jobs, billing and security logs are unaffected
 	ProductAnalyticsEnabled bool `json:"productAnalyticsEnabled"`
+	// Whether the owners are mailed a receipt each time the plan renews. Off by default; the invoice is on the billing page either way
+	RenewalReceiptsEnabled bool `json:"renewalReceiptsEnabled"`
 }
 
 // Invitation is read from the API. Fields it does not send are zero.

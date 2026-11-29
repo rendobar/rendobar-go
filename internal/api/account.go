@@ -441,10 +441,12 @@ var (
 	getAccountCapabilitiesResponseDataLimitsFieldOutputRetentionDays      = big.NewInt(1 << 7)
 	getAccountCapabilitiesResponseDataLimitsFieldMaxUploadSessionFiles    = big.NewInt(1 << 8)
 	getAccountCapabilitiesResponseDataLimitsFieldTeamMembers              = big.NewInt(1 << 9)
-	getAccountCapabilitiesResponseDataLimitsFieldComposeMaxPixels         = big.NewInt(1 << 10)
-	getAccountCapabilitiesResponseDataLimitsFieldComposeMaxFps            = big.NewInt(1 << 11)
-	getAccountCapabilitiesResponseDataLimitsFieldComposeAnimatedMaxPixels = big.NewInt(1 << 12)
-	getAccountCapabilitiesResponseDataLimitsFieldComposeAnimatedMaxFps    = big.NewInt(1 << 13)
+	getAccountCapabilitiesResponseDataLimitsFieldCPUBurstCores            = big.NewInt(1 << 10)
+	getAccountCapabilitiesResponseDataLimitsFieldGpuCards                 = big.NewInt(1 << 11)
+	getAccountCapabilitiesResponseDataLimitsFieldComposeMaxPixels         = big.NewInt(1 << 12)
+	getAccountCapabilitiesResponseDataLimitsFieldComposeMaxFps            = big.NewInt(1 << 13)
+	getAccountCapabilitiesResponseDataLimitsFieldComposeAnimatedMaxPixels = big.NewInt(1 << 14)
+	getAccountCapabilitiesResponseDataLimitsFieldComposeAnimatedMaxFps    = big.NewInt(1 << 15)
 )
 
 type GetAccountCapabilitiesResponseDataLimits struct {
@@ -463,6 +465,10 @@ type GetAccountCapabilitiesResponseDataLimits struct {
 	MaxUploadSessionFiles int `json:"maxUploadSessionFiles" url:"maxUploadSessionFiles"`
 	// Members the organization may hold, pending invitations included
 	TeamMembers int `json:"teamMembers" url:"teamMembers"`
+	// Upper bound on the CPU cores an FFmpeg job uses at once
+	CPUBurstCores int `json:"cpuBurstCores" url:"cpuBurstCores"`
+	// How many GPU cards an FFmpeg job may name with `gpu`, counted from the smallest: l4, l40s, rtx-pro-6000. 0 means none can be named
+	GpuCards int `json:"gpuCards" url:"gpuCards"`
 	// Largest compose frame, in pixels (width times height)
 	ComposeMaxPixels int `json:"composeMaxPixels" url:"composeMaxPixels"`
 	// Highest compose frame rate
@@ -547,6 +553,20 @@ func (g *GetAccountCapabilitiesResponseDataLimits) GetTeamMembers() int {
 		return 0
 	}
 	return g.TeamMembers
+}
+
+func (g *GetAccountCapabilitiesResponseDataLimits) GetCPUBurstCores() int {
+	if g == nil {
+		return 0
+	}
+	return g.CPUBurstCores
+}
+
+func (g *GetAccountCapabilitiesResponseDataLimits) GetGpuCards() int {
+	if g == nil {
+		return 0
+	}
+	return g.GpuCards
 }
 
 func (g *GetAccountCapabilitiesResponseDataLimits) GetComposeMaxPixels() int {
@@ -663,6 +683,20 @@ func (g *GetAccountCapabilitiesResponseDataLimits) SetTeamMembers(teamMembers in
 	g.require(getAccountCapabilitiesResponseDataLimitsFieldTeamMembers)
 }
 
+// SetCPUBurstCores sets the CPUBurstCores field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetAccountCapabilitiesResponseDataLimits) SetCPUBurstCores(cpuBurstCores int) {
+	g.CPUBurstCores = cpuBurstCores
+	g.require(getAccountCapabilitiesResponseDataLimitsFieldCPUBurstCores)
+}
+
+// SetGpuCards sets the GpuCards field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetAccountCapabilitiesResponseDataLimits) SetGpuCards(gpuCards int) {
+	g.GpuCards = gpuCards
+	g.require(getAccountCapabilitiesResponseDataLimitsFieldGpuCards)
+}
+
 // SetComposeMaxPixels sets the ComposeMaxPixels field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (g *GetAccountCapabilitiesResponseDataLimits) SetComposeMaxPixels(composeMaxPixels int) {
@@ -739,7 +773,7 @@ var (
 )
 
 type GetAccountCapabilitiesResponseDataPlan struct {
-	// Plan slug: free, pro, studio
+	// Plan slug: free, pro, studio, max
 	Slug string `json:"slug" url:"slug"`
 	// Display name
 	Name string `json:"name" url:"name"`
