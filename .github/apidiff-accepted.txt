@@ -1,0 +1,7 @@
+# apidiff findings reviewed and accepted, one exact line each, with the reason above it.
+# A line only matters until the next release becomes the comparison base; delete it then.
+
+# 0.2.0: the API added the chargeableMethods list to GET /billing/state. A struct holding a
+# slice cannot be compared with ==, and BillingState is mostly pointers, so == never meant
+# anything useful on it. Pre-1.0 module.
+- BillingState: old is comparable, new is not
