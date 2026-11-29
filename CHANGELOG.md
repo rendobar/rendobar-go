@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/rendobar/rendobar-go/compare/v0.1.0...v0.2.0) (2026-11-29)
+
+
+### Features
+
+* Max plan, CPU core and GPU card limits ([#5](https://github.com/rendobar/rendobar-go/issues/5)) ([66224c2](https://github.com/rendobar/rendobar-go/commit/66224c210d2bc72e6ac7698d2ebfcb6f6edbb3fe))
+
 ## [0.1.0](https://github.com/rendobar/rendobar-go/compare/v0.1.0...v0.1.0) (2026-11-22)
 
 
