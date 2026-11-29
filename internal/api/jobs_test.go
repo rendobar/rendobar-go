@@ -8790,6 +8790,14 @@ func TestSettersFfmpegParams(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetGpu", func(t *testing.T) {
+		obj := &FfmpegParams{}
+		var fernTestValueGpu *FfmpegParamsGpu
+		obj.SetGpu(fernTestValueGpu)
+		assert.Equal(t, fernTestValueGpu, obj.Gpu)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersFfmpegParams(t *testing.T) {
@@ -8882,6 +8890,39 @@ func TestGettersFfmpegParams(t *testing.T) {
 		_ = obj.GetCompute() // Should return zero value
 	})
 
+	t.Run("GetGpu", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FfmpegParams{}
+		var expected *FfmpegParamsGpu
+		obj.Gpu = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGpu(), "getter should return the property value")
+	})
+
+	t.Run("GetGpu_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FfmpegParams{}
+		obj.Gpu = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGpu(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGpu_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FfmpegParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGpu() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitFfmpegParams(t *testing.T) {
@@ -8955,6 +8996,37 @@ func TestSettersMarkExplicitFfmpegParams(t *testing.T) {
 
 		// Act
 		obj.SetCompute(fernTestValueCompute)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetGpu_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FfmpegParams{}
+		var fernTestValueGpu *FfmpegParamsGpu
+
+		// Act
+		obj.SetGpu(fernTestValueGpu)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -43120,6 +43192,14 @@ func TestSettersListJobsResponseMeta(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPages", func(t *testing.T) {
+		obj := &ListJobsResponseMeta{}
+		var fernTestValuePages int
+		obj.SetPages(fernTestValuePages)
+		assert.Equal(t, fernTestValuePages, obj.Pages)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersListJobsResponseMeta(t *testing.T) {
@@ -43190,6 +43270,29 @@ func TestGettersListJobsResponseMeta(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLimit() // Should return zero value
+	})
+
+	t.Run("GetPages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListJobsResponseMeta{}
+		var expected int
+		obj.Pages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPages(), "getter should return the property value")
+	})
+
+	t.Run("GetPages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListJobsResponseMeta
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPages() // Should return zero value
 	})
 
 }
@@ -43265,6 +43368,37 @@ func TestSettersMarkExplicitListJobsResponseMeta(t *testing.T) {
 
 		// Act
 		obj.SetLimit(fernTestValueLimit)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPages_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListJobsResponseMeta{}
+		var fernTestValuePages int
+
+		// Act
+		obj.SetPages(fernTestValuePages)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -50778,6 +50912,42 @@ func TestEnumFfmpegParamsCompute(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFfmpegParamsComputeFromString("auto")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumFfmpegParamsGpu(t *testing.T) {
+	t.Run("NewFromString_l4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFfmpegParamsGpuFromString("l4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FfmpegParamsGpu("l4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_l40s", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFfmpegParamsGpuFromString("l40s")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FfmpegParamsGpu("l40s"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_rtx_pro_6000", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFfmpegParamsGpuFromString("rtx-pro-6000")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FfmpegParamsGpu("rtx-pro-6000"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFfmpegParamsGpuFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFfmpegParamsGpuFromString("l4")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
