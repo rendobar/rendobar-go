@@ -758,10 +758,10 @@ func TestABadAppNameFailsEveryCallWithoutPanicking(t *testing.T) {
 
 func TestLimitsRoundTrip(t *testing.T) {
 	in := `{"concurrentJobs":20,"maxQueuedJobs":100,"apiRequestsPerMinute":600,"maxJobTimeout":32400,"maxInputFileSize":10737418240,` +
-		`"storageQuota":107374182400,"outputRetentionDays":30,"maxUploadSessionFiles":50,"teamMembers":5,"composeMaxPixels":8294400,` +
+		`"storageQuota":107374182400,"outputRetentionDays":30,"maxUploadSessionFiles":50,"teamMembers":5,"cpuBurstCores":32,"gpuCards":2,"composeMaxPixels":8294400,` +
 		`"composeMaxFps":60,"composeAnimatedMaxPixels":2073600,"composeAnimatedMaxFps":30}`
 	var l Limits
-	if err := json.Unmarshal([]byte(in), &l); err != nil || l.MaxJobTimeout != 9*time.Hour || l.StorageQuota != 107374182400 {
+	if err := json.Unmarshal([]byte(in), &l); err != nil || l.MaxJobTimeout != 9*time.Hour || l.StorageQuota != 107374182400 || l.CPUBurstCores != 32 || l.GPUCards != 2 {
 		t.Fatalf("%+v %v", l, err)
 	}
 	out, err := json.Marshal(l)

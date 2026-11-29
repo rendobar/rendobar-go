@@ -53,6 +53,7 @@ const (
 	PlanFree   PlanSlug = "free"
 	PlanPro    PlanSlug = "pro"
 	PlanStudio PlanSlug = "studio"
+	PlanMax    PlanSlug = "max"
 )
 
 // JobType names a job type, such as JobTypeFfmpeg. The constants in this
@@ -160,7 +161,9 @@ type Limits struct {
 	StorageQuota          int64         `json:"storageQuota"`     // bytes
 	OutputRetentionDays   int           `json:"outputRetentionDays"`
 	MaxUploadSessionFiles int           `json:"maxUploadSessionFiles"`
-	TeamMembers           int           `json:"teamMembers"` // members the workspace may hold, pending invitations included
+	TeamMembers           int           `json:"teamMembers"`   // members the workspace may hold, pending invitations included
+	CPUBurstCores         int           `json:"cpuBurstCores"` // CPU cores an ffmpeg job may burst to
+	GPUCards              int           `json:"gpuCards"`      // GPU cards an ffmpeg job may name, counted from the smallest; 0 means none
 
 	ComposeMaxPixels         int64 `json:"composeMaxPixels"` // largest compose frame, width times height
 	ComposeMaxFPS            int   `json:"composeMaxFps"`
@@ -178,6 +181,8 @@ type wireLimits struct {
 	OutputRetentionDays      int64 `json:"outputRetentionDays"`
 	MaxUploadSessionFiles    int64 `json:"maxUploadSessionFiles"`
 	TeamMembers              int64 `json:"teamMembers"`
+	CpuBurstCores            int64 `json:"cpuBurstCores"`
+	GpuCards                 int64 `json:"gpuCards"`
 	ComposeMaxPixels         int64 `json:"composeMaxPixels"`
 	ComposeMaxFps            int64 `json:"composeMaxFps"`
 	ComposeAnimatedMaxPixels int64 `json:"composeAnimatedMaxPixels"`
@@ -197,6 +202,8 @@ func (l Limits) MarshalJSON() ([]byte, error) {
 		OutputRetentionDays:      int64(l.OutputRetentionDays),
 		MaxUploadSessionFiles:    int64(l.MaxUploadSessionFiles),
 		TeamMembers:              int64(l.TeamMembers),
+		CpuBurstCores:            int64(l.CPUBurstCores),
+		GpuCards:                 int64(l.GPUCards),
 		ComposeMaxPixels:         l.ComposeMaxPixels,
 		ComposeMaxFps:            int64(l.ComposeMaxFPS),
 		ComposeAnimatedMaxPixels: l.ComposeAnimatedMaxPixels,
@@ -220,6 +227,8 @@ func (l *Limits) UnmarshalJSON(b []byte) error {
 		OutputRetentionDays:      int(w.OutputRetentionDays),
 		MaxUploadSessionFiles:    int(w.MaxUploadSessionFiles),
 		TeamMembers:              int(w.TeamMembers),
+		CPUBurstCores:            int(w.CpuBurstCores),
+		GPUCards:                 int(w.GpuCards),
 		ComposeMaxPixels:         int64(w.ComposeMaxPixels),
 		ComposeMaxFPS:            int(w.ComposeMaxFps),
 		ComposeAnimatedMaxPixels: int64(w.ComposeAnimatedMaxPixels),

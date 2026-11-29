@@ -34,7 +34,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a Polar checkout session for Pro subscription ($9/mo).
+// Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a checkout session for the Pro subscription ($9/mo).
 //
 // Example:
 //

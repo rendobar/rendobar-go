@@ -170,7 +170,7 @@ func (p *PlanCheckout) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// CheckoutPlan starts a paid plan, such as PlanPro or PlanStudio. A workspace
+// CheckoutPlan starts a paid plan, such as PlanPro, PlanStudio or PlanMax. A workspace
 // with no paid plan gets a checkout to open. One on another paid plan has its
 // subscription moved, billed pro rata.
 func (b *Billing) CheckoutPlan(ctx context.Context, p CheckoutPlanParams) (*PlanCheckout, error) {
