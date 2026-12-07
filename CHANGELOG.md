@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/rendobar/rendobar-go/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* Client.Status, regenerated from the published spec ([#8](https://github.com/rendobar/rendobar-go/issues/8)) ([37a0860](https://github.com/rendobar/rendobar-go/commit/37a086043ece803aebf6ff5031f7a829a8005c83))
+
 ## [0.2.0](https://github.com/rendobar/rendobar-go/compare/v0.1.0...v0.2.0) (2026-11-29)
 
 
