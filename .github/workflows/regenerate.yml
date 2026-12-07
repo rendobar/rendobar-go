@@ -50,20 +50,26 @@ jobs:
         run: |
           # Compare before fern/openapi.json is overwritten. A breaking change still
           # opens the PR, flagged, and it does not merge itself: the owner decides.
+          # New operations are new SDK methods, so the PR is a feat (a minor release), not a fix.
+          python3 -I .github/added-operations.py fern/openapi.json /tmp/live.json > /tmp/added.txt
+          if [ -s /tmp/added.txt ]; then type=feat; else type=fix; fi
           set +e
           docker run --rm -v "$PWD:/a" -v /tmp:/t tufin/oasdiff:v1.38.0 breaking /a/fern/openapi.json /t/live.json --fail-on ERR | tee /tmp/breaking.txt
           code=${PIPESTATUS[0]}
           set -e
           if [ "$code" = "0" ]; then
-            echo "title=fix: regenerate from the published spec" >> "$GITHUB_OUTPUT"
+            echo "title=$type: regenerate from the published spec" >> "$GITHUB_OUTPUT"
             echo "breaking=false" >> "$GITHUB_OUTPUT"
             echo "note=No breaking change in the spec. The PR merges itself when CI passes." >> "$GITHUB_OUTPUT"
           elif [ "$code" = "1" ]; then
-            echo "title=fix: regenerate from the published spec (BREAKING SPEC CHANGE)" >> "$GITHUB_OUTPUT"
+            echo "title=$type: regenerate from the published spec (BREAKING SPEC CHANGE)" >> "$GITHUB_OUTPUT"
             echo "breaking=true" >> "$GITHUB_OUTPUT"
             echo "note=BREAKING SPEC CHANGE: oasdiff reports breaking changes. This PR does not merge itself: the owner reads them and decides." >> "$GITHUB_OUTPUT"
           else
             echo "oasdiff failed to run (exit $code)"; exit 1
+          fi
+          if [ -s /tmp/added.txt ]; then
+            { echo "added<<ADDED_EOF"; echo "New operations in the spec:"; echo; sed 's/^/- /' /tmp/added.txt; echo "ADDED_EOF"; } >> "$GITHUB_OUTPUT"
           fi
       - name: Regenerate the core
         if: steps.spec.outputs.changed == 'true'
@@ -89,6 +95,8 @@ jobs:
             The published OpenAPI document changed. CI runs the conformance scenarios before this can merge.
 
             ${{ steps.breaking.outputs.note }}
+
+            ${{ steps.breaking.outputs.added }}
       - name: Merge on green, unless the spec change is breaking
         if: steps.cpr.outputs.pull-request-number
         env:
