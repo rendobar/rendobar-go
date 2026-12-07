@@ -1,6 +1,8 @@
 name: release
 # release-please opens a release PR. Merging it tags vX.Y.Z, which is how a Go
-# module is published. Nothing releases until a person merges that PR.
+# module is published, and a tag cannot be taken back. So the release PR merges
+# itself only when it breaks nothing: a release whose notes list breaking changes,
+# or that raises the major, is labelled `breaking` and the owner merges it by hand.
 on:
   push:
     branches: [main]
@@ -13,6 +15,8 @@ jobs:
     outputs:
       released: ${{ steps.rp.outputs.release_created }}
       tag: ${{ steps.rp.outputs.tag_name }}
+      prs_created: ${{ steps.rp.outputs.prs_created }}
+      prs: ${{ steps.rp.outputs.prs }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: rp
@@ -21,6 +25,15 @@ jobs:
           manifest-file: .release-please-manifest.json
           # A PAT lets the release PR trigger CI; GITHUB_TOKEN is the fallback.
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
+  automerge:
+    needs: release-please
+    if: needs.release-please.outputs.prs_created == 'true'
+    permissions: {}
+    uses: rendobar/.github/.github/workflows/release-automerge.yml@main
+    with:
+      prs: ${{ needs.release-please.outputs.prs }}
+    secrets:
+      token: ${{ secrets.RELEASE_TOKEN }}
   index:
     needs: release-please
     if: needs.release-please.outputs.released == 'true'
