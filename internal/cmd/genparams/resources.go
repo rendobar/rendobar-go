@@ -128,6 +128,9 @@ var responses = []struct {
 	{"JobStats", []string{"GET /jobs/stats data"}},
 	{"JobShare", []string{"GET /jobs/{id}/share data", "POST /jobs/{id}/share data"}},
 	{"DeliveriesRetried", []string{"POST /jobs/{id}/deliveries/retry data"}},
+
+	{"ServiceComponent", []string{"#ServiceComponent"}},
+	{"ServiceStatus", []string{"GET /status data"}},
 }
 
 // responseUnions are operations whose 2xx responses together are one
@@ -160,6 +163,8 @@ var responseRenames = map[string]string{
 	"ComposeEffectParamKind":            "ComposeParamKind",
 	"ComposeEffectParamMeasuredAgainst": "ComposeMeasuredAgainst",
 	"InvitationRole":                    "MemberRole",
+	"ServiceComponentStatus":            "ServiceState",
+	"ServiceStatusStatus":               "ServiceState",
 }
 
 // responseFields gives a field the spec leaves a plain string or integer a type the SDK has.

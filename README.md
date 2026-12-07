@@ -251,6 +251,8 @@ Every resource of the API has its own field on the client, under the names `@ren
 | `Compose` | `Effects`, `EngineEffects`, `Validate` |
 | `Notifications` | `List`, `MarkRead` |
 
+`rb.Status(ctx)` reads whether Rendobar is up: an overall `ServiceState` and one entry per product, the same information as https://status.rendobar.com. It needs no API key.
+
 Every call takes a `ctx`. A call that sends a body takes a params struct, such as `CreateWebhookParams`, generated from the API's spec with the same rules as job params. The SDK checks it before sending and refuses a missing field or a value outside a fixed list with an `INVALID_ARGUMENT` `*Error`, one `Problem` each. In an update, a field you leave zero stays as it is:
 
 ```go
@@ -295,7 +297,7 @@ The API may add codes. An unknown one arrives as its own string, so keep a defau
 
 Some calls fail before anything is sent, with `StatusCode` 0:
 
-- `CodeMissingAPIKey`: the client has no key. Set `RENDOBAR_API_KEY` or pass `rendobar.WithAPIKey`. `Jobs.Types` and `Jobs.Schema` need no key.
+- `CodeMissingAPIKey`: the client has no key. Set `RENDOBAR_API_KEY` or pass `rendobar.WithAPIKey`. `Jobs.Types`, `Jobs.Schema` and `Status` need no key.
 - `CodeInvalidAPIKey`: the key does not start with `rb_`.
 - `CodeInvalidArgument`: params or a request body that fail their schema, a malformed ID or job type, or a negative `Limit`, `Offset` or `Page`.
 

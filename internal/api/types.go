@@ -11224,6 +11224,648 @@ func (o OauthScope) Ptr() *OauthScope {
 }
 
 var (
+	serviceComponentFieldID     = big.NewInt(1 << 0)
+	serviceComponentFieldName   = big.NewInt(1 << 1)
+	serviceComponentFieldStatus = big.NewInt(1 << 2)
+)
+
+type ServiceComponent struct {
+	ID   string `json:"id" url:"id"`
+	Name string `json:"name" url:"name"`
+	// `operational`: working normally. `degraded`: some requests are affected. `outage`: not working.
+	Status ServiceComponentStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ServiceComponent) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *ServiceComponent) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+func (s *ServiceComponent) GetStatus() ServiceComponentStatus {
+	if s == nil {
+		return ""
+	}
+	return s.Status
+}
+
+func (s *ServiceComponent) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ServiceComponent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceComponent) SetID(id string) {
+	s.ID = id
+	s.require(serviceComponentFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceComponent) SetName(name string) {
+	s.Name = name
+	s.require(serviceComponentFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceComponent) SetStatus(status ServiceComponentStatus) {
+	s.Status = status
+	s.require(serviceComponentFieldStatus)
+}
+
+func (s *ServiceComponent) UnmarshalJSON(data []byte) error {
+	type unmarshaler ServiceComponent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ServiceComponent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ServiceComponent) MarshalJSON() ([]byte, error) {
+	type embed ServiceComponent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ServiceComponent) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// `operational`: working normally. `degraded`: some requests are affected. `outage`: not working.
+type ServiceComponentStatus string
+
+const (
+	ServiceComponentStatusOperational ServiceComponentStatus = "operational"
+	ServiceComponentStatusDegraded    ServiceComponentStatus = "degraded"
+	ServiceComponentStatusOutage      ServiceComponentStatus = "outage"
+)
+
+func NewServiceComponentStatusFromString(s string) (ServiceComponentStatus, error) {
+	switch s {
+	case "operational":
+		return ServiceComponentStatusOperational, nil
+	case "degraded":
+		return ServiceComponentStatusDegraded, nil
+	case "outage":
+		return ServiceComponentStatusOutage, nil
+	}
+	var t ServiceComponentStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ServiceComponentStatus) Ptr() *ServiceComponentStatus {
+	return &s
+}
+
+var (
+	serviceStatusChangedDataFieldComponent = big.NewInt(1 << 0)
+	serviceStatusChangedDataFieldName      = big.NewInt(1 << 1)
+	serviceStatusChangedDataFieldStatus    = big.NewInt(1 << 2)
+	serviceStatusChangedDataFieldPrevious  = big.NewInt(1 << 3)
+	serviceStatusChangedDataFieldPage      = big.NewInt(1 << 4)
+)
+
+type ServiceStatusChangedData struct {
+	Component string                            `json:"component" url:"component"`
+	Name      string                            `json:"name" url:"name"`
+	Status    *ServiceStatusChangedDataStatus   `json:"status" url:"status"`
+	Previous  *ServiceStatusChangedDataPrevious `json:"previous" url:"previous"`
+	Page      string                            `json:"page" url:"page"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ServiceStatusChangedData) GetComponent() string {
+	if s == nil {
+		return ""
+	}
+	return s.Component
+}
+
+func (s *ServiceStatusChangedData) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+func (s *ServiceStatusChangedData) GetStatus() *ServiceStatusChangedDataStatus {
+	if s == nil {
+		return nil
+	}
+	return s.Status
+}
+
+func (s *ServiceStatusChangedData) GetPrevious() *ServiceStatusChangedDataPrevious {
+	if s == nil {
+		return nil
+	}
+	return s.Previous
+}
+
+func (s *ServiceStatusChangedData) GetPage() string {
+	if s == nil {
+		return ""
+	}
+	return s.Page
+}
+
+func (s *ServiceStatusChangedData) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ServiceStatusChangedData) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetComponent sets the Component field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedData) SetComponent(component string) {
+	s.Component = component
+	s.require(serviceStatusChangedDataFieldComponent)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedData) SetName(name string) {
+	s.Name = name
+	s.require(serviceStatusChangedDataFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedData) SetStatus(status *ServiceStatusChangedDataStatus) {
+	s.Status = status
+	s.require(serviceStatusChangedDataFieldStatus)
+}
+
+// SetPrevious sets the Previous field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedData) SetPrevious(previous *ServiceStatusChangedDataPrevious) {
+	s.Previous = previous
+	s.require(serviceStatusChangedDataFieldPrevious)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedData) SetPage(page string) {
+	s.Page = page
+	s.require(serviceStatusChangedDataFieldPage)
+}
+
+func (s *ServiceStatusChangedData) UnmarshalJSON(data []byte) error {
+	type unmarshaler ServiceStatusChangedData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ServiceStatusChangedData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ServiceStatusChangedData) MarshalJSON() ([]byte, error) {
+	type embed ServiceStatusChangedData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ServiceStatusChangedData) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type ServiceStatusChangedDataPrevious struct {
+	ServiceStatusChangedDataPreviousZero ServiceStatusChangedDataPreviousZero
+	String                               string
+
+	typ string
+}
+
+func (s *ServiceStatusChangedDataPrevious) GetServiceStatusChangedDataPreviousZero() ServiceStatusChangedDataPreviousZero {
+	if s == nil {
+		return ""
+	}
+	return s.ServiceStatusChangedDataPreviousZero
+}
+
+func (s *ServiceStatusChangedDataPrevious) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *ServiceStatusChangedDataPrevious) UnmarshalJSON(data []byte) error {
+	var valueServiceStatusChangedDataPreviousZero ServiceStatusChangedDataPreviousZero
+	if err := json.Unmarshal(data, &valueServiceStatusChangedDataPreviousZero); err == nil {
+		s.typ = "ServiceStatusChangedDataPreviousZero"
+		s.ServiceStatusChangedDataPreviousZero = valueServiceStatusChangedDataPreviousZero
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s ServiceStatusChangedDataPrevious) MarshalJSON() ([]byte, error) {
+	if s.typ == "ServiceStatusChangedDataPreviousZero" || s.ServiceStatusChangedDataPreviousZero != "" {
+		return json.Marshal(s.ServiceStatusChangedDataPreviousZero)
+	}
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type ServiceStatusChangedDataPreviousVisitor interface {
+	VisitServiceStatusChangedDataPreviousZero(ServiceStatusChangedDataPreviousZero) error
+	VisitString(string) error
+}
+
+func (s *ServiceStatusChangedDataPrevious) Accept(visitor ServiceStatusChangedDataPreviousVisitor) error {
+	if s.typ == "ServiceStatusChangedDataPreviousZero" || s.ServiceStatusChangedDataPreviousZero != "" {
+		return visitor.VisitServiceStatusChangedDataPreviousZero(s.ServiceStatusChangedDataPreviousZero)
+	}
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type ServiceStatusChangedDataPreviousZero string
+
+const (
+	ServiceStatusChangedDataPreviousZeroOperational ServiceStatusChangedDataPreviousZero = "operational"
+	ServiceStatusChangedDataPreviousZeroDegraded    ServiceStatusChangedDataPreviousZero = "degraded"
+	ServiceStatusChangedDataPreviousZeroOutage      ServiceStatusChangedDataPreviousZero = "outage"
+)
+
+func NewServiceStatusChangedDataPreviousZeroFromString(s string) (ServiceStatusChangedDataPreviousZero, error) {
+	switch s {
+	case "operational":
+		return ServiceStatusChangedDataPreviousZeroOperational, nil
+	case "degraded":
+		return ServiceStatusChangedDataPreviousZeroDegraded, nil
+	case "outage":
+		return ServiceStatusChangedDataPreviousZeroOutage, nil
+	}
+	var t ServiceStatusChangedDataPreviousZero
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ServiceStatusChangedDataPreviousZero) Ptr() *ServiceStatusChangedDataPreviousZero {
+	return &s
+}
+
+type ServiceStatusChangedDataStatus struct {
+	ServiceStatusChangedDataStatusZero ServiceStatusChangedDataStatusZero
+	String                             string
+
+	typ string
+}
+
+func (s *ServiceStatusChangedDataStatus) GetServiceStatusChangedDataStatusZero() ServiceStatusChangedDataStatusZero {
+	if s == nil {
+		return ""
+	}
+	return s.ServiceStatusChangedDataStatusZero
+}
+
+func (s *ServiceStatusChangedDataStatus) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *ServiceStatusChangedDataStatus) UnmarshalJSON(data []byte) error {
+	var valueServiceStatusChangedDataStatusZero ServiceStatusChangedDataStatusZero
+	if err := json.Unmarshal(data, &valueServiceStatusChangedDataStatusZero); err == nil {
+		s.typ = "ServiceStatusChangedDataStatusZero"
+		s.ServiceStatusChangedDataStatusZero = valueServiceStatusChangedDataStatusZero
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s ServiceStatusChangedDataStatus) MarshalJSON() ([]byte, error) {
+	if s.typ == "ServiceStatusChangedDataStatusZero" || s.ServiceStatusChangedDataStatusZero != "" {
+		return json.Marshal(s.ServiceStatusChangedDataStatusZero)
+	}
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type ServiceStatusChangedDataStatusVisitor interface {
+	VisitServiceStatusChangedDataStatusZero(ServiceStatusChangedDataStatusZero) error
+	VisitString(string) error
+}
+
+func (s *ServiceStatusChangedDataStatus) Accept(visitor ServiceStatusChangedDataStatusVisitor) error {
+	if s.typ == "ServiceStatusChangedDataStatusZero" || s.ServiceStatusChangedDataStatusZero != "" {
+		return visitor.VisitServiceStatusChangedDataStatusZero(s.ServiceStatusChangedDataStatusZero)
+	}
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type ServiceStatusChangedDataStatusZero string
+
+const (
+	ServiceStatusChangedDataStatusZeroOperational ServiceStatusChangedDataStatusZero = "operational"
+	ServiceStatusChangedDataStatusZeroDegraded    ServiceStatusChangedDataStatusZero = "degraded"
+	ServiceStatusChangedDataStatusZeroOutage      ServiceStatusChangedDataStatusZero = "outage"
+)
+
+func NewServiceStatusChangedDataStatusZeroFromString(s string) (ServiceStatusChangedDataStatusZero, error) {
+	switch s {
+	case "operational":
+		return ServiceStatusChangedDataStatusZeroOperational, nil
+	case "degraded":
+		return ServiceStatusChangedDataStatusZeroDegraded, nil
+	case "outage":
+		return ServiceStatusChangedDataStatusZeroOutage, nil
+	}
+	var t ServiceStatusChangedDataStatusZero
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ServiceStatusChangedDataStatusZero) Ptr() *ServiceStatusChangedDataStatusZero {
+	return &s
+}
+
+var (
+	serviceStatusChangedWebhookEventFieldVersion    = big.NewInt(1 << 0)
+	serviceStatusChangedWebhookEventFieldDeliveryID = big.NewInt(1 << 1)
+	serviceStatusChangedWebhookEventFieldTimestamp  = big.NewInt(1 << 2)
+	serviceStatusChangedWebhookEventFieldOrgID      = big.NewInt(1 << 3)
+	serviceStatusChangedWebhookEventFieldData       = big.NewInt(1 << 4)
+)
+
+type ServiceStatusChangedWebhookEvent struct {
+	// Envelope version. A new version is a new shape
+	Version ServiceStatusChangedWebhookEventVersion `json:"version" url:"version"`
+	// Unique per delivery. Retries of one delivery share it
+	DeliveryID string `json:"deliveryId" url:"deliveryId"`
+	// When the event happened (Unix ms)
+	Timestamp int                       `json:"timestamp" url:"timestamp"`
+	OrgID     string                    `json:"orgId" url:"orgId"`
+	Data      *ServiceStatusChangedData `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *ServiceStatusChangedWebhookEvent) GetVersion() ServiceStatusChangedWebhookEventVersion {
+	if s == nil {
+		return ""
+	}
+	return s.Version
+}
+
+func (s *ServiceStatusChangedWebhookEvent) GetDeliveryID() string {
+	if s == nil {
+		return ""
+	}
+	return s.DeliveryID
+}
+
+func (s *ServiceStatusChangedWebhookEvent) GetTimestamp() int {
+	if s == nil {
+		return 0
+	}
+	return s.Timestamp
+}
+
+func (s *ServiceStatusChangedWebhookEvent) GetOrgID() string {
+	if s == nil {
+		return ""
+	}
+	return s.OrgID
+}
+
+func (s *ServiceStatusChangedWebhookEvent) GetData() *ServiceStatusChangedData {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *ServiceStatusChangedWebhookEvent) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *ServiceStatusChangedWebhookEvent) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedWebhookEvent) SetVersion(version ServiceStatusChangedWebhookEventVersion) {
+	s.Version = version
+	s.require(serviceStatusChangedWebhookEventFieldVersion)
+}
+
+// SetDeliveryID sets the DeliveryID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedWebhookEvent) SetDeliveryID(deliveryID string) {
+	s.DeliveryID = deliveryID
+	s.require(serviceStatusChangedWebhookEventFieldDeliveryID)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedWebhookEvent) SetTimestamp(timestamp int) {
+	s.Timestamp = timestamp
+	s.require(serviceStatusChangedWebhookEventFieldTimestamp)
+}
+
+// SetOrgID sets the OrgID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedWebhookEvent) SetOrgID(orgID string) {
+	s.OrgID = orgID
+	s.require(serviceStatusChangedWebhookEventFieldOrgID)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ServiceStatusChangedWebhookEvent) SetData(data *ServiceStatusChangedData) {
+	s.Data = data
+	s.require(serviceStatusChangedWebhookEventFieldData)
+}
+
+func (s *ServiceStatusChangedWebhookEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler ServiceStatusChangedWebhookEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = ServiceStatusChangedWebhookEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *ServiceStatusChangedWebhookEvent) MarshalJSON() ([]byte, error) {
+	type embed ServiceStatusChangedWebhookEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *ServiceStatusChangedWebhookEvent) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Envelope version. A new version is a new shape
+type ServiceStatusChangedWebhookEventVersion string
+
+const (
+	ServiceStatusChangedWebhookEventVersionV1 ServiceStatusChangedWebhookEventVersion = "1"
+)
+
+func NewServiceStatusChangedWebhookEventVersionFromString(s string) (ServiceStatusChangedWebhookEventVersion, error) {
+	switch s {
+	case "1":
+		return ServiceStatusChangedWebhookEventVersionV1, nil
+	}
+	var t ServiceStatusChangedWebhookEventVersion
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ServiceStatusChangedWebhookEventVersion) Ptr() *ServiceStatusChangedWebhookEventVersion {
+	return &s
+}
+
+var (
 	settledDeliveryFieldStorageID = big.NewInt(1 << 0)
 	settledDeliveryFieldStatus    = big.NewInt(1 << 1)
 	settledDeliveryFieldPath      = big.NewInt(1 << 2)
@@ -12317,6 +12959,7 @@ type WebhookPayload struct {
 	JobDeliveriesSettled *JobDeliveriesSettledWebhookEvent
 	BalanceLow           *BalanceLowWebhookEvent
 	BalanceDepleted      *BalanceDepletedWebhookEvent
+	ServiceStatusChanged *ServiceStatusChangedWebhookEvent
 	Test                 *TestWebhookEvent
 
 	rawJSON json.RawMessage
@@ -12399,6 +13042,13 @@ func (w *WebhookPayload) GetBalanceDepleted() *BalanceDepletedWebhookEvent {
 	return w.BalanceDepleted
 }
 
+func (w *WebhookPayload) GetServiceStatusChanged() *ServiceStatusChangedWebhookEvent {
+	if w == nil {
+		return nil
+	}
+	return w.ServiceStatusChanged
+}
+
 func (w *WebhookPayload) GetTest() *TestWebhookEvent {
 	if w == nil {
 		return nil
@@ -12478,6 +13128,12 @@ func (w *WebhookPayload) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		w.BalanceDepleted = value
+	case "service.status_changed":
+		value := new(ServiceStatusChangedWebhookEvent)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		w.ServiceStatusChanged = value
 	case "test":
 		value := new(TestWebhookEvent)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -12523,6 +13179,9 @@ func (w WebhookPayload) MarshalJSON() ([]byte, error) {
 	if w.BalanceDepleted != nil {
 		return internal.MarshalJSONWithExtraProperty(w.BalanceDepleted, "event", "balance.depleted")
 	}
+	if w.ServiceStatusChanged != nil {
+		return internal.MarshalJSONWithExtraProperty(w.ServiceStatusChanged, "event", "service.status_changed")
+	}
 	if w.Test != nil {
 		return internal.MarshalJSONWithExtraProperty(w.Test, "event", "test")
 	}
@@ -12543,6 +13202,7 @@ type WebhookPayloadVisitor interface {
 	VisitJobDeliveriesSettled(*JobDeliveriesSettledWebhookEvent) error
 	VisitBalanceLow(*BalanceLowWebhookEvent) error
 	VisitBalanceDepleted(*BalanceDepletedWebhookEvent) error
+	VisitServiceStatusChanged(*ServiceStatusChangedWebhookEvent) error
 	VisitTest(*TestWebhookEvent) error
 }
 
@@ -12576,6 +13236,9 @@ func (w *WebhookPayload) Accept(visitor WebhookPayloadVisitor) error {
 	}
 	if w.BalanceDepleted != nil {
 		return visitor.VisitBalanceDepleted(w.BalanceDepleted)
+	}
+	if w.ServiceStatusChanged != nil {
+		return visitor.VisitServiceStatusChanged(w.ServiceStatusChanged)
 	}
 	if w.Test != nil {
 		return visitor.VisitTest(w.Test)
@@ -12617,6 +13280,9 @@ func (w *WebhookPayload) validate() error {
 	}
 	if w.BalanceDepleted != nil {
 		fields = append(fields, "balance.depleted")
+	}
+	if w.ServiceStatusChanged != nil {
+		fields = append(fields, "service.status_changed")
 	}
 	if w.Test != nil {
 		fields = append(fields, "test")
