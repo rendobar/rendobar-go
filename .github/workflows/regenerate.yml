@@ -30,7 +30,14 @@ jobs:
           if ! python3 -c "import json,sys;sys.exit(0 if 'SubmitAnyJob' in json.load(open('/tmp/live.json')).get('components',{}).get('schemas',{}) else 1)"; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Production spec is not the typed one yet. Skipping."; exit 0; fi
           python3 -c "import json;json.dump(json.load(open('/tmp/live.json')),open('/tmp/live.norm.json','w'),indent=2,sort_keys=True)"
           python3 -c "import json;json.dump(json.load(open('fern/openapi.json')),open('/tmp/ours.norm.json','w'),indent=2,sort_keys=True)"
-          if cmp -s /tmp/live.norm.json /tmp/ours.norm.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if cmp -s /tmp/live.norm.json /tmp/ours.norm.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            # Production serves main's spec again (a rollback): an open regeneration PR would ship methods it no longer serves.
+            for pr in $(gh pr list --head regenerate/spec --state open --json number --jq '.[].number'); do
+              gh pr close "$pr" --comment "Production serves the spec on main again, so this regeneration no longer applies."
+            done
+            exit 0
+          fi
           # An open PR that already carries this spec is left alone. Regenerating would
           # force-push over the fixes auto-fix may have pushed to it.
           if [ -n "$(gh pr list --head regenerate/spec --state open --json number --jq '.[].number')" ] \
@@ -89,7 +96,8 @@ jobs:
         with:
           token: ${{ secrets.REGEN_TOKEN }}  # a token that triggers CI on the PR (GITHUB_TOKEN would not)
           branch: regenerate/spec
-          commit-message: "fix: regenerate from the published spec"
+          # The squash merge of a one-commit PR takes the commit message, so it carries the feat/fix title.
+          commit-message: ${{ steps.breaking.outputs.title }}
           title: ${{ steps.breaking.outputs.title }}
           body: |
             The published OpenAPI document changed. CI runs the conformance scenarios before this can merge.
@@ -105,7 +113,10 @@ jobs:
           BREAKING: ${{ steps.breaking.outputs.breaking }}
         run: |
           if [ "$BREAKING" = "true" ]; then
-            gh pr merge "$PR" --disable-auto || true
+            gh pr merge "$PR" --disable-auto > /dev/null 2>&1 || true
+            if [ "$(gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null')" != "false" ]; then
+              echo "::error::Could not confirm auto-merge is off for the breaking PR #$PR."; exit 1
+            fi
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f "labels[]=breaking" > /dev/null
           else
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/breaking" > /dev/null 2>&1 || true
