@@ -10,7 +10,7 @@
     "clientName": "Client",
     "enableWireTests": false
   },
-  "originGitCommit": "8ef48210c1af188d64822d61252f9ced27645f69",
+  "originGitCommit": "814a6c7288a1d7050c3fe51a20e5761edc1857d9",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "ciProvider": "github"

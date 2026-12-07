@@ -13,13 +13,14 @@ var (
 	pattern1  = regexp.MustCompile("^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 	pattern2  = regexp.MustCompile("^#?[0-9a-fA-F]{6}$")
 	pattern4  = regexp.MustCompile("^#[0-9a-fA-F]{6}$")
-	pattern6  = regexp.MustCompile("^[0-9a-f]{32}$")
-	pattern8  = regexp.MustCompile("^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
-	pattern7  = regexp.MustCompile("^[a-z0-9-]{2,40}$")
+	pattern7  = regexp.MustCompile("^[0-9a-f]{32}$")
+	pattern9  = regexp.MustCompile("^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
+	pattern8  = regexp.MustCompile("^[a-z0-9-]{2,40}$")
 	pattern5  = regexp.MustCompile("^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
-	pattern9  = regexp.MustCompile("^[a-z]{20}$")
+	pattern10 = regexp.MustCompile("^[a-z]{20}$")
 	pattern3  = regexp.MustCompile("^\\d+(\\.\\d+)?\\s?(b|kb|mb|gb)$")
-	pattern10 = regexp.MustCompile("^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
+	pattern11 = regexp.MustCompile("^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
+	pattern6  = regexp.MustCompile("^data:image\\/(?:png|jpeg|webp|gif|svg\\+xml|x-icon|vnd\\.microsoft\\.icon);base64,[A-Za-z0-9+/]+={0,2}$")
 )
 
 // Spoken language for auto-transcription as an ISO-639-1 code (e.g. en, es, ja), or 'auto' to detect. Ignored when a subtitle file is provided. Default: "auto".
@@ -3121,6 +3122,7 @@ func (v CreateOrgParams) validate(c *check, path string) {
 type UpdateOrgParams struct {
 	Name string `json:"name,omitempty"`
 	Slug string `json:"slug,omitempty"`
+	Logo string `json:"logo,omitempty"`
 }
 
 func (v UpdateOrgParams) validate(c *check, path string) {
@@ -3141,6 +3143,14 @@ func (v UpdateOrgParams) validate(c *check, path string) {
 		}
 		if !pattern5.MatchString(string(v.Slug)) {
 			c.fail(join(path, "slug"), "must match ^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
+		}
+	}
+	if v.Logo != "" {
+		if utf8.RuneCountInString(string(v.Logo)) > 196608 {
+			c.fail(join(path, "logo"), "must be at most 196608 characters")
+		}
+		if !pattern6.MatchString(string(v.Logo)) {
+			c.fail(join(path, "logo"), "must match ^data:image\\/(?:png|jpeg|webp|gif|svg\\+xml|x-icon|vnd\\.microsoft\\.icon);base64,[A-Za-z0-9+/]+={0,2}$")
 		}
 	}
 }
@@ -3409,7 +3419,7 @@ func (v CreateStorageR2Params) MarshalJSON() ([]byte, error) {
 
 func (v CreateStorageR2Params) validate(c *check, path string) {
 	if v.AccountID != "" {
-		if !pattern6.MatchString(string(v.AccountID)) {
+		if !pattern7.MatchString(string(v.AccountID)) {
 			c.fail(join(path, "accountId"), "must match ^[0-9a-f]{32}$")
 		}
 	}
@@ -3424,14 +3434,14 @@ func (v CreateStorageR2Params) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern7.MatchString(string(v.ID)) {
+		if !pattern8.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.Bucket)) {
+		if !pattern9.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3488,7 +3498,7 @@ func (v CreateStorageSupabaseParams) MarshalJSON() ([]byte, error) {
 
 func (v CreateStorageSupabaseParams) validate(c *check, path string) {
 	if v.ProjectRef != "" {
-		if !pattern9.MatchString(string(v.ProjectRef)) {
+		if !pattern10.MatchString(string(v.ProjectRef)) {
 			c.fail(join(path, "projectRef"), "must match ^[a-z]{20}$")
 		}
 	}
@@ -3503,14 +3513,14 @@ func (v CreateStorageSupabaseParams) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern7.MatchString(string(v.ID)) {
+		if !pattern8.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.Bucket)) {
+		if !pattern9.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3540,7 +3550,7 @@ func (v StorageAWSRole) validate(c *check, path string) {
 	if v.RoleARN == "" {
 		c.fail(join(path, "roleArn"), "is required")
 	} else {
-		if !pattern10.MatchString(string(v.RoleARN)) {
+		if !pattern11.MatchString(string(v.RoleARN)) {
 			c.fail(join(path, "roleArn"), "must match ^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
 		}
 	}
@@ -3572,14 +3582,14 @@ func (v CreateStorageS3Params) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern7.MatchString(string(v.ID)) {
+		if !pattern8.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.Bucket)) {
+		if !pattern9.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3619,14 +3629,14 @@ func (v CreateStorageS3CompatibleParams) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern7.MatchString(string(v.ID)) {
+		if !pattern8.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.Bucket)) {
+		if !pattern9.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3720,14 +3730,14 @@ func (v PrepareAWSStorageParams) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern7.MatchString(string(v.ID)) {
+		if !pattern8.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.Bucket)) {
+		if !pattern9.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3753,21 +3763,21 @@ func (v FinishSupabaseParams) validate(c *check, path string) {
 	if v.ProjectRef == "" {
 		c.fail(join(path, "projectRef"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.ProjectRef)) {
+		if !pattern10.MatchString(string(v.ProjectRef)) {
 			c.fail(join(path, "projectRef"), "must match ^[a-z]{20}$")
 		}
 	}
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern7.MatchString(string(v.ID)) {
+		if !pattern8.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.Bucket)) {
+		if !pattern9.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -4045,6 +4055,8 @@ type BillingStateSubscription struct {
 	ChangesInPlace bool `json:"changesInPlace"`
 	// True when a move to a cheaper plan, or to monthly billing, waits for the end of the paid period instead of crediting the difference
 	DowngradesAtPeriodEnd bool `json:"downgradesAtPeriodEnd"`
+	// Unix ms by which this plan needs a payment method saved with Rendobar's current payment provider to keep renewing, or null when nothing is needed
+	PaymentMethodNeededBy *int64 `json:"paymentMethodNeededBy"`
 	// A move waiting for the end of the paid period, or null
 	ScheduledChange *BillingStateSubscriptionScheduledChange `json:"scheduledChange"`
 }
@@ -4274,10 +4286,12 @@ type NotificationsRead struct {
 
 // Org is read from the API. Fields it does not send are zero.
 type Org struct {
-	ID        string     `json:"id"`
-	Name      string     `json:"name"`
-	Slug      string     `json:"slug"`
-	Role      MemberRole `json:"role"`
+	ID   string     `json:"id"`
+	Name string     `json:"name"`
+	Slug string     `json:"slug"`
+	Role MemberRole `json:"role"`
+	// Where to load the workspace logo (GET /orgs/{id}/logo), or null when it has none. The query string changes when the logo does.
+	LogoURL   string     `json:"logoUrl"`
 	CreatedAt UnixMillis `json:"createdAt"`
 }
 
@@ -4295,6 +4309,8 @@ type CurrentOrgDetails struct {
 	MemberRole MemberRole `json:"memberRole"`
 	// True for the shared marketplace-reviewer account, whose content resets daily
 	IsDemo bool `json:"isDemo"`
+	// The workspace logo as an inlined image data URL, or null when it has none
+	Logo string `json:"logo"`
 }
 
 // CurrentOrgSubscription is read from the API. Fields it does not send are zero.

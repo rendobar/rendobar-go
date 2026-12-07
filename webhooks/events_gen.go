@@ -24,6 +24,7 @@ const (
 	JobDeliveriesSettled rendobar.WebhookEvent = "job.deliveries_settled" // Every destination of a job has resolved
 	BalanceLow           rendobar.WebhookEvent = "balance.low"            // The balance fell below the low-balance threshold
 	BalanceDepleted      rendobar.WebhookEvent = "balance.depleted"       // The balance ran out
+	ServiceStatusChanged rendobar.WebhookEvent = "service.status_changed" // A status page product changed state and held it for two checks a minute apart. Opt-in
 	Test                 rendobar.WebhookEvent = "test"                   // A test delivery sent from the dashboard or POST /webhooks/{id}/test
 )
 
@@ -46,6 +47,8 @@ func (*JobDeliveriesSettledData) isPayload() {}
 func (*BalanceLowData) isPayload() {}
 
 func (*BalanceDepletedData) isPayload() {}
+
+func (*ServiceStatusChangedData) isPayload() {}
 
 func (*TestEventData) isPayload() {}
 
@@ -82,6 +85,8 @@ func (e *Event) Payload() (Payload, error) {
 		p = new(BalanceLowData)
 	case BalanceDepleted:
 		p = new(BalanceDepletedData)
+	case ServiceStatusChanged:
+		p = new(ServiceStatusChangedData)
 	case Test:
 		p = new(TestEventData)
 	default:
@@ -237,6 +242,15 @@ type BalanceDepletedData struct {
 	BalanceFormatted   string           `json:"balanceFormatted"`
 	TriggeredByJobID   string           `json:"triggeredByJobId"`
 	TriggeredByJobType rendobar.JobType `json:"triggeredByJobType"`
+}
+
+// ServiceStatusChangedData is read from the API. Fields it does not send are zero.
+type ServiceStatusChangedData struct {
+	Component string `json:"component"`
+	Name      string `json:"name"`
+	Status    string `json:"status"`
+	Previous  string `json:"previous"`
+	Page      string `json:"page"`
 }
 
 // TestEventData is read from the API. Fields it does not send are zero.
