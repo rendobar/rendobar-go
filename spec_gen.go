@@ -4922,6 +4922,35 @@ type DeliveriesRetried struct {
 	Retried int64 `json:"retried"`
 }
 
+// `operational`: working normally. `degraded`: some requests are affected. `outage`: not working.
+//
+// The API may add values, so keep a default branch.
+type ServiceState string
+
+// The ServiceState values this SDK knows.
+const (
+	ServiceStateOperational ServiceState = "operational"
+	ServiceStateDegraded    ServiceState = "degraded"
+	ServiceStateOutage      ServiceState = "outage"
+)
+
+// ServiceComponent is read from the API. Fields it does not send are zero.
+type ServiceComponent struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	// `operational`: working normally. `degraded`: some requests are affected. `outage`: not working.
+	Status ServiceState `json:"status"`
+}
+
+// ServiceStatus is read from the API. Fields it does not send are zero.
+type ServiceStatus struct {
+	// `operational`: working normally. `degraded`: some requests are affected. `outage`: not working.
+	Status     ServiceState       `json:"status"`
+	Components []ServiceComponent `json:"components"`
+	Page       string             `json:"page"`
+	UpdatedAt  string             `json:"updatedAt"`
+}
+
 // uploadStartStatus is a value the API sends.
 //
 // The API may add values, so keep a default branch.

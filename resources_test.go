@@ -585,6 +585,16 @@ func resourceCalls(t *testing.T) []resourceCall {
 				return err
 			}},
 
+		// Status
+		{"Status", 200, `{"data":{"status":"degraded","components":[{"id":"compose","name":"Compose API","status":"degraded"}],"page":"https://status.rendobar.com","updatedAt":"2026-12-06T10:00:00.000Z"}}`,
+			sent{"GET", "/status", "", ""}, func(c *Client) error {
+				s, err := c.Status(ctx)
+				if err == nil && (s.Status != ServiceStateDegraded || len(s.Components) != 1 || s.Components[0].ID != "compose" || s.Components[0].Status != ServiceStateDegraded || s.Page != "https://status.rendobar.com") {
+					t.Errorf("status %+v", s)
+				}
+				return err
+			}},
+
 		// Compose
 		{"Compose.Effects", 200, `{"data":{"effects":[{"type":"blur","group":"stylize","medium":"picture","summary":"Blur","params":{"radius":{"kind":"number","description":"px","min":0,"max":100,"default":4,"unit":"px","keyframes":true}},"required":[]}]}}`,
 			sent{"GET", "/compose/effects", "", ""}, func(c *Client) error {
@@ -962,6 +972,10 @@ func TestSurfaceMatchesTheTypeScriptContract(t *testing.T) {
 	if n := len(resources) - 2; n != len(want)-2 {
 		t.Errorf("the client has %d resources, the list names %d", n, len(want)-2)
 	}
+	// @rendobar/sdk has status() on the client itself, not on a resource.
+	if _, ok := reflect.TypeOf(c).MethodByName("Status"); !ok {
+		t.Error("the client has no method Status")
+	}
 }
 
 // Against the conformance mock, which answers every operation with data its
@@ -1004,6 +1018,7 @@ func TestResourceMethodsReadTheMocksSpecShapes(t *testing.T) {
 		"Orgs.GetSettings":             func() error { _, err := c.Orgs.GetSettings(ctx); return err },
 		"Compose.Effects":              func() error { _, err := c.Compose.Effects(ctx); return err },
 		"Compose.EngineEffects":        func() error { _, err := c.Compose.EngineEffects(ctx); return err },
+		"Status":                       func() error { _, err := c.Status(ctx); return err },
 		"Compose.Validate": func() error {
 			_, err := c.Compose.Validate(ctx, ComposeValidateParams{Params: map[string]any{}})
 			return err

@@ -644,6 +644,11 @@ func TestKeyProblemsFailBeforeSending(t *testing.T) {
 			if _, err := c.Jobs.Types(ctx); err != nil || hits.Load() != 1 {
 				t.Fatalf("the public endpoint needs no key: %v, %d requests", err, hits.Load())
 			}
+			// The test server's {"data":[]} is not a status, so only the request counts here.
+			_, _ = c.Status(ctx)
+			if hits.Load() != 2 {
+				t.Fatalf("Status needs no key: %d requests", hits.Load())
+			}
 		})
 	}
 }

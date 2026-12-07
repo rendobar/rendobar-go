@@ -169,7 +169,7 @@ func WithDeprecationHandler(fn func(DeprecationNotice)) Option {
 }
 
 // New returns a client. With no WithAPIKey it reads RENDOBAR_API_KEY. A client
-// with no key can still call Jobs.Types and Jobs.Schema. Every other call
+// with no key can still call Jobs.Types, Jobs.Schema and Status. Every other call
 // returns an *Error with code MISSING_API_KEY without sending a request, or
 // INVALID_API_KEY when the key does not start with rb_.
 func New(opts ...Option) *Client {
