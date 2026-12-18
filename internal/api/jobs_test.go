@@ -63,6 +63,14 @@ func TestSettersGetJobRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &GetJobRequest{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitGetJobRequest(t *testing.T) {
@@ -74,6 +82,37 @@ func TestSettersMarkExplicitGetJobRequest(t *testing.T) {
 
 		// Act
 		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetJobRequest{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -476,6 +515,51 @@ func TestSettersMarkExplicitListJobsRequest(t *testing.T) {
 
 		// Act
 		obj.SetTo(fernTestValueTo)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSubmitJobRequest(t *testing.T) {
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitJobRequest{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitSubmitJobRequest(t *testing.T) {
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitJobRequest{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -21177,6 +21261,14 @@ func TestSettersJobCompletedOnSubmit(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTerminal", func(t *testing.T) {
+		obj := &JobCompletedOnSubmit{}
+		var fernTestValueTerminal bool
+		obj.SetTerminal(fernTestValueTerminal)
+		assert.Equal(t, fernTestValueTerminal, obj.Terminal)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersJobCompletedOnSubmit(t *testing.T) {
@@ -21259,6 +21351,29 @@ func TestGettersJobCompletedOnSubmit(t *testing.T) {
 		_ = obj.GetURL() // Should return zero value
 	})
 
+	t.Run("GetTerminal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobCompletedOnSubmit{}
+		var expected bool
+		obj.Terminal = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTerminal(), "getter should return the property value")
+	})
+
+	t.Run("GetTerminal_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *JobCompletedOnSubmit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTerminal() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitJobCompletedOnSubmit(t *testing.T) {
@@ -21332,6 +21447,37 @@ func TestSettersMarkExplicitJobCompletedOnSubmit(t *testing.T) {
 
 		// Act
 		obj.SetURL(fernTestValueURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTerminal_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobCompletedOnSubmit{}
+		var fernTestValueTerminal bool
+
+		// Act
+		obj.SetTerminal(fernTestValueTerminal)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -28131,6 +28277,14 @@ func TestSettersJobReplayed(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTerminal", func(t *testing.T) {
+		obj := &JobReplayed{}
+		var fernTestValueTerminal bool
+		obj.SetTerminal(fernTestValueTerminal)
+		assert.Equal(t, fernTestValueTerminal, obj.Terminal)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetIdempotent", func(t *testing.T) {
 		obj := &JobReplayed{}
 		var fernTestValueIdempotent bool
@@ -28186,6 +28340,29 @@ func TestGettersJobReplayed(t *testing.T) {
 			}
 		}()
 		_ = obj.GetStatus() // Should return zero value
+	})
+
+	t.Run("GetTerminal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobReplayed{}
+		var expected bool
+		obj.Terminal = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTerminal(), "getter should return the property value")
+	})
+
+	t.Run("GetTerminal_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *JobReplayed
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTerminal() // Should return zero value
 	})
 
 	t.Run("GetIdempotent", func(t *testing.T) {
@@ -28253,6 +28430,37 @@ func TestSettersMarkExplicitJobReplayed(t *testing.T) {
 
 		// Act
 		obj.SetStatus(fernTestValueStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTerminal_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobReplayed{}
+		var fernTestValueTerminal bool
+
+		// Act
+		obj.SetTerminal(fernTestValueTerminal)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -31084,6 +31292,14 @@ func TestSettersJobType(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLabel", func(t *testing.T) {
+		obj := &JobType{}
+		var fernTestValueLabel string
+		obj.SetLabel(fernTestValueLabel)
+		assert.Equal(t, fernTestValueLabel, obj.Label)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSummary", func(t *testing.T) {
 		obj := &JobType{}
 		var fernTestValueSummary string
@@ -31163,6 +31379,29 @@ func TestGettersJobType(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTag() // Should return zero value
+	})
+
+	t.Run("GetLabel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobType{}
+		var expected string
+		obj.Label = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLabel(), "getter should return the property value")
+	})
+
+	t.Run("GetLabel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *JobType
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLabel() // Should return zero value
 	})
 
 	t.Run("GetSummary", func(t *testing.T) {
@@ -31329,6 +31568,37 @@ func TestSettersMarkExplicitJobType(t *testing.T) {
 
 		// Act
 		obj.SetTag(fernTestValueTag)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLabel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobType{}
+		var fernTestValueLabel string
+
+		// Act
+		obj.SetLabel(fernTestValueLabel)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -34356,6 +34626,14 @@ func TestSettersSubmitAnyJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitAnyJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitAnyJob{}
 		var fernTestValueDestinations []string
@@ -34561,6 +34839,39 @@ func TestGettersSubmitAnyJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAnyJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAnyJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAnyJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -34795,6 +35106,37 @@ func TestSettersMarkExplicitSubmitAnyJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAnyJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -35218,6 +35560,14 @@ func TestSettersSubmitCaptionBurnJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitCaptionBurnJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitCaptionBurnJob{}
 		var fernTestValueDestinations []string
@@ -35423,6 +35773,39 @@ func TestGettersSubmitCaptionBurnJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCaptionBurnJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCaptionBurnJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitCaptionBurnJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -35657,6 +36040,37 @@ func TestSettersMarkExplicitSubmitCaptionBurnJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCaptionBurnJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -36080,6 +36494,14 @@ func TestSettersSubmitCaptionsAnimateJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitCaptionsAnimateJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitCaptionsAnimateJob{}
 		var fernTestValueDestinations []string
@@ -36285,6 +36707,39 @@ func TestGettersSubmitCaptionsAnimateJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCaptionsAnimateJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCaptionsAnimateJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitCaptionsAnimateJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -36519,6 +36974,37 @@ func TestSettersMarkExplicitSubmitCaptionsAnimateJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCaptionsAnimateJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -36942,6 +37428,14 @@ func TestSettersSubmitCompressTargetJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitCompressTargetJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitCompressTargetJob{}
 		var fernTestValueDestinations []string
@@ -37147,6 +37641,39 @@ func TestGettersSubmitCompressTargetJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCompressTargetJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCompressTargetJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitCompressTargetJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -37381,6 +37908,37 @@ func TestSettersMarkExplicitSubmitCompressTargetJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitCompressTargetJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -37804,6 +38362,14 @@ func TestSettersSubmitFfmpegJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitFfmpegJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitFfmpegJob{}
 		var fernTestValueDestinations []string
@@ -38009,6 +38575,39 @@ func TestGettersSubmitFfmpegJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitFfmpegJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitFfmpegJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitFfmpegJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -38243,6 +38842,37 @@ func TestSettersMarkExplicitSubmitFfmpegJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitFfmpegJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -38666,6 +39296,14 @@ func TestSettersSubmitFfprobeJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitFfprobeJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitFfprobeJob{}
 		var fernTestValueDestinations []string
@@ -38871,6 +39509,39 @@ func TestGettersSubmitFfprobeJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitFfprobeJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitFfprobeJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitFfprobeJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -39105,6 +39776,37 @@ func TestSettersMarkExplicitSubmitFfprobeJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitFfprobeJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -39528,6 +40230,14 @@ func TestSettersSubmitImageEditJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitImageEditJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitImageEditJob{}
 		var fernTestValueDestinations []string
@@ -39733,6 +40443,39 @@ func TestGettersSubmitImageEditJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageEditJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageEditJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitImageEditJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -39967,6 +40710,37 @@ func TestSettersMarkExplicitSubmitImageEditJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageEditJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -40390,6 +41164,14 @@ func TestSettersSubmitImageGenerateJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitImageGenerateJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitImageGenerateJob{}
 		var fernTestValueDestinations []string
@@ -40595,6 +41377,39 @@ func TestGettersSubmitImageGenerateJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageGenerateJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageGenerateJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitImageGenerateJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -40829,6 +41644,37 @@ func TestSettersMarkExplicitSubmitImageGenerateJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageGenerateJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -41252,6 +42098,14 @@ func TestSettersSubmitImageUpscaleJob(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitImageUpscaleJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDestinations", func(t *testing.T) {
 		obj := &SubmitImageUpscaleJob{}
 		var fernTestValueDestinations []string
@@ -41457,6 +42311,39 @@ func TestGettersSubmitImageUpscaleJob(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageUpscaleJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageUpscaleJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitImageUpscaleJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
 	})
 
 	t.Run("GetDestinations", func(t *testing.T) {
@@ -41691,6 +42578,37 @@ func TestSettersMarkExplicitSubmitImageUpscaleJob(t *testing.T) {
 
 		// Act
 		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitImageUpscaleJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -43424,11 +44342,11 @@ func TestSettersMarkExplicitListJobsResponseMeta(t *testing.T) {
 
 }
 
-func TestGettersSubmitJobRequest(t *testing.T) {
+func TestGettersSubmitJobRequestBody(t *testing.T) {
 	t.Run("GetSubmitCaptionBurnJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitCaptionBurnJob
 		obj.SubmitCaptionBurnJob = expected
 
@@ -43439,7 +44357,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitCaptionBurnJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitCaptionBurnJob = nil
 
 		// Act & Assert
@@ -43448,7 +44366,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitCaptionBurnJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43461,7 +44379,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitCaptionsAnimateJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitCaptionsAnimateJob
 		obj.SubmitCaptionsAnimateJob = expected
 
@@ -43472,7 +44390,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitCaptionsAnimateJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitCaptionsAnimateJob = nil
 
 		// Act & Assert
@@ -43481,7 +44399,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitCaptionsAnimateJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43494,7 +44412,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitCompressTargetJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitCompressTargetJob
 		obj.SubmitCompressTargetJob = expected
 
@@ -43505,7 +44423,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitCompressTargetJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitCompressTargetJob = nil
 
 		// Act & Assert
@@ -43514,7 +44432,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitCompressTargetJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43527,7 +44445,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitFfmpegJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitFfmpegJob
 		obj.SubmitFfmpegJob = expected
 
@@ -43538,7 +44456,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitFfmpegJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitFfmpegJob = nil
 
 		// Act & Assert
@@ -43547,7 +44465,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitFfmpegJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43560,7 +44478,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitFfprobeJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitFfprobeJob
 		obj.SubmitFfprobeJob = expected
 
@@ -43571,7 +44489,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitFfprobeJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitFfprobeJob = nil
 
 		// Act & Assert
@@ -43580,7 +44498,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitFfprobeJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43593,7 +44511,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitImageEditJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitImageEditJob
 		obj.SubmitImageEditJob = expected
 
@@ -43604,7 +44522,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitImageEditJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitImageEditJob = nil
 
 		// Act & Assert
@@ -43613,7 +44531,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitImageEditJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43626,7 +44544,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitImageGenerateJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitImageGenerateJob
 		obj.SubmitImageGenerateJob = expected
 
@@ -43637,7 +44555,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitImageGenerateJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitImageGenerateJob = nil
 
 		// Act & Assert
@@ -43646,7 +44564,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitImageGenerateJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43659,7 +44577,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitImageUpscaleJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitImageUpscaleJob
 		obj.SubmitImageUpscaleJob = expected
 
@@ -43670,7 +44588,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitImageUpscaleJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitImageUpscaleJob = nil
 
 		// Act & Assert
@@ -43679,7 +44597,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitImageUpscaleJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -43692,7 +44610,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitAnyJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		var expected *SubmitAnyJob
 		obj.SubmitAnyJob = expected
 
@@ -43703,7 +44621,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 	t.Run("GetSubmitAnyJob_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SubmitJobRequest{}
+		obj := &SubmitJobRequestBody{}
 		obj.SubmitAnyJob = nil
 
 		// Act & Assert
@@ -43712,7 +44630,7 @@ func TestGettersSubmitJobRequest(t *testing.T) {
 
 	t.Run("GetSubmitAnyJob_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SubmitJobRequest
+		var obj *SubmitJobRequestBody
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {

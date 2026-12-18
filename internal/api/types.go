@@ -8721,8 +8721,9 @@ func (j JobCompletedWebhookEventVersion) Ptr() *JobCompletedWebhookEventVersion 
 }
 
 var (
-	jobCreatedFieldID     = big.NewInt(1 << 0)
-	jobCreatedFieldStatus = big.NewInt(1 << 1)
+	jobCreatedFieldID       = big.NewInt(1 << 0)
+	jobCreatedFieldStatus   = big.NewInt(1 << 1)
+	jobCreatedFieldTerminal = big.NewInt(1 << 2)
 )
 
 type JobCreated struct {
@@ -8730,6 +8731,8 @@ type JobCreated struct {
 	ID string `json:"id" url:"id"`
 	// Initial status
 	Status JobCreatedStatus `json:"status" url:"status"`
+	// Whether the job has reached a final state, as on GET /jobs/{id}. Always false for a new job.
+	Terminal bool `json:"terminal" url:"terminal"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -8750,6 +8753,13 @@ func (j *JobCreated) GetStatus() JobCreatedStatus {
 		return ""
 	}
 	return j.Status
+}
+
+func (j *JobCreated) GetTerminal() bool {
+	if j == nil {
+		return false
+	}
+	return j.Terminal
 }
 
 func (j *JobCreated) GetExtraProperties() map[string]interface{} {
@@ -8780,6 +8790,13 @@ func (j *JobCreated) SetID(id string) {
 func (j *JobCreated) SetStatus(status JobCreatedStatus) {
 	j.Status = status
 	j.require(jobCreatedFieldStatus)
+}
+
+// SetTerminal sets the Terminal field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobCreated) SetTerminal(terminal bool) {
+	j.Terminal = terminal
+	j.require(jobCreatedFieldTerminal)
 }
 
 func (j *JobCreated) UnmarshalJSON(data []byte) error {

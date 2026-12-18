@@ -49,6 +49,7 @@ var specSkips = map[string]string{
 	"GET /assets/{id}/preview":                               "thumbnail PNG for the dashboard",
 	"GET /orgs/{id}/logo":                                    "serves the workspace logo image to dashboard <img> tags from the logoUrl GET /orgs returns; no SDK use",
 	"GET /status/{component}":                                "uptime-monitor view that answers 503 when degraded. Client.Status carries every component",
+	"GET /status/history":                                    "the status page's 30-day strip of daily worst status. Client.Status carries the live state",
 	"POST /team/invite":                                      "deprecated, Orgs.Members.Invite replaces it",
 	"PATCH /team/role":                                       "deprecated, Orgs.Members.ChangeRole replaces it",
 	"POST /team/remove":                                      "deprecated, Orgs.Members.Remove replaces it",

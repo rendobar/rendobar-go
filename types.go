@@ -67,6 +67,7 @@ const JobTypeCompose JobType = "compose"
 // JobTypeInfo is one live job type, from Jobs.Types.
 type JobTypeInfo struct {
 	Type         JobType  `json:"type"`         // the name to submit, such as ffmpeg
+	Label        string   `json:"label"`        // its display name, such as "Run an FFmpeg command"
 	Tag          string   `json:"tag"`          // its category
 	Summary      string   `json:"summary"`      // one line on what it does
 	AcceptsMedia []string `json:"acceptsMedia"` // the media it reads, such as video or audio

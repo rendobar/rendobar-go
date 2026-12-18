@@ -4291,7 +4291,9 @@ type Org struct {
 	Slug string     `json:"slug"`
 	Role MemberRole `json:"role"`
 	// Where to load the workspace logo (GET /orgs/{id}/logo), or null when it has none. The query string changes when the logo does.
-	LogoURL   string     `json:"logoUrl"`
+	LogoURL string `json:"logoUrl"`
+	// The workspace's plan ID (free|pro|studio|max), the same as subscription.planId on GET /orgs/current
+	Plan      string     `json:"plan"`
 	CreatedAt UnixMillis `json:"createdAt"`
 }
 

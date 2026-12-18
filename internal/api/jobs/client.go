@@ -114,15 +114,17 @@ func (c *Client) ListJobs(
 	return response.Body, nil
 }
 
-// Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types.
+// Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types. Any URL input also takes a completed job's output (`{ "job": "job_..." }`, `job://job_...` or its /dl/ link) and inline `data:image|audio|video/...;base64,` media up to 10 MB. With `wait`, a new job or an idempotent replay is answered 202 with the full job as GET /jobs/{id} returns it, once it is terminal or the wait runs out: read `data.status`.
 //
 // Example:
 //
 //	request := &api.SubmitJobRequest{
-//	    SubmitFfprobeJob: &api.SubmitFfprobeJob{
-//	        Type: api.SubmitFfprobeJobTypeFfprobe,
-//	        Params: &api.FfprobeParams{
-//	            Command: "https://cdn.rendobar.com/assets/examples/sample.mp4",
+//	    Body: &api.SubmitJobRequestBody{
+//	        SubmitFfprobeJob: &api.SubmitFfprobeJob{
+//	            Type: api.SubmitFfprobeJobTypeFfprobe,
+//	            Params: &api.FfprobeParams{
+//	                Command: "https://cdn.rendobar.com/assets/examples/sample.mp4",
+//	            },
 //	        },
 //	    },
 //	}
