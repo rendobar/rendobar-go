@@ -205,6 +205,14 @@ func (j *Jobs) Create(ctx context.Context, p CreateParams) (*Created, error) {
 	if err := json.Unmarshal(raw, &out); err != nil || out.ID == "" {
 		return nil, fmt.Errorf("rendobar: submit response has no job id")
 	}
+	// The generated union picks its variant by exact key set, so a body with a key the
+	// vendored spec lacks (terminal, say) decodes as JobCompletedOnSubmit and the marshal
+	// above drops idempotent. The variant keeps unknown keys as extra properties.
+	if v := res.Data.GetJobCompletedOnSubmit(); v != nil {
+		if replayed, ok := v.GetExtraProperties()["idempotent"].(bool); ok {
+			out.Replayed = replayed
+		}
+	}
 	return &out, nil
 }
 

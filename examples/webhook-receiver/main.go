@@ -317,12 +317,13 @@ func manage(ctx context.Context, rb *rendobar.Client, endpoint *rendobar.Webhook
 	return rotated.SigningSecret, nil
 }
 
-// deliveries finds the test delivery in the endpoint's log and sends it again.
+// deliveries finds the test delivery in the endpoint's log and sends it again. It asks for
+// test events only: a job finishing elsewhere in the account also lands in this log.
 func deliveries(ctx context.Context, rb *rendobar.Client, id string, mock bool) error {
 	var page *rendobar.DeliveryPage
 	for attempt := 0; ; attempt++ {
 		var err error
-		page, err = rb.Webhooks.ListDeliveries(ctx, rendobar.ListDeliveriesParams{EndpointID: id, Limit: 10})
+		page, err = rb.Webhooks.ListDeliveries(ctx, rendobar.ListDeliveriesParams{EndpointID: id, Event: webhooks.Test, Limit: 10})
 		if err != nil {
 			return fmt.Errorf("list deliveries: %w", err)
 		}
