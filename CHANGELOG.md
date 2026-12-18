@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/rendobar/rendobar-go/compare/v0.3.1...v0.4.0) (2026-12-18)
+
+
+### Features
+
+* add the API's newer error codes ([#17](https://github.com/rendobar/rendobar-go/issues/17)) ([435fd7d](https://github.com/rendobar/rendobar-go/commit/435fd7d31aba584a7e996a68aceab79901ade275))
+
+
+### Bug Fixes
+
+* keep Replayed when the submit response gains a field ([#19](https://github.com/rendobar/rendobar-go/issues/19)) ([49b4098](https://github.com/rendobar/rendobar-go/commit/49b40984f40239ffeea799da46d736fac9d40aea))
+
 ## [0.3.1](https://github.com/rendobar/rendobar-go/compare/v0.3.0...v0.3.1) (2026-12-18)
 
 
