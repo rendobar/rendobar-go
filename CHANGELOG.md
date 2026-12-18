@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/rendobar/rendobar-go/compare/v0.3.0...v0.3.1) (2026-12-18)
+
+
+### Performance Improvements
+
+* let the API hold job wait polls ([#14](https://github.com/rendobar/rendobar-go/issues/14)) ([5f65aa8](https://github.com/rendobar/rendobar-go/commit/5f65aa88a245fca8ef227bee2e5334e5ed6a5a79))
+
 ## [0.3.0](https://github.com/rendobar/rendobar-go/compare/v0.2.0...v0.3.0) (2026-12-07)
 
 
