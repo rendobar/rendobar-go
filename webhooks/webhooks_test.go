@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -14,8 +15,13 @@ import (
 )
 
 // The shared vectors from rendobar/openapi: every Rendobar SDK agrees with every case.
+// CI points RENDOBAR_WEBHOOK_VECTORS at the openapi checkout, so a stale local copy cannot hide a new case.
 func TestVectors(t *testing.T) {
-	raw, err := os.ReadFile("testdata/webhook-vectors.json")
+	path := os.Getenv("RENDOBAR_WEBHOOK_VECTORS")
+	if path == "" {
+		path = "testdata/webhook-vectors.json"
+	}
+	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -30,6 +36,7 @@ func TestVectors(t *testing.T) {
 			Secret  *string           `json:"secret"`
 			Now     *int64            `json:"now"`
 			Expect  bool              `json:"expect"`
+			NotFor  []string          `json:"notFor"`
 		} `json:"cases"`
 	}
 	if err := json.Unmarshal(raw, &file); err != nil {
@@ -40,6 +47,9 @@ func TestVectors(t *testing.T) {
 	}
 	for _, c := range file.Cases {
 		t.Run(c.Name, func(t *testing.T) {
+			if slices.Contains(c.NotFor, "go") {
+				t.Skip("the vectors exclude Go from this case")
+			}
 			h := http.Header{}
 			for k, v := range c.Headers {
 				h.Set(k, v)
