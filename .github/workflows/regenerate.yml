@@ -88,7 +88,9 @@ jobs:
           rm -f internal/api/go.mod internal/api/go.sum internal/api/README.md internal/api/CONTRIBUTING.md internal/api/reference.md
           # The typed job params come from the same spec.
           go generate ./...
-          go mod tidy && go build ./... && go vet ./...
+          # Build and vet run in the PR's CI. A wrapper the new core breaks then shows as a
+          # failing PR instead of a regeneration that silently never opens one.
+          go mod tidy
       - name: Open the regeneration PR
         id: cpr
         if: steps.spec.outputs.changed == 'true'
