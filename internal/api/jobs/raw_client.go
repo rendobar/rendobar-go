@@ -179,10 +179,18 @@ func (r *RawClient) SubmitJob(
 		"https://api.rendobar.com",
 	)
 	endpointURL := baseURL + "/jobs"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/json")
 	var response *api.SubmitJobResponse
 	raw, err := r.caller.Call(
 		ctx,
@@ -225,6 +233,13 @@ func (r *RawClient) GetJob(
 		baseURL+"/jobs/%v",
 		request.ID,
 	)
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),

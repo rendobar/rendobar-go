@@ -38,12 +38,15 @@ func (c *CancelJobRequest) SetID(id string) {
 }
 
 var (
-	getJobRequestFieldID = big.NewInt(1 << 0)
+	getJobRequestFieldID   = big.NewInt(1 << 0)
+	getJobRequestFieldWait = big.NewInt(1 << 1)
 )
 
 type GetJobRequest struct {
 	// Job ID (e.g., job_abc123)
 	ID string `json:"-" url:"-"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"-" url:"wait,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -63,6 +66,13 @@ func (g *GetJobRequest) require(field *big.Int) {
 func (g *GetJobRequest) SetID(id string) {
 	g.ID = id
 	g.require(getJobRequestFieldID)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetJobRequest) SetWait(wait *int) {
+	g.Wait = wait
+	g.require(getJobRequestFieldWait)
 }
 
 var (
@@ -199,6 +209,48 @@ func (l *ListJobsRequest) SetFrom(from *int) {
 func (l *ListJobsRequest) SetTo(to *int) {
 	l.To = to
 	l.require(listJobsRequestFieldTo)
+}
+
+var (
+	submitJobRequestFieldWait = big.NewInt(1 << 0)
+)
+
+type SubmitJobRequest struct {
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int                  `json:"-" url:"wait,omitempty"`
+	Body *SubmitJobRequestBody `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SubmitJobRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitJobRequest) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitJobRequestFieldWait)
+}
+
+func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
+	body := new(SubmitJobRequestBody)
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	s.Body = body
+	return nil
+}
+
+func (s *SubmitJobRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(s.Body)
 }
 
 var (
@@ -10243,9 +10295,10 @@ func (j JobCompleteOutputCategory) Ptr() *JobCompleteOutputCategory {
 }
 
 var (
-	jobCompletedOnSubmitFieldID     = big.NewInt(1 << 0)
-	jobCompletedOnSubmitFieldStatus = big.NewInt(1 << 1)
-	jobCompletedOnSubmitFieldURL    = big.NewInt(1 << 2)
+	jobCompletedOnSubmitFieldID       = big.NewInt(1 << 0)
+	jobCompletedOnSubmitFieldStatus   = big.NewInt(1 << 1)
+	jobCompletedOnSubmitFieldURL      = big.NewInt(1 << 2)
+	jobCompletedOnSubmitFieldTerminal = big.NewInt(1 << 3)
 )
 
 type JobCompletedOnSubmit struct {
@@ -10255,6 +10308,8 @@ type JobCompletedOnSubmit struct {
 	Status JobCompletedOnSubmitStatus `json:"status" url:"status"`
 	// Data URL of the result
 	URL *string `json:"url,omitempty" url:"url,omitempty"`
+	// Whether the job has reached a final state, as on GET /jobs/{id}. Always true here.
+	Terminal bool `json:"terminal" url:"terminal"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -10282,6 +10337,13 @@ func (j *JobCompletedOnSubmit) GetURL() *string {
 		return nil
 	}
 	return j.URL
+}
+
+func (j *JobCompletedOnSubmit) GetTerminal() bool {
+	if j == nil {
+		return false
+	}
+	return j.Terminal
 }
 
 func (j *JobCompletedOnSubmit) GetExtraProperties() map[string]interface{} {
@@ -10319,6 +10381,13 @@ func (j *JobCompletedOnSubmit) SetStatus(status JobCompletedOnSubmitStatus) {
 func (j *JobCompletedOnSubmit) SetURL(url *string) {
 	j.URL = url
 	j.require(jobCompletedOnSubmitFieldURL)
+}
+
+// SetTerminal sets the Terminal field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobCompletedOnSubmit) SetTerminal(terminal bool) {
+	j.Terminal = terminal
+	j.require(jobCompletedOnSubmitFieldTerminal)
 }
 
 func (j *JobCompletedOnSubmit) UnmarshalJSON(data []byte) error {
@@ -12957,7 +13026,8 @@ func (j *JobOutputFileMeta) String() string {
 var (
 	jobReplayedFieldID         = big.NewInt(1 << 0)
 	jobReplayedFieldStatus     = big.NewInt(1 << 1)
-	jobReplayedFieldIdempotent = big.NewInt(1 << 2)
+	jobReplayedFieldTerminal   = big.NewInt(1 << 2)
+	jobReplayedFieldIdempotent = big.NewInt(1 << 3)
 )
 
 type JobReplayed struct {
@@ -12965,6 +13035,8 @@ type JobReplayed struct {
 	ID string `json:"id" url:"id"`
 	// That job's current status: any of waiting, dispatched, running, complete, failed, cancelled
 	Status string `json:"status" url:"status"`
+	// Whether that job has reached a final state, as on GET /jobs/{id}
+	Terminal bool `json:"terminal" url:"terminal"`
 	// This submit replayed an earlier one instead of creating a job
 	Idempotent bool `json:"idempotent" url:"idempotent"`
 
@@ -12987,6 +13059,13 @@ func (j *JobReplayed) GetStatus() string {
 		return ""
 	}
 	return j.Status
+}
+
+func (j *JobReplayed) GetTerminal() bool {
+	if j == nil {
+		return false
+	}
+	return j.Terminal
 }
 
 func (j *JobReplayed) GetIdempotent() bool {
@@ -13024,6 +13103,13 @@ func (j *JobReplayed) SetID(id string) {
 func (j *JobReplayed) SetStatus(status string) {
 	j.Status = status
 	j.require(jobReplayedFieldStatus)
+}
+
+// SetTerminal sets the Terminal field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobReplayed) SetTerminal(terminal bool) {
+	j.Terminal = terminal
+	j.require(jobReplayedFieldTerminal)
 }
 
 // SetIdempotent sets the Idempotent field and marks it as non-optional;
@@ -13951,10 +14037,11 @@ func (j *JobStep) String() string {
 var (
 	jobTypeFieldType         = big.NewInt(1 << 0)
 	jobTypeFieldTag          = big.NewInt(1 << 1)
-	jobTypeFieldSummary      = big.NewInt(1 << 2)
-	jobTypeFieldAcceptsMedia = big.NewInt(1 << 3)
-	jobTypeFieldUseCases     = big.NewInt(1 << 4)
-	jobTypeFieldChainsWith   = big.NewInt(1 << 5)
+	jobTypeFieldLabel        = big.NewInt(1 << 2)
+	jobTypeFieldSummary      = big.NewInt(1 << 3)
+	jobTypeFieldAcceptsMedia = big.NewInt(1 << 4)
+	jobTypeFieldUseCases     = big.NewInt(1 << 5)
+	jobTypeFieldChainsWith   = big.NewInt(1 << 6)
 )
 
 type JobType struct {
@@ -13962,6 +14049,8 @@ type JobType struct {
 	Type string `json:"type" url:"type"`
 	// Category tag
 	Tag string `json:"tag" url:"tag"`
+	// Display name in sentence case, for pickers and listings, e.g. "Run an FFmpeg command"
+	Label string `json:"label" url:"label"`
 	// Short description
 	Summary string `json:"summary" url:"summary"`
 	// Accepted media types
@@ -13990,6 +14079,13 @@ func (j *JobType) GetTag() string {
 		return ""
 	}
 	return j.Tag
+}
+
+func (j *JobType) GetLabel() string {
+	if j == nil {
+		return ""
+	}
+	return j.Label
 }
 
 func (j *JobType) GetSummary() string {
@@ -14048,6 +14144,13 @@ func (j *JobType) SetType(type_ string) {
 func (j *JobType) SetTag(tag string) {
 	j.Tag = tag
 	j.require(jobTypeFieldTag)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobType) SetLabel(label string) {
+	j.Label = label
+	j.require(jobTypeFieldLabel)
 }
 
 // SetSummary sets the Summary field and marks it as non-optional;
@@ -15139,8 +15242,9 @@ var (
 	submitAnyJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitAnyJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitAnyJobFieldLabel          = big.NewInt(1 << 5)
-	submitAnyJobFieldDestinations   = big.NewInt(1 << 6)
-	submitAnyJobFieldCallback       = big.NewInt(1 << 7)
+	submitAnyJobFieldWait           = big.NewInt(1 << 6)
+	submitAnyJobFieldDestinations   = big.NewInt(1 << 7)
+	submitAnyJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit any job type, including one newer than your SDK and compose. `params` is validated per type: read GET /jobs/types/{type}/schema for the fields.
@@ -15157,6 +15261,8 @@ type SubmitAnyJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -15209,6 +15315,13 @@ func (s *SubmitAnyJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitAnyJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitAnyJob) GetDestinations() []string {
@@ -15281,6 +15394,13 @@ func (s *SubmitAnyJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitAnyJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitAnyJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAnyJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitAnyJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -15504,8 +15624,9 @@ var (
 	submitCaptionBurnJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitCaptionBurnJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitCaptionBurnJobFieldLabel          = big.NewInt(1 << 5)
-	submitCaptionBurnJobFieldDestinations   = big.NewInt(1 << 6)
-	submitCaptionBurnJobFieldCallback       = big.NewInt(1 << 7)
+	submitCaptionBurnJobFieldWait           = big.NewInt(1 << 6)
+	submitCaptionBurnJobFieldDestinations   = big.NewInt(1 << 7)
+	submitCaptionBurnJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a caption.burn job.
@@ -15521,6 +15642,8 @@ type SubmitCaptionBurnJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -15573,6 +15696,13 @@ func (s *SubmitCaptionBurnJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitCaptionBurnJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitCaptionBurnJob) GetDestinations() []string {
@@ -15645,6 +15775,13 @@ func (s *SubmitCaptionBurnJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitCaptionBurnJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitCaptionBurnJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitCaptionBurnJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitCaptionBurnJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -15888,8 +16025,9 @@ var (
 	submitCaptionsAnimateJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitCaptionsAnimateJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitCaptionsAnimateJobFieldLabel          = big.NewInt(1 << 5)
-	submitCaptionsAnimateJobFieldDestinations   = big.NewInt(1 << 6)
-	submitCaptionsAnimateJobFieldCallback       = big.NewInt(1 << 7)
+	submitCaptionsAnimateJobFieldWait           = big.NewInt(1 << 6)
+	submitCaptionsAnimateJobFieldDestinations   = big.NewInt(1 << 7)
+	submitCaptionsAnimateJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a captions.animate job.
@@ -15905,6 +16043,8 @@ type SubmitCaptionsAnimateJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -15957,6 +16097,13 @@ func (s *SubmitCaptionsAnimateJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitCaptionsAnimateJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitCaptionsAnimateJob) GetDestinations() []string {
@@ -16029,6 +16176,13 @@ func (s *SubmitCaptionsAnimateJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitCaptionsAnimateJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitCaptionsAnimateJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitCaptionsAnimateJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitCaptionsAnimateJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -16272,8 +16426,9 @@ var (
 	submitCompressTargetJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitCompressTargetJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitCompressTargetJobFieldLabel          = big.NewInt(1 << 5)
-	submitCompressTargetJobFieldDestinations   = big.NewInt(1 << 6)
-	submitCompressTargetJobFieldCallback       = big.NewInt(1 << 7)
+	submitCompressTargetJobFieldWait           = big.NewInt(1 << 6)
+	submitCompressTargetJobFieldDestinations   = big.NewInt(1 << 7)
+	submitCompressTargetJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a compress.target job.
@@ -16289,6 +16444,8 @@ type SubmitCompressTargetJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -16341,6 +16498,13 @@ func (s *SubmitCompressTargetJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitCompressTargetJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitCompressTargetJob) GetDestinations() []string {
@@ -16413,6 +16577,13 @@ func (s *SubmitCompressTargetJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitCompressTargetJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitCompressTargetJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitCompressTargetJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitCompressTargetJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -16656,8 +16827,9 @@ var (
 	submitFfmpegJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitFfmpegJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitFfmpegJobFieldLabel          = big.NewInt(1 << 5)
-	submitFfmpegJobFieldDestinations   = big.NewInt(1 << 6)
-	submitFfmpegJobFieldCallback       = big.NewInt(1 << 7)
+	submitFfmpegJobFieldWait           = big.NewInt(1 << 6)
+	submitFfmpegJobFieldDestinations   = big.NewInt(1 << 7)
+	submitFfmpegJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a ffmpeg job.
@@ -16673,6 +16845,8 @@ type SubmitFfmpegJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -16725,6 +16899,13 @@ func (s *SubmitFfmpegJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitFfmpegJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitFfmpegJob) GetDestinations() []string {
@@ -16797,6 +16978,13 @@ func (s *SubmitFfmpegJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitFfmpegJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitFfmpegJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitFfmpegJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitFfmpegJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -17040,8 +17228,9 @@ var (
 	submitFfprobeJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitFfprobeJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitFfprobeJobFieldLabel          = big.NewInt(1 << 5)
-	submitFfprobeJobFieldDestinations   = big.NewInt(1 << 6)
-	submitFfprobeJobFieldCallback       = big.NewInt(1 << 7)
+	submitFfprobeJobFieldWait           = big.NewInt(1 << 6)
+	submitFfprobeJobFieldDestinations   = big.NewInt(1 << 7)
+	submitFfprobeJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a ffprobe job.
@@ -17057,6 +17246,8 @@ type SubmitFfprobeJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -17109,6 +17300,13 @@ func (s *SubmitFfprobeJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitFfprobeJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitFfprobeJob) GetDestinations() []string {
@@ -17181,6 +17379,13 @@ func (s *SubmitFfprobeJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitFfprobeJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitFfprobeJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitFfprobeJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitFfprobeJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -17424,8 +17629,9 @@ var (
 	submitImageEditJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitImageEditJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitImageEditJobFieldLabel          = big.NewInt(1 << 5)
-	submitImageEditJobFieldDestinations   = big.NewInt(1 << 6)
-	submitImageEditJobFieldCallback       = big.NewInt(1 << 7)
+	submitImageEditJobFieldWait           = big.NewInt(1 << 6)
+	submitImageEditJobFieldDestinations   = big.NewInt(1 << 7)
+	submitImageEditJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a image.edit job.
@@ -17441,6 +17647,8 @@ type SubmitImageEditJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -17493,6 +17701,13 @@ func (s *SubmitImageEditJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitImageEditJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitImageEditJob) GetDestinations() []string {
@@ -17565,6 +17780,13 @@ func (s *SubmitImageEditJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitImageEditJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitImageEditJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitImageEditJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitImageEditJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -17808,8 +18030,9 @@ var (
 	submitImageGenerateJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitImageGenerateJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitImageGenerateJobFieldLabel          = big.NewInt(1 << 5)
-	submitImageGenerateJobFieldDestinations   = big.NewInt(1 << 6)
-	submitImageGenerateJobFieldCallback       = big.NewInt(1 << 7)
+	submitImageGenerateJobFieldWait           = big.NewInt(1 << 6)
+	submitImageGenerateJobFieldDestinations   = big.NewInt(1 << 7)
+	submitImageGenerateJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a image.generate job.
@@ -17825,6 +18048,8 @@ type SubmitImageGenerateJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -17877,6 +18102,13 @@ func (s *SubmitImageGenerateJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitImageGenerateJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitImageGenerateJob) GetDestinations() []string {
@@ -17949,6 +18181,13 @@ func (s *SubmitImageGenerateJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitImageGenerateJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitImageGenerateJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitImageGenerateJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitImageGenerateJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -18192,8 +18431,9 @@ var (
 	submitImageUpscaleJobFieldForceAsync     = big.NewInt(1 << 3)
 	submitImageUpscaleJobFieldIdempotencyKey = big.NewInt(1 << 4)
 	submitImageUpscaleJobFieldLabel          = big.NewInt(1 << 5)
-	submitImageUpscaleJobFieldDestinations   = big.NewInt(1 << 6)
-	submitImageUpscaleJobFieldCallback       = big.NewInt(1 << 7)
+	submitImageUpscaleJobFieldWait           = big.NewInt(1 << 6)
+	submitImageUpscaleJobFieldDestinations   = big.NewInt(1 << 7)
+	submitImageUpscaleJobFieldCallback       = big.NewInt(1 << 8)
 )
 
 // Submit a image.upscale job.
@@ -18209,6 +18449,8 @@ type SubmitImageUpscaleJob struct {
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
 	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
 	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
 	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
 	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
 	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
@@ -18261,6 +18503,13 @@ func (s *SubmitImageUpscaleJob) GetLabel() *string {
 		return nil
 	}
 	return s.Label
+}
+
+func (s *SubmitImageUpscaleJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
 }
 
 func (s *SubmitImageUpscaleJob) GetDestinations() []string {
@@ -18333,6 +18582,13 @@ func (s *SubmitImageUpscaleJob) SetIdempotencyKey(idempotencyKey *string) {
 func (s *SubmitImageUpscaleJob) SetLabel(label *string) {
 	s.Label = label
 	s.require(submitImageUpscaleJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitImageUpscaleJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitImageUpscaleJobFieldWait)
 }
 
 // SetDestinations sets the Destinations field and marks it as non-optional;
@@ -19614,7 +19870,7 @@ func (l *ListJobsResponseMeta) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-type SubmitJobRequest struct {
+type SubmitJobRequestBody struct {
 	SubmitCaptionBurnJob     *SubmitCaptionBurnJob
 	SubmitCaptionsAnimateJob *SubmitCaptionsAnimateJob
 	SubmitCompressTargetJob  *SubmitCompressTargetJob
@@ -19628,71 +19884,71 @@ type SubmitJobRequest struct {
 	typ string
 }
 
-func (s *SubmitJobRequest) GetSubmitCaptionBurnJob() *SubmitCaptionBurnJob {
+func (s *SubmitJobRequestBody) GetSubmitCaptionBurnJob() *SubmitCaptionBurnJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitCaptionBurnJob
 }
 
-func (s *SubmitJobRequest) GetSubmitCaptionsAnimateJob() *SubmitCaptionsAnimateJob {
+func (s *SubmitJobRequestBody) GetSubmitCaptionsAnimateJob() *SubmitCaptionsAnimateJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitCaptionsAnimateJob
 }
 
-func (s *SubmitJobRequest) GetSubmitCompressTargetJob() *SubmitCompressTargetJob {
+func (s *SubmitJobRequestBody) GetSubmitCompressTargetJob() *SubmitCompressTargetJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitCompressTargetJob
 }
 
-func (s *SubmitJobRequest) GetSubmitFfmpegJob() *SubmitFfmpegJob {
+func (s *SubmitJobRequestBody) GetSubmitFfmpegJob() *SubmitFfmpegJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitFfmpegJob
 }
 
-func (s *SubmitJobRequest) GetSubmitFfprobeJob() *SubmitFfprobeJob {
+func (s *SubmitJobRequestBody) GetSubmitFfprobeJob() *SubmitFfprobeJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitFfprobeJob
 }
 
-func (s *SubmitJobRequest) GetSubmitImageEditJob() *SubmitImageEditJob {
+func (s *SubmitJobRequestBody) GetSubmitImageEditJob() *SubmitImageEditJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitImageEditJob
 }
 
-func (s *SubmitJobRequest) GetSubmitImageGenerateJob() *SubmitImageGenerateJob {
+func (s *SubmitJobRequestBody) GetSubmitImageGenerateJob() *SubmitImageGenerateJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitImageGenerateJob
 }
 
-func (s *SubmitJobRequest) GetSubmitImageUpscaleJob() *SubmitImageUpscaleJob {
+func (s *SubmitJobRequestBody) GetSubmitImageUpscaleJob() *SubmitImageUpscaleJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitImageUpscaleJob
 }
 
-func (s *SubmitJobRequest) GetSubmitAnyJob() *SubmitAnyJob {
+func (s *SubmitJobRequestBody) GetSubmitAnyJob() *SubmitAnyJob {
 	if s == nil {
 		return nil
 	}
 	return s.SubmitAnyJob
 }
 
-func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+func (s *SubmitJobRequestBody) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitCaptionBurnJob := new(SubmitCaptionBurnJob)
 		if err := json.Unmarshal(data, &valueSubmitCaptionBurnJob); err == nil {
 			s.typ = "SubmitCaptionBurnJob"
@@ -19700,7 +19956,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitCaptionsAnimateJob := new(SubmitCaptionsAnimateJob)
 		if err := json.Unmarshal(data, &valueSubmitCaptionsAnimateJob); err == nil {
 			s.typ = "SubmitCaptionsAnimateJob"
@@ -19708,7 +19964,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitCompressTargetJob := new(SubmitCompressTargetJob)
 		if err := json.Unmarshal(data, &valueSubmitCompressTargetJob); err == nil {
 			s.typ = "SubmitCompressTargetJob"
@@ -19716,7 +19972,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitFfmpegJob := new(SubmitFfmpegJob)
 		if err := json.Unmarshal(data, &valueSubmitFfmpegJob); err == nil {
 			s.typ = "SubmitFfmpegJob"
@@ -19724,7 +19980,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitFfprobeJob := new(SubmitFfprobeJob)
 		if err := json.Unmarshal(data, &valueSubmitFfprobeJob); err == nil {
 			s.typ = "SubmitFfprobeJob"
@@ -19732,7 +19988,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitImageEditJob := new(SubmitImageEditJob)
 		if err := json.Unmarshal(data, &valueSubmitImageEditJob); err == nil {
 			s.typ = "SubmitImageEditJob"
@@ -19740,7 +19996,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitImageGenerateJob := new(SubmitImageGenerateJob)
 		if err := json.Unmarshal(data, &valueSubmitImageGenerateJob); err == nil {
 			s.typ = "SubmitImageGenerateJob"
@@ -19748,7 +20004,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type", "params"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitImageUpscaleJob := new(SubmitImageUpscaleJob)
 		if err := json.Unmarshal(data, &valueSubmitImageUpscaleJob); err == nil {
 			s.typ = "SubmitImageUpscaleJob"
@@ -19756,7 +20012,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "destinations", "callback"}, []string{"type"}) {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type"}) {
 		valueSubmitAnyJob := new(SubmitAnyJob)
 		if err := json.Unmarshal(data, &valueSubmitAnyJob); err == nil {
 			s.typ = "SubmitAnyJob"
@@ -19893,7 +20149,7 @@ func (s *SubmitJobRequest) UnmarshalJSON(data []byte) error {
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
 }
 
-func (s SubmitJobRequest) MarshalJSON() ([]byte, error) {
+func (s SubmitJobRequestBody) MarshalJSON() ([]byte, error) {
 	if s.typ == "SubmitCaptionBurnJob" || s.SubmitCaptionBurnJob != nil {
 		return json.Marshal(s.SubmitCaptionBurnJob)
 	}
@@ -19924,7 +20180,7 @@ func (s SubmitJobRequest) MarshalJSON() ([]byte, error) {
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
 }
 
-type SubmitJobRequestVisitor interface {
+type SubmitJobRequestBodyVisitor interface {
 	VisitSubmitCaptionBurnJob(*SubmitCaptionBurnJob) error
 	VisitSubmitCaptionsAnimateJob(*SubmitCaptionsAnimateJob) error
 	VisitSubmitCompressTargetJob(*SubmitCompressTargetJob) error
@@ -19936,7 +20192,7 @@ type SubmitJobRequestVisitor interface {
 	VisitSubmitAnyJob(*SubmitAnyJob) error
 }
 
-func (s *SubmitJobRequest) Accept(visitor SubmitJobRequestVisitor) error {
+func (s *SubmitJobRequestBody) Accept(visitor SubmitJobRequestBodyVisitor) error {
 	if s.typ == "SubmitCaptionBurnJob" || s.SubmitCaptionBurnJob != nil {
 		return visitor.VisitSubmitCaptionBurnJob(s.SubmitCaptionBurnJob)
 	}
@@ -20075,7 +20331,7 @@ func (s *SubmitJobResponseData) GetJobReplayed() *JobReplayed {
 }
 
 func (s *SubmitJobResponseData) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"id", "status", "url"}, []string{"id", "status"}) {
+	if internal.MatchesObjectKeys(data, []string{"id", "status", "url", "terminal"}, []string{"id", "status", "terminal"}) {
 		valueJobCompletedOnSubmit := new(JobCompletedOnSubmit)
 		if err := json.Unmarshal(data, &valueJobCompletedOnSubmit); err == nil {
 			s.typ = "JobCompletedOnSubmit"
@@ -20083,7 +20339,7 @@ func (s *SubmitJobResponseData) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.MatchesObjectKeys(data, []string{"id", "status", "idempotent"}, []string{"id", "status", "idempotent"}) {
+	if internal.MatchesObjectKeys(data, []string{"id", "status", "terminal", "idempotent"}, []string{"id", "status", "terminal", "idempotent"}) {
 		valueJobReplayed := new(JobReplayed)
 		if err := json.Unmarshal(data, &valueJobReplayed); err == nil {
 			s.typ = "JobReplayed"
@@ -20091,7 +20347,7 @@ func (s *SubmitJobResponseData) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.HasObjectKeys(data, []string{"id", "status"}) {
+	if internal.HasObjectKeys(data, []string{"id", "status", "terminal"}) {
 		valueJobCompletedOnSubmit := new(JobCompletedOnSubmit)
 		if err := json.Unmarshal(data, &valueJobCompletedOnSubmit); err == nil {
 			s.typ = "JobCompletedOnSubmit"
@@ -20099,7 +20355,7 @@ func (s *SubmitJobResponseData) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
-	if internal.HasObjectKeys(data, []string{"id", "status", "idempotent"}) {
+	if internal.HasObjectKeys(data, []string{"id", "status", "terminal", "idempotent"}) {
 		valueJobReplayed := new(JobReplayed)
 		if err := json.Unmarshal(data, &valueJobReplayed); err == nil {
 			s.typ = "JobReplayed"
