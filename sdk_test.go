@@ -128,6 +128,60 @@ func TestWaitStopsOnContextCancel(t *testing.T) {
 	}
 }
 
+func TestServerHold(t *testing.T) {
+	for _, tc := range []struct {
+		left, attempt time.Duration
+		want          int
+	}{
+		{5 * time.Minute, 30 * time.Second, 25},
+		{3*time.Second - time.Millisecond, 30 * time.Second, 2},
+		{900 * time.Millisecond, 30 * time.Second, 0},
+		{5 * time.Minute, 10 * time.Second, 8},
+		{5 * time.Minute, 2 * time.Second, 0},
+		{5 * time.Minute, 0, 25}, // a caller's http.Client with no timeout
+	} {
+		if got := serverHold(tc.left, tc.attempt); got != tc.want {
+			t.Errorf("serverHold(%v, %v) = %d, want %d", tc.left, tc.attempt, got, tc.want)
+		}
+	}
+}
+
+func TestWaitAsksTheAPIToHoldEachPoll(t *testing.T) {
+	var waits []string
+	var n atomic.Int32
+	c, _ := testServer(t, func(w http.ResponseWriter, r *http.Request) {
+		waits = append(waits, r.URL.Query().Get("wait"))
+		if n.Add(1) < 3 {
+			fmt.Fprint(w, jobJSON("running", 0))
+			return
+		}
+		fmt.Fprint(w, jobJSON("complete", 0))
+	})
+	job, err := c.Jobs.Wait(context.Background(), "job_t", &WaitOptions{Interval: 10 * time.Millisecond})
+	if err != nil || job.Status() != StatusComplete {
+		t.Fatalf("%v %v", job, err)
+	}
+	if got := strings.Join(waits, ","); got != "25,25,25" {
+		t.Fatalf("wait values %q", got)
+	}
+}
+
+func TestWaitHoldNeverPassesTheDeadline(t *testing.T) {
+	var waits []string
+	c, _ := testServer(t, func(w http.ResponseWriter, r *http.Request) {
+		waits = append(waits, r.URL.Query().Get("wait"))
+		fmt.Fprint(w, jobJSON("running", 0))
+	})
+	_, err := c.Jobs.Wait(context.Background(), "job_t", &WaitOptions{Timeout: 3 * time.Second, Interval: 10 * time.Millisecond})
+	var te *WaitTimeoutError
+	if !errors.As(err, &te) {
+		t.Fatalf("got %v", err)
+	}
+	if (waits[0] != "2" && waits[0] != "3") || waits[len(waits)-1] != "" {
+		t.Fatalf("wait values %q: want 2 or 3 first and none once under a second is left", waits)
+	}
+}
+
 func TestWaitCallsOnProgressEveryPoll(t *testing.T) {
 	var n atomic.Int32
 	c, _ := testServer(t, func(w http.ResponseWriter, r *http.Request) {

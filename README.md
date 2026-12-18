@@ -160,6 +160,8 @@ fmt.Println(job.Complete.Output.File.URL)
 
 `Jobs.Wait` gives up after 5 minutes until the job reports its own time limit from your plan. It then waits that limit plus 2 minutes from the moment the job reported it. On a timeout it returns `*rendobar.WaitTimeoutError` with the job ID, the last status and the last job read. The job may still finish. `WaitOptions` sets your own `Timeout`, the poll interval and an `OnProgress` callback.
 
+Each poll asks the API to hold the response until the job ends, for up to 25 seconds and never past your `Timeout`, so a job that ends mid-poll returns at once and a 60-second job takes about 3 requests. The poll interval spaces only the polls that come back with the job still running.
+
 ## Job params
 
 Each job type has its own params struct, generated from the API's published schema: `FfmpegParams`, `FfprobeParams`, `CompressTargetParams`, `CaptionBurnParams`, `CaptionsAnimateParams`, `ImageUpscaleParams`, and one struct per model for image generation and editing, such as `ImageGenerateFlux2DevParams`. The struct sets the job type, so a misspelt param or a wrong value type fails to compile.
