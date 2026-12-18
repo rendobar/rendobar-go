@@ -17,14 +17,14 @@ jobs:
         # "go.mod" tests the oldest Go this module claims to support.
         go: ["go.mod", "oldstable", "stable"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0  # the breaking-change check compares with the last release tag
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: rendobar/openapi
           path: .openapi
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: ${{ matrix.go != 'go.mod' && matrix.go || '' }}
           go-version-file: ${{ matrix.go == 'go.mod' && 'go.mod' || '' }}
@@ -48,6 +48,7 @@ jobs:
         # A skipped conformance scenario fails CI: the mock from rendobar/openapi has every route.
         env:
           RENDOBAR_CONFORMANCE_REQUIRE: "1"
+          RENDOBAR_WEBHOOK_VECTORS: ${{ github.workspace }}/.openapi/conformance/webhook-vectors.json
         run: go test -count=1 ./...
       - name: Tests on a 32-bit platform (386)
         if: matrix.go == 'stable'
@@ -71,12 +72,12 @@ jobs:
     # Every example in examples/, against the conformance mock. A change that breaks one cannot merge.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: rendobar/openapi
           path: .openapi
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: stable
           cache-dependency-path: examples/go.sum
