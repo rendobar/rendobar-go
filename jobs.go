@@ -21,6 +21,20 @@ var (
 	waitGrace          = 2 * time.Minute // headroom past that budget for upload and callback
 )
 
+// maxServerHold is the longest a poll asks the API to hold the response (GET /jobs/{id}?wait=N).
+const maxServerHold = 25
+
+// serverHold is the wait= value for one poll: whole seconds left before the
+// deadline, at most maxServerHold, and 2 s under the per-attempt timeout so the
+// held response still arrives in time. 0 means a plain read.
+func serverHold(left, attempt time.Duration) int {
+	n := min(maxServerHold, int(left/time.Second))
+	if attempt > 0 {
+		n = min(n, int(attempt/time.Second)-2)
+	}
+	return max(n, 0)
+}
+
 // Jobs submits jobs, follows them to the end, and reads their output.
 type Jobs struct{ client *Client }
 
@@ -196,6 +210,10 @@ func (j *Jobs) Create(ctx context.Context, p CreateParams) (*Created, error) {
 
 // Get returns the job now.
 func (j *Jobs) Get(ctx context.Context, id string) (*Job, error) {
+	return j.read(ctx, id, nil)
+}
+
+func (j *Jobs) read(ctx context.Context, id string, query url.Values) (*Job, error) {
 	if err := j.client.needKey(); err != nil {
 		return nil, err
 	}
@@ -205,7 +223,7 @@ func (j *Jobs) Get(ctx context.Context, id string) (*Job, error) {
 	var res struct {
 		Data *Job `json:"data"`
 	}
-	if err := j.client.getJSON(ctx, "/jobs/"+url.PathEscape(id), nil, &res); err != nil {
+	if err := j.client.getJSON(ctx, "/jobs/"+url.PathEscape(id), query, &res); err != nil {
 		return nil, err
 	}
 	if res.Data == nil {
@@ -352,12 +370,16 @@ type WaitOptions struct {
 	// time limit, the deadline moves out to that limit plus 2 minutes, counted from
 	// that poll, if that is later.
 	Timeout     time.Duration
-	Interval    time.Duration // first poll gap, default 2s
-	MaxInterval time.Duration // longest poll gap, default 10s
+	Interval    time.Duration // first gap between polls the API held and returned unfinished, default 2s
+	MaxInterval time.Duration // longest such gap, default 10s
 	OnProgress  func(*Job)
 }
 
-// Wait polls until the job completes, fails or is cancelled, and returns it.
+// Wait follows the job until it completes, fails or is cancelled, and returns it.
+// Each poll asks the API to hold the response until the job ends, for up to 25
+// seconds and never past the deadline, so a job that ends mid-poll is seen at
+// once. Interval and MaxInterval only space polls that come back with the job
+// still running.
 //
 // A failed or cancelled job is not an error here. Wait returns it with a nil
 // error, and only a complete job has job.Complete set. Check job.Status()
@@ -386,7 +408,11 @@ func (j *Jobs) Wait(ctx context.Context, id string, o *WaitOptions) (*Job, error
 	adopted := o.Timeout > 0
 	var last *Job
 	for {
-		job, err := j.Get(ctx, id)
+		var query url.Values
+		if n := serverHold(time.Until(deadline), j.client.api.client.Timeout); n > 0 {
+			query = url.Values{"wait": {strconv.Itoa(n)}}
+		}
+		job, err := j.read(ctx, id, query)
 		if err != nil {
 			if ce := contextError(ctx, err, id, last); ce != nil {
 				return last, ce
