@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/rendobar/rendobar-go/compare/v0.4.0...v0.5.0) (2026-12-18)
+
+
+### Features
+
+* regenerate from the published spec ([#12](https://github.com/rendobar/rendobar-go/issues/12)) ([25fba48](https://github.com/rendobar/rendobar-go/commit/25fba48e8aab25cc1de74d2caff51988b0a327a3))
+
 ## [0.4.0](https://github.com/rendobar/rendobar-go/compare/v0.3.1...v0.4.0) (2026-12-18)
 
 
