@@ -124,6 +124,9 @@ type JobInfo struct {
 // JobWaiting is a job queued and not yet dispatched (Job.Waiting).
 type JobWaiting struct {
 	JobInfo
+	// WaitingReason says why the job is not dispatched: "insufficient_credits"
+	// or "concurrency_limit". Empty when neither holds it, and in a list read.
+	WaitingReason string
 }
 
 // JobDispatched is a job handed to a runner that has not started (Job.Dispatched).
@@ -355,8 +358,10 @@ type wireJob struct {
 	Progress  *float64       `json:"progress"`
 	Eta       *float64       `json:"eta"`
 	BootState *wireBootState `json:"bootState"`
-	Output    *JobOutput     `json:"output"`
-	Error     *JobError      `json:"error"`
+
+	WaitingReason *string    `json:"waitingReason"`
+	Output        *JobOutput `json:"output"`
+	Error         *JobError  `json:"error"`
 }
 
 type wireCost struct {
@@ -469,7 +474,7 @@ func (w *wireJob) job() *Job {
 	}
 	switch job.status {
 	case StatusWaiting:
-		job.Waiting = &JobWaiting{JobInfo: info}
+		job.Waiting = &JobWaiting{JobInfo: info, WaitingReason: str(w.WaitingReason)}
 	case StatusDispatched:
 		job.Dispatched = &JobDispatched{JobInfo: info, Progress: w.Progress, ETA: secs(w.Eta)}
 		if b := w.BootState; b != nil {
