@@ -585,6 +585,447 @@ func TestSettersMarkExplicitSubmitJobRequest(t *testing.T) {
 
 }
 
+func TestSettersAudioCensorParams(t *testing.T) {
+	t.Run("SetWords", func(t *testing.T) {
+		obj := &AudioCensorParams{}
+		var fernTestValueWords []string
+		obj.SetWords(fernTestValueWords)
+		assert.Equal(t, fernTestValueWords, obj.Words)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAllow", func(t *testing.T) {
+		obj := &AudioCensorParams{}
+		var fernTestValueAllow []string
+		obj.SetAllow(fernTestValueAllow)
+		assert.Equal(t, fernTestValueAllow, obj.Allow)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetProfanity", func(t *testing.T) {
+		obj := &AudioCensorParams{}
+		var fernTestValueProfanity *bool
+		obj.SetProfanity(fernTestValueProfanity)
+		assert.Equal(t, fernTestValueProfanity, obj.Profanity)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMode", func(t *testing.T) {
+		obj := &AudioCensorParams{}
+		var fernTestValueMode *AudioCensorParamsMode
+		obj.SetMode(fernTestValueMode)
+		assert.Equal(t, fernTestValueMode, obj.Mode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVolume", func(t *testing.T) {
+		obj := &AudioCensorParams{}
+		var fernTestValueVolume *float64
+		obj.SetVolume(fernTestValueVolume)
+		assert.Equal(t, fernTestValueVolume, obj.Volume)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLanguage", func(t *testing.T) {
+		obj := &AudioCensorParams{}
+		var fernTestValueLanguage *AudioCensorParamsLanguage
+		obj.SetLanguage(fernTestValueLanguage)
+		assert.Equal(t, fernTestValueLanguage, obj.Language)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAudioCensorParams(t *testing.T) {
+	t.Run("GetWords", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var expected []string
+		obj.Words = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWords(), "getter should return the property value")
+	})
+
+	t.Run("GetWords_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		obj.Words = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWords(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWords_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWords() // Should return zero value
+	})
+
+	t.Run("GetAllow", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var expected []string
+		obj.Allow = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAllow(), "getter should return the property value")
+	})
+
+	t.Run("GetAllow_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		obj.Allow = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAllow(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAllow_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAllow() // Should return zero value
+	})
+
+	t.Run("GetProfanity", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var expected *bool
+		obj.Profanity = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProfanity(), "getter should return the property value")
+	})
+
+	t.Run("GetProfanity_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		obj.Profanity = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetProfanity(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetProfanity_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProfanity() // Should return zero value
+	})
+
+	t.Run("GetMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var expected *AudioCensorParamsMode
+		obj.Mode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMode(), "getter should return the property value")
+	})
+
+	t.Run("GetMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		obj.Mode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMode() // Should return zero value
+	})
+
+	t.Run("GetVolume", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var expected *float64
+		obj.Volume = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVolume(), "getter should return the property value")
+	})
+
+	t.Run("GetVolume_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		obj.Volume = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVolume(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVolume_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVolume() // Should return zero value
+	})
+
+	t.Run("GetLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var expected *AudioCensorParamsLanguage
+		obj.Language = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetLanguage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		obj.Language = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLanguage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLanguage() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAudioCensorParams(t *testing.T) {
+	t.Run("SetWords_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var fernTestValueWords []string
+
+		// Act
+		obj.SetWords(fernTestValueWords)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAllow_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var fernTestValueAllow []string
+
+		// Act
+		obj.SetAllow(fernTestValueAllow)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetProfanity_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var fernTestValueProfanity *bool
+
+		// Act
+		obj.SetProfanity(fernTestValueProfanity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var fernTestValueMode *AudioCensorParamsMode
+
+		// Act
+		obj.SetMode(fernTestValueMode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVolume_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var fernTestValueVolume *float64
+
+		// Act
+		obj.SetVolume(fernTestValueVolume)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+		var fernTestValueLanguage *AudioCensorParamsLanguage
+
+		// Act
+		obj.SetLanguage(fernTestValueLanguage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersCallbackStatus(t *testing.T) {
 	t.Run("SetStatus", func(t *testing.T) {
 		obj := &CallbackStatus{}
@@ -35511,6 +35952,940 @@ func TestSettersMarkExplicitSubmitAnyJobCallback(t *testing.T) {
 
 }
 
+func TestSettersSubmitAudioCensorJob(t *testing.T) {
+	t.Run("SetType", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueType SubmitAudioCensorJobType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetInputs", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueInputs map[string]any
+		obj.SetInputs(fernTestValueInputs)
+		assert.Equal(t, fernTestValueInputs, obj.Inputs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetParams", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueParams *AudioCensorParams
+		obj.SetParams(fernTestValueParams)
+		assert.Equal(t, fernTestValueParams, obj.Params)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetForceAsync", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueForceAsync *bool
+		obj.SetForceAsync(fernTestValueForceAsync)
+		assert.Equal(t, fernTestValueForceAsync, obj.ForceAsync)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIdempotencyKey", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueIdempotencyKey *string
+		obj.SetIdempotencyKey(fernTestValueIdempotencyKey)
+		assert.Equal(t, fernTestValueIdempotencyKey, obj.IdempotencyKey)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLabel", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueLabel *string
+		obj.SetLabel(fernTestValueLabel)
+		assert.Equal(t, fernTestValueLabel, obj.Label)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWait", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueWait *int
+		obj.SetWait(fernTestValueWait)
+		assert.Equal(t, fernTestValueWait, obj.Wait)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDestinations", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueDestinations []string
+		obj.SetDestinations(fernTestValueDestinations)
+		assert.Equal(t, fernTestValueDestinations, obj.Destinations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCallback", func(t *testing.T) {
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueCallback *SubmitAudioCensorJobCallback
+		obj.SetCallback(fernTestValueCallback)
+		assert.Equal(t, fernTestValueCallback, obj.Callback)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSubmitAudioCensorJob(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected SubmitAudioCensorJobType
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetInputs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected map[string]any
+		obj.Inputs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInputs(), "getter should return the property value")
+	})
+
+	t.Run("GetInputs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.Inputs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInputs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInputs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInputs() // Should return zero value
+	})
+
+	t.Run("GetParams", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected *AudioCensorParams
+		obj.Params = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetParams(), "getter should return the property value")
+	})
+
+	t.Run("GetParams_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.Params = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetParams(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetParams_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetParams() // Should return zero value
+	})
+
+	t.Run("GetForceAsync", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected *bool
+		obj.ForceAsync = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetForceAsync(), "getter should return the property value")
+	})
+
+	t.Run("GetForceAsync_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.ForceAsync = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetForceAsync(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetForceAsync_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetForceAsync() // Should return zero value
+	})
+
+	t.Run("GetIdempotencyKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected *string
+		obj.IdempotencyKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIdempotencyKey(), "getter should return the property value")
+	})
+
+	t.Run("GetIdempotencyKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.IdempotencyKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetIdempotencyKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetIdempotencyKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIdempotencyKey() // Should return zero value
+	})
+
+	t.Run("GetLabel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected *string
+		obj.Label = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLabel(), "getter should return the property value")
+	})
+
+	t.Run("GetLabel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.Label = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLabel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLabel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLabel() // Should return zero value
+	})
+
+	t.Run("GetWait", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected *int
+		obj.Wait = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWait(), "getter should return the property value")
+	})
+
+	t.Run("GetWait_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.Wait = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWait(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWait_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWait() // Should return zero value
+	})
+
+	t.Run("GetDestinations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected []string
+		obj.Destinations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDestinations(), "getter should return the property value")
+	})
+
+	t.Run("GetDestinations_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.Destinations = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDestinations(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDestinations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDestinations() // Should return zero value
+	})
+
+	t.Run("GetCallback", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var expected *SubmitAudioCensorJobCallback
+		obj.Callback = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallback(), "getter should return the property value")
+	})
+
+	t.Run("GetCallback_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		obj.Callback = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallback(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallback_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallback() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSubmitAudioCensorJob(t *testing.T) {
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueType SubmitAudioCensorJobType
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetInputs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueInputs map[string]any
+
+		// Act
+		obj.SetInputs(fernTestValueInputs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetParams_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueParams *AudioCensorParams
+
+		// Act
+		obj.SetParams(fernTestValueParams)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetForceAsync_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueForceAsync *bool
+
+		// Act
+		obj.SetForceAsync(fernTestValueForceAsync)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIdempotencyKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueIdempotencyKey *string
+
+		// Act
+		obj.SetIdempotencyKey(fernTestValueIdempotencyKey)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLabel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueLabel *string
+
+		// Act
+		obj.SetLabel(fernTestValueLabel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWait_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueWait *int
+
+		// Act
+		obj.SetWait(fernTestValueWait)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDestinations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueDestinations []string
+
+		// Act
+		obj.SetDestinations(fernTestValueDestinations)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCallback_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+		var fernTestValueCallback *SubmitAudioCensorJobCallback
+
+		// Act
+		obj.SetCallback(fernTestValueCallback)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSubmitAudioCensorJobCallback(t *testing.T) {
+	t.Run("SetURL", func(t *testing.T) {
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueURL string
+		obj.SetURL(fernTestValueURL)
+		assert.Equal(t, fernTestValueURL, obj.URL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHeaders", func(t *testing.T) {
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueHeaders map[string]string
+		obj.SetHeaders(fernTestValueHeaders)
+		assert.Equal(t, fernTestValueHeaders, obj.Headers)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVerify", func(t *testing.T) {
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueVerify *bool
+		obj.SetVerify(fernTestValueVerify)
+		assert.Equal(t, fernTestValueVerify, obj.Verify)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEvents", func(t *testing.T) {
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueEvents []SubmitAudioCensorJobCallbackEventsItem
+		obj.SetEvents(fernTestValueEvents)
+		assert.Equal(t, fernTestValueEvents, obj.Events)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSubmitAudioCensorJobCallback(t *testing.T) {
+	t.Run("GetURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var expected string
+		obj.URL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetURL(), "getter should return the property value")
+	})
+
+	t.Run("GetURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJobCallback
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetURL() // Should return zero value
+	})
+
+	t.Run("GetHeaders", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var expected map[string]string
+		obj.Headers = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHeaders(), "getter should return the property value")
+	})
+
+	t.Run("GetHeaders_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		obj.Headers = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHeaders(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHeaders_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJobCallback
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHeaders() // Should return zero value
+	})
+
+	t.Run("GetVerify", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var expected *bool
+		obj.Verify = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVerify(), "getter should return the property value")
+	})
+
+	t.Run("GetVerify_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		obj.Verify = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVerify(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVerify_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJobCallback
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVerify() // Should return zero value
+	})
+
+	t.Run("GetEvents", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var expected []SubmitAudioCensorJobCallbackEventsItem
+		obj.Events = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEvents(), "getter should return the property value")
+	})
+
+	t.Run("GetEvents_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		obj.Events = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEvents(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEvents_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJobCallback
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEvents() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSubmitAudioCensorJobCallback(t *testing.T) {
+	t.Run("SetURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueURL string
+
+		// Act
+		obj.SetURL(fernTestValueURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHeaders_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueHeaders map[string]string
+
+		// Act
+		obj.SetHeaders(fernTestValueHeaders)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVerify_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueVerify *bool
+
+		// Act
+		obj.SetVerify(fernTestValueVerify)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEvents_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+		var fernTestValueEvents []SubmitAudioCensorJobCallbackEventsItem
+
+		// Act
+		obj.SetEvents(fernTestValueEvents)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersSubmitCaptionBurnJob(t *testing.T) {
 	t.Run("SetType", func(t *testing.T) {
 		obj := &SubmitCaptionBurnJob{}
@@ -44343,6 +45718,39 @@ func TestSettersMarkExplicitListJobsResponseMeta(t *testing.T) {
 }
 
 func TestGettersSubmitJobRequestBody(t *testing.T) {
+	t.Run("GetSubmitAudioCensorJob", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitJobRequestBody{}
+		var expected *SubmitAudioCensorJob
+		obj.SubmitAudioCensorJob = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSubmitAudioCensorJob(), "getter should return the property value")
+	})
+
+	t.Run("GetSubmitAudioCensorJob_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitJobRequestBody{}
+		obj.SubmitAudioCensorJob = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSubmitAudioCensorJob(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSubmitAudioCensorJob_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitJobRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSubmitAudioCensorJob() // Should return zero value
+	})
+
 	t.Run("GetSubmitCaptionBurnJob", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -44790,6 +46198,39 @@ func TestGettersSubmitJobResponseData(t *testing.T) {
 		_ = obj.GetJobReplayed() // Should return zero value
 	})
 
+}
+
+func TestJSONMarshalingAudioCensorParams(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioCensorParams{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AudioCensorParams
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AudioCensorParams
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AudioCensorParams
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
 }
 
 func TestJSONMarshalingCallbackStatus(t *testing.T) {
@@ -47069,6 +48510,72 @@ func TestJSONMarshalingSubmitAnyJobCallback(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingSubmitAudioCensorJob(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJob{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SubmitAudioCensorJob
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SubmitAudioCensorJob
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SubmitAudioCensorJob
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSubmitAudioCensorJobCallback(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubmitAudioCensorJobCallback{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SubmitAudioCensorJobCallback
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SubmitAudioCensorJobCallback
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SubmitAudioCensorJobCallback
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingSubmitCaptionBurnJob(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -48569,6 +50076,22 @@ func TestOptionalNullableRoundTripJobWaiting(t *testing.T) {
 	})
 }
 
+func TestStringAudioCensorParams(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AudioCensorParams{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringCallbackStatus(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -49673,6 +51196,38 @@ func TestStringSubmitAnyJobCallback(t *testing.T) {
 	})
 }
 
+func TestStringSubmitAudioCensorJob(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SubmitAudioCensorJob{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSubmitAudioCensorJobCallback(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SubmitAudioCensorJobCallback{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJobCallback
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringSubmitCaptionBurnJob(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -49942,6 +51497,757 @@ func TestStringSubmitJobResponse(t *testing.T) {
 		var obj *SubmitJobResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumAudioCensorParamsLanguage(t *testing.T) {
+	t.Run("NewFromString_auto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("auto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("auto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_en", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("en")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("en"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_zh", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("zh")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("zh"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_de", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("de")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("de"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_es", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("es")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("es"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ru", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ru")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ru"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ko", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ko")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ko"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("fr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("fr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ja", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ja")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ja"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("pt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("pt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("tr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("tr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pl", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("pl")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("pl"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ca", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ca")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ca"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nl", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("nl")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("nl"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ar", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ar")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ar"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sv", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sv")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sv"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_it", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("it")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("it"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_id", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("id")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("id"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("hi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("hi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("fi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("fi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_vi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("vi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("vi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_he", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("he")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("he"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_uk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("uk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("uk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_el", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("el")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("el"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ms", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ms")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ms"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cs", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("cs")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("cs"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ro", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ro")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ro"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_da", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("da")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("da"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("hu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("hu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ta", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ta")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ta"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_no", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("no")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("no"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_th", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("th")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("th"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ur", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ur")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ur"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("hr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("hr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("bg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("bg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_lt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("lt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("lt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_la", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("la")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("la"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("mi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("mi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ml", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ml")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ml"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cy", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("cy")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("cy"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_te", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("te")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("te"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fa", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("fa")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("fa"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_lv", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("lv")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("lv"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("bn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("bn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_az", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("az")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("az"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sl", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sl")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sl"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("kn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("kn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_et", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("et")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("et"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("mk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("mk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_br", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("br")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("br"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_eu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("eu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("eu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_is", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("is")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("is"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hy", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("hy")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("hy"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ne", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ne")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ne"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("mn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("mn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bs", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("bs")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("bs"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_kk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("kk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("kk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sq", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sq")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sq"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sw", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sw")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sw"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gl", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("gl")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("gl"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("mr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("mr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pa", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("pa")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("pa"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_si", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("si")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("si"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_km", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("km")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("km"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_yo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("yo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("yo"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_so", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("so")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("so"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_af", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("af")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("af"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_oc", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("oc")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("oc"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ka", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ka")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ka"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_be", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("be")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("be"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("tg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("tg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gu", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("gu")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("gu"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_am", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("am")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("am"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_yi", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("yi")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("yi"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_lo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("lo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("lo"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_uz", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("uz")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("uz"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("fo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("fo"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ht", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ht")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ht"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ps", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ps")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ps"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tk", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("tk")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("tk"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_nn", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("nn")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("nn"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("mt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("mt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sa", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("sa")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("sa"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_lb", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("lb")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("lb"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_my", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("my")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("my"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_bo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("bo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("bo"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tl", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("tl")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("tl"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_mg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("mg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("mg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_as", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("as")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("as"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("tt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("tt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_haw", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("haw")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("haw"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ln", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ln")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ln"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ha", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ha")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ha"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ba", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("ba")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("ba"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jw", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("jw")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("jw"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_su", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("su")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("su"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_yue", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsLanguageFromString("yue")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsLanguage("yue"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAudioCensorParamsLanguageFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAudioCensorParamsLanguageFromString("auto")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAudioCensorParamsMode(t *testing.T) {
+	t.Run("NewFromString_bleep", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsModeFromString("bleep")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsMode("bleep"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_silence", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioCensorParamsModeFromString("silence")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioCensorParamsMode("silence"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAudioCensorParamsModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAudioCensorParamsModeFromString("bleep")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 
@@ -52689,6 +54995,50 @@ func TestEnumSubmitAnyJobCallbackEventsItem(t *testing.T) {
 	})
 }
 
+func TestEnumSubmitAudioCensorJobCallbackEventsItem(t *testing.T) {
+	t.Run("NewFromString_job_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubmitAudioCensorJobCallbackEventsItemFromString("job.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubmitAudioCensorJobCallbackEventsItem("job.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSubmitAudioCensorJobCallbackEventsItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSubmitAudioCensorJobCallbackEventsItemFromString("job.started")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSubmitAudioCensorJobType(t *testing.T) {
+	t.Run("NewFromString_audio_censor", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubmitAudioCensorJobTypeFromString("audio.censor")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubmitAudioCensorJobType("audio.censor"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSubmitAudioCensorJobTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSubmitAudioCensorJobTypeFromString("audio.censor")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumSubmitCaptionBurnJobCallbackEventsItem(t *testing.T) {
 	t.Run("NewFromString_job_started", func(t *testing.T) {
 		t.Parallel()
@@ -53038,6 +55388,29 @@ func TestEnumSubmitImageUpscaleJobType(t *testing.T) {
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
 		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestExtraPropertiesAudioCensorParams(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AudioCensorParams{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioCensorParams
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
@@ -54623,6 +56996,52 @@ func TestExtraPropertiesSubmitAnyJobCallback(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SubmitAnyJobCallback
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSubmitAudioCensorJob(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SubmitAudioCensorJob{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJob
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSubmitAudioCensorJobCallback(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SubmitAudioCensorJobCallback{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubmitAudioCensorJobCallback
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
