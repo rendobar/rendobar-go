@@ -24,6 +24,7 @@
         {"type": "object", "properties": {"maxBytes": {"type": "integer"}}, "required": ["maxBytes"]}
       ]
     },
+    "words": {"type": "array", "maxItems": 3, "default": [], "description": "A list of strings.", "items": {"type": "string", "minLength": 1, "maxLength": 20}},
     "old": {"type": "string", "description": "Deprecated alias for label."}
   }
 }

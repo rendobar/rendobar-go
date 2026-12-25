@@ -236,8 +236,8 @@ func resourceCalls(t *testing.T) []resourceCall {
 				return err
 			}},
 		{"Billing.CheckoutCredits", 200, `{"data":{"checkoutUrl":"https://pay/x","checkoutId":"co_1"}}`,
-			sent{"POST", "/billing/checkout/credits", "", `{"amount":25,"interval":"month"}`}, func(c *Client) error {
-				co, err := c.Billing.CheckoutCredits(ctx, CheckoutCreditsParams{Amount: Ptr(25.0), Interval: CheckoutCreditsIntervalMonth})
+			sent{"POST", "/billing/checkout/credits", "", `{"amount":25}`}, func(c *Client) error {
+				co, err := c.Billing.CheckoutCredits(ctx, CheckoutCreditsParams{Amount: Ptr(25.0)})
 				if err == nil && co.CheckoutID != "co_1" {
 					t.Errorf("checkout %+v", co)
 				}

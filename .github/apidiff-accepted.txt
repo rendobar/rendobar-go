@@ -5,3 +5,14 @@
 # slice cannot be compared with ==, and BillingState is mostly pointers, so == never meant
 # anything useful on it. Pre-1.0 module.
 - BillingState: old is comparable, new is not
+
+# Next release after 0.5.0: the API retired monthly credit top-ups. It refuses interval "month"
+# on POST /billing/checkout/credits and marks that field, creditSchedule and
+# subscription.paymentMethodNeededBy on GET /billing/state as deprecated. The generator leaves
+# deprecated fields out, so the next regeneration removes them. Pre-1.0 module.
+- BillingState.CreditSchedule: removed
+- BillingStateCreditSchedule: removed
+- BillingStateSubscription.PaymentMethodNeededBy: removed
+- CheckoutCreditsInterval: removed
+- CheckoutCreditsIntervalMonth: removed
+- CheckoutCreditsParams.Interval: removed
