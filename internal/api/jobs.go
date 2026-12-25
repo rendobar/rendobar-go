@@ -14770,6 +14770,7 @@ var (
 	jobWaitingFieldTerminal           = big.NewInt(1 << 27)
 	jobWaitingFieldCallback           = big.NewInt(1 << 28)
 	jobWaitingFieldDeliveries         = big.NewInt(1 << 29)
+	jobWaitingFieldWaitingReason      = big.NewInt(1 << 30)
 )
 
 // jobWaitingNullableFields maps the wire names of JobWaiting's nullable fields (required or optional) to their field bits.
@@ -14788,6 +14789,7 @@ var jobWaitingNullableFields = map[string]*big.Int{
 	"retentionExpiresAt": jobWaitingFieldRetentionExpiresAt,
 	"model":              jobWaitingFieldModel,
 	"callback":           jobWaitingFieldCallback,
+	"waitingReason":      jobWaitingFieldWaitingReason,
 }
 
 type JobWaiting struct {
@@ -14849,6 +14851,8 @@ type JobWaiting struct {
 	Callback *CallbackStatus `json:"callback,omitempty" url:"callback,omitempty"`
 	// Where the output was or will be delivered, one entry per destination given at submit. Detail endpoint only; absent when the job had no destinations.
 	Deliveries []*JobDelivery `json:"deliveries,omitempty" url:"deliveries,omitempty"`
+	// Why the job is not dispatched yet: insufficient_credits (balance is 0 or below; add credit) or concurrency_limit (the plan's concurrent jobs are all in use; it starts when one finishes). null when neither holds it. Sent on GET /jobs/{id}, not in the list.
+	WaitingReason *string `json:"waitingReason,omitempty" url:"waitingReason,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -15065,6 +15069,13 @@ func (j *JobWaiting) GetDeliveries() []*JobDelivery {
 		return nil
 	}
 	return j.Deliveries
+}
+
+func (j *JobWaiting) GetWaitingReason() *string {
+	if j == nil {
+		return nil
+	}
+	return j.WaitingReason
 }
 
 func (j *JobWaiting) GetExtraProperties() map[string]interface{} {
@@ -15291,6 +15302,13 @@ func (j *JobWaiting) SetCallback(callback *CallbackStatus) {
 func (j *JobWaiting) SetDeliveries(deliveries []*JobDelivery) {
 	j.Deliveries = deliveries
 	j.require(jobWaitingFieldDeliveries)
+}
+
+// SetWaitingReason sets the WaitingReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobWaiting) SetWaitingReason(waitingReason *string) {
+	j.WaitingReason = waitingReason
+	j.require(jobWaitingFieldWaitingReason)
 }
 
 func (j *JobWaiting) UnmarshalJSON(data []byte) error {

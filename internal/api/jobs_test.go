@@ -32430,6 +32430,14 @@ func TestSettersJobWaiting(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetWaitingReason", func(t *testing.T) {
+		obj := &JobWaiting{}
+		var fernTestValueWaitingReason *string
+		obj.SetWaitingReason(fernTestValueWaitingReason)
+		assert.Equal(t, fernTestValueWaitingReason, obj.WaitingReason)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersJobWaiting(t *testing.T) {
@@ -33311,6 +33319,39 @@ func TestGettersJobWaiting(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDeliveries() // Should return zero value
+	})
+
+	t.Run("GetWaitingReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobWaiting{}
+		var expected *string
+		obj.WaitingReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWaitingReason(), "getter should return the property value")
+	})
+
+	t.Run("GetWaitingReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobWaiting{}
+		obj.WaitingReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWaitingReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWaitingReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *JobWaiting
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWaitingReason() // Should return zero value
 	})
 
 }
@@ -34223,6 +34264,37 @@ func TestSettersMarkExplicitJobWaiting(t *testing.T) {
 
 		// Act
 		obj.SetDeliveries(fernTestValueDeliveries)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWaitingReason_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JobWaiting{}
+		var fernTestValueWaitingReason *string
+
+		// Act
+		obj.SetWaitingReason(fernTestValueWaitingReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -50036,6 +50108,7 @@ func TestOptionalNullableRoundTripJobWaiting(t *testing.T) {
 		"label",
 		"region",
 		"callback",
+		"waitingReason",
 	}
 	marshalToMap := func(t *testing.T, obj *JobWaiting) map[string]json.RawMessage {
 		data, err := json.Marshal(obj)
@@ -50048,7 +50121,7 @@ func TestOptionalNullableRoundTripJobWaiting(t *testing.T) {
 	t.Run("NullPreserved", func(t *testing.T) {
 		t.Parallel()
 		var obj JobWaiting
-		require.NoError(t, json.Unmarshal([]byte(`{"label":null,"region":null,"callback":null}`), &obj))
+		require.NoError(t, json.Unmarshal([]byte(`{"label":null,"region":null,"callback":null,"waitingReason":null}`), &obj))
 		result := marshalToMap(t, &obj)
 		for _, key := range optionalNullableKeys {
 			value, ok := result[key]
