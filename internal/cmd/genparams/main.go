@@ -366,7 +366,7 @@ func (g *gen) typeOfNew(name string, n *node) (goType, kind string) {
 		g.object(name, n, "", "", "")
 		return name, "object"
 	case "array":
-		if !g.requests || n.fields["items"] == nil {
+		if n.fields["items"] == nil {
 			break
 		}
 		elem, kind := g.typeOf(name+"Item", n.fields["items"])

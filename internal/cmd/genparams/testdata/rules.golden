@@ -150,6 +150,8 @@ type RulesParams struct {
 	Nested *RulesNested `json:"nested,omitempty"`
 	Sizing RulesSizing  `json:"sizing,omitempty"`
 	Target RulesTarget  `json:"target,omitempty"`
+	// A list of strings.
+	Words []string `json:"words,omitempty"`
 }
 
 // JobType returns JobTypeRulesTest.
@@ -206,5 +208,13 @@ func (v RulesParams) validate(c *check, path string) {
 	}
 	if v.Target != nil {
 		v.Target.validate(c, join(path, "target"))
+	}
+	if len(v.Words) > 3 {
+		c.fail(join(path, "words"), "must have at most 3 items")
+	}
+	for i, e := range v.Words {
+		if utf8.RuneCountInString(string(e)) > 20 {
+			c.fail(join(join(path, "words"), strconv.Itoa(i)), "must be at most 20 characters")
+		}
 	}
 }

@@ -46,6 +46,7 @@ func TestTypeRulesIgnoreBoundsAndRequiredness(t *testing.T) {
 		{"B", `{"properties":{"b":{"type":"boolean"}}}`, `{"properties":{"b":{"type":"boolean"}},"required":["b"]}`},
 		{"S", `{"properties":{"s":{"type":"string"}}}`, `{"properties":{"s":{"type":"string","maxLength":5}},"required":["s"]}`},
 		{"O", `{"properties":{"o":{"type":"object","properties":{"x":{"type":"string"}}}}}`, `{"properties":{"o":{"type":"object","properties":{"x":{"type":"string"}}}},"required":["o"]}`},
+		{"W", `{"properties":{"w":{"type":"array","items":{"type":"string"}}}}`, `{"properties":{"w":{"type":"array","maxItems":5,"default":[],"items":{"type":"string"}}},"required":["w"]}`},
 		{"N", `{"properties":{"n":{"type":["integer","null"]}}}`, `{"properties":{"n":{"type":"integer"}},"required":["n"]}`},
 	} {
 		if a, b := fieldLine(t, tc.a, tc.field), fieldLine(t, tc.b, tc.field); a != b {
