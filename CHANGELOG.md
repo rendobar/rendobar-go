@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/rendobar/rendobar-go/compare/v0.5.0...v0.5.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* generate array job params ([#23](https://github.com/rendobar/rendobar-go/issues/23)) ([ec13cd9](https://github.com/rendobar/rendobar-go/commit/ec13cd9cf35efaf6fc23f91cd4c8886c7565c307))
+
 ## [0.5.0](https://github.com/rendobar/rendobar-go/compare/v0.4.0...v0.5.0) (2026-12-18)
 
 
