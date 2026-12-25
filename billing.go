@@ -114,8 +114,7 @@ func (b *Billing) History(ctx context.Context, p PageParams) (*InvoicePage, erro
 	return &InvoicePage{Invoices: items, Meta: meta}, nil
 }
 
-// CheckoutCredits starts a credit purchase and returns the checkout to open.
-// Leave Interval empty for a one-time top-up.
+// CheckoutCredits starts a one-time credit purchase and returns the checkout to open.
 func (b *Billing) CheckoutCredits(ctx context.Context, p CheckoutCreditsParams) (*Checkout, error) {
 	if err := valid(p); err != nil {
 		return nil, err
