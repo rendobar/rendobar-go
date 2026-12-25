@@ -254,6 +254,522 @@ func (s *SubmitJobRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	audioCensorParamsFieldWords     = big.NewInt(1 << 0)
+	audioCensorParamsFieldAllow     = big.NewInt(1 << 1)
+	audioCensorParamsFieldProfanity = big.NewInt(1 << 2)
+	audioCensorParamsFieldMode      = big.NewInt(1 << 3)
+	audioCensorParamsFieldVolume    = big.NewInt(1 << 4)
+	audioCensorParamsFieldLanguage  = big.NewInt(1 << 5)
+)
+
+// Params of the audio.censor job.
+type AudioCensorParams struct {
+	// Words and phrases to cover, on top of the built-in list. Case and punctuation are ignored. A phrase matches consecutive spoken words. `*` is a wildcard inside a word.
+	Words []string `json:"words,omitempty" url:"words,omitempty"`
+	// Words and phrases to leave out of the built-in list, such as `damn` or `hell*`. Same rules as `words`. An entry in `words` is still covered.
+	Allow []string `json:"allow,omitempty" url:"allow,omitempty"`
+	// Cover the built-in English profanity list. It applies to English speech only, `words` apply in every language.
+	Profanity *bool `json:"profanity,omitempty" url:"profanity,omitempty"`
+	// `bleep` plays a 1 kHz tone, or the `sound` input, over each covered word. `silence` drops the audio to zero.
+	Mode *AudioCensorParamsMode `json:"mode,omitempty" url:"mode,omitempty"`
+	// Gain on the bleep in dB, for the tone or the `sound` input. 0 leaves it as it is.
+	Volume *float64 `json:"volume,omitempty" url:"volume,omitempty"`
+	// Spoken language as an ISO-639-1 code (en, es, ja), or `auto` to detect.
+	Language *AudioCensorParamsLanguage `json:"language,omitempty" url:"language,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AudioCensorParams) GetWords() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Words
+}
+
+func (a *AudioCensorParams) GetAllow() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Allow
+}
+
+func (a *AudioCensorParams) GetProfanity() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Profanity
+}
+
+func (a *AudioCensorParams) GetMode() *AudioCensorParamsMode {
+	if a == nil {
+		return nil
+	}
+	return a.Mode
+}
+
+func (a *AudioCensorParams) GetVolume() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.Volume
+}
+
+func (a *AudioCensorParams) GetLanguage() *AudioCensorParamsLanguage {
+	if a == nil {
+		return nil
+	}
+	return a.Language
+}
+
+func (a *AudioCensorParams) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AudioCensorParams) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetWords sets the Words field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioCensorParams) SetWords(words []string) {
+	a.Words = words
+	a.require(audioCensorParamsFieldWords)
+}
+
+// SetAllow sets the Allow field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioCensorParams) SetAllow(allow []string) {
+	a.Allow = allow
+	a.require(audioCensorParamsFieldAllow)
+}
+
+// SetProfanity sets the Profanity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioCensorParams) SetProfanity(profanity *bool) {
+	a.Profanity = profanity
+	a.require(audioCensorParamsFieldProfanity)
+}
+
+// SetMode sets the Mode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioCensorParams) SetMode(mode *AudioCensorParamsMode) {
+	a.Mode = mode
+	a.require(audioCensorParamsFieldMode)
+}
+
+// SetVolume sets the Volume field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioCensorParams) SetVolume(volume *float64) {
+	a.Volume = volume
+	a.require(audioCensorParamsFieldVolume)
+}
+
+// SetLanguage sets the Language field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioCensorParams) SetLanguage(language *AudioCensorParamsLanguage) {
+	a.Language = language
+	a.require(audioCensorParamsFieldLanguage)
+}
+
+func (a *AudioCensorParams) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudioCensorParams
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AudioCensorParams(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AudioCensorParams) MarshalJSON() ([]byte, error) {
+	type embed AudioCensorParams
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AudioCensorParams) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// Spoken language as an ISO-639-1 code (en, es, ja), or `auto` to detect.
+type AudioCensorParamsLanguage string
+
+const (
+	AudioCensorParamsLanguageAuto AudioCensorParamsLanguage = "auto"
+	AudioCensorParamsLanguageEn   AudioCensorParamsLanguage = "en"
+	AudioCensorParamsLanguageZh   AudioCensorParamsLanguage = "zh"
+	AudioCensorParamsLanguageDe   AudioCensorParamsLanguage = "de"
+	AudioCensorParamsLanguageEs   AudioCensorParamsLanguage = "es"
+	AudioCensorParamsLanguageRu   AudioCensorParamsLanguage = "ru"
+	AudioCensorParamsLanguageKo   AudioCensorParamsLanguage = "ko"
+	AudioCensorParamsLanguageFr   AudioCensorParamsLanguage = "fr"
+	AudioCensorParamsLanguageJa   AudioCensorParamsLanguage = "ja"
+	AudioCensorParamsLanguagePt   AudioCensorParamsLanguage = "pt"
+	AudioCensorParamsLanguageTr   AudioCensorParamsLanguage = "tr"
+	AudioCensorParamsLanguagePl   AudioCensorParamsLanguage = "pl"
+	AudioCensorParamsLanguageCa   AudioCensorParamsLanguage = "ca"
+	AudioCensorParamsLanguageNl   AudioCensorParamsLanguage = "nl"
+	AudioCensorParamsLanguageAr   AudioCensorParamsLanguage = "ar"
+	AudioCensorParamsLanguageSv   AudioCensorParamsLanguage = "sv"
+	AudioCensorParamsLanguageIt   AudioCensorParamsLanguage = "it"
+	AudioCensorParamsLanguageID   AudioCensorParamsLanguage = "id"
+	AudioCensorParamsLanguageHi   AudioCensorParamsLanguage = "hi"
+	AudioCensorParamsLanguageFi   AudioCensorParamsLanguage = "fi"
+	AudioCensorParamsLanguageVi   AudioCensorParamsLanguage = "vi"
+	AudioCensorParamsLanguageHe   AudioCensorParamsLanguage = "he"
+	AudioCensorParamsLanguageUk   AudioCensorParamsLanguage = "uk"
+	AudioCensorParamsLanguageEl   AudioCensorParamsLanguage = "el"
+	AudioCensorParamsLanguageMs   AudioCensorParamsLanguage = "ms"
+	AudioCensorParamsLanguageCs   AudioCensorParamsLanguage = "cs"
+	AudioCensorParamsLanguageRo   AudioCensorParamsLanguage = "ro"
+	AudioCensorParamsLanguageDa   AudioCensorParamsLanguage = "da"
+	AudioCensorParamsLanguageHu   AudioCensorParamsLanguage = "hu"
+	AudioCensorParamsLanguageTa   AudioCensorParamsLanguage = "ta"
+	AudioCensorParamsLanguageNo   AudioCensorParamsLanguage = "no"
+	AudioCensorParamsLanguageTh   AudioCensorParamsLanguage = "th"
+	AudioCensorParamsLanguageUr   AudioCensorParamsLanguage = "ur"
+	AudioCensorParamsLanguageHr   AudioCensorParamsLanguage = "hr"
+	AudioCensorParamsLanguageBg   AudioCensorParamsLanguage = "bg"
+	AudioCensorParamsLanguageLt   AudioCensorParamsLanguage = "lt"
+	AudioCensorParamsLanguageLa   AudioCensorParamsLanguage = "la"
+	AudioCensorParamsLanguageMi   AudioCensorParamsLanguage = "mi"
+	AudioCensorParamsLanguageMl   AudioCensorParamsLanguage = "ml"
+	AudioCensorParamsLanguageCy   AudioCensorParamsLanguage = "cy"
+	AudioCensorParamsLanguageSk   AudioCensorParamsLanguage = "sk"
+	AudioCensorParamsLanguageTe   AudioCensorParamsLanguage = "te"
+	AudioCensorParamsLanguageFa   AudioCensorParamsLanguage = "fa"
+	AudioCensorParamsLanguageLv   AudioCensorParamsLanguage = "lv"
+	AudioCensorParamsLanguageBn   AudioCensorParamsLanguage = "bn"
+	AudioCensorParamsLanguageSr   AudioCensorParamsLanguage = "sr"
+	AudioCensorParamsLanguageAz   AudioCensorParamsLanguage = "az"
+	AudioCensorParamsLanguageSl   AudioCensorParamsLanguage = "sl"
+	AudioCensorParamsLanguageKn   AudioCensorParamsLanguage = "kn"
+	AudioCensorParamsLanguageEt   AudioCensorParamsLanguage = "et"
+	AudioCensorParamsLanguageMk   AudioCensorParamsLanguage = "mk"
+	AudioCensorParamsLanguageBr   AudioCensorParamsLanguage = "br"
+	AudioCensorParamsLanguageEu   AudioCensorParamsLanguage = "eu"
+	AudioCensorParamsLanguageIs   AudioCensorParamsLanguage = "is"
+	AudioCensorParamsLanguageHy   AudioCensorParamsLanguage = "hy"
+	AudioCensorParamsLanguageNe   AudioCensorParamsLanguage = "ne"
+	AudioCensorParamsLanguageMn   AudioCensorParamsLanguage = "mn"
+	AudioCensorParamsLanguageBs   AudioCensorParamsLanguage = "bs"
+	AudioCensorParamsLanguageKk   AudioCensorParamsLanguage = "kk"
+	AudioCensorParamsLanguageSq   AudioCensorParamsLanguage = "sq"
+	AudioCensorParamsLanguageSw   AudioCensorParamsLanguage = "sw"
+	AudioCensorParamsLanguageGl   AudioCensorParamsLanguage = "gl"
+	AudioCensorParamsLanguageMr   AudioCensorParamsLanguage = "mr"
+	AudioCensorParamsLanguagePa   AudioCensorParamsLanguage = "pa"
+	AudioCensorParamsLanguageSi   AudioCensorParamsLanguage = "si"
+	AudioCensorParamsLanguageKm   AudioCensorParamsLanguage = "km"
+	AudioCensorParamsLanguageSn   AudioCensorParamsLanguage = "sn"
+	AudioCensorParamsLanguageYo   AudioCensorParamsLanguage = "yo"
+	AudioCensorParamsLanguageSo   AudioCensorParamsLanguage = "so"
+	AudioCensorParamsLanguageAf   AudioCensorParamsLanguage = "af"
+	AudioCensorParamsLanguageOc   AudioCensorParamsLanguage = "oc"
+	AudioCensorParamsLanguageKa   AudioCensorParamsLanguage = "ka"
+	AudioCensorParamsLanguageBe   AudioCensorParamsLanguage = "be"
+	AudioCensorParamsLanguageTg   AudioCensorParamsLanguage = "tg"
+	AudioCensorParamsLanguageSd   AudioCensorParamsLanguage = "sd"
+	AudioCensorParamsLanguageGu   AudioCensorParamsLanguage = "gu"
+	AudioCensorParamsLanguageAm   AudioCensorParamsLanguage = "am"
+	AudioCensorParamsLanguageYi   AudioCensorParamsLanguage = "yi"
+	AudioCensorParamsLanguageLo   AudioCensorParamsLanguage = "lo"
+	AudioCensorParamsLanguageUz   AudioCensorParamsLanguage = "uz"
+	AudioCensorParamsLanguageFo   AudioCensorParamsLanguage = "fo"
+	AudioCensorParamsLanguageHt   AudioCensorParamsLanguage = "ht"
+	AudioCensorParamsLanguagePs   AudioCensorParamsLanguage = "ps"
+	AudioCensorParamsLanguageTk   AudioCensorParamsLanguage = "tk"
+	AudioCensorParamsLanguageNn   AudioCensorParamsLanguage = "nn"
+	AudioCensorParamsLanguageMt   AudioCensorParamsLanguage = "mt"
+	AudioCensorParamsLanguageSa   AudioCensorParamsLanguage = "sa"
+	AudioCensorParamsLanguageLb   AudioCensorParamsLanguage = "lb"
+	AudioCensorParamsLanguageMy   AudioCensorParamsLanguage = "my"
+	AudioCensorParamsLanguageBo   AudioCensorParamsLanguage = "bo"
+	AudioCensorParamsLanguageTl   AudioCensorParamsLanguage = "tl"
+	AudioCensorParamsLanguageMg   AudioCensorParamsLanguage = "mg"
+	AudioCensorParamsLanguageAs   AudioCensorParamsLanguage = "as"
+	AudioCensorParamsLanguageTt   AudioCensorParamsLanguage = "tt"
+	AudioCensorParamsLanguageHaw  AudioCensorParamsLanguage = "haw"
+	AudioCensorParamsLanguageLn   AudioCensorParamsLanguage = "ln"
+	AudioCensorParamsLanguageHa   AudioCensorParamsLanguage = "ha"
+	AudioCensorParamsLanguageBa   AudioCensorParamsLanguage = "ba"
+	AudioCensorParamsLanguageJw   AudioCensorParamsLanguage = "jw"
+	AudioCensorParamsLanguageSu   AudioCensorParamsLanguage = "su"
+	AudioCensorParamsLanguageYue  AudioCensorParamsLanguage = "yue"
+)
+
+func NewAudioCensorParamsLanguageFromString(s string) (AudioCensorParamsLanguage, error) {
+	switch s {
+	case "auto":
+		return AudioCensorParamsLanguageAuto, nil
+	case "en":
+		return AudioCensorParamsLanguageEn, nil
+	case "zh":
+		return AudioCensorParamsLanguageZh, nil
+	case "de":
+		return AudioCensorParamsLanguageDe, nil
+	case "es":
+		return AudioCensorParamsLanguageEs, nil
+	case "ru":
+		return AudioCensorParamsLanguageRu, nil
+	case "ko":
+		return AudioCensorParamsLanguageKo, nil
+	case "fr":
+		return AudioCensorParamsLanguageFr, nil
+	case "ja":
+		return AudioCensorParamsLanguageJa, nil
+	case "pt":
+		return AudioCensorParamsLanguagePt, nil
+	case "tr":
+		return AudioCensorParamsLanguageTr, nil
+	case "pl":
+		return AudioCensorParamsLanguagePl, nil
+	case "ca":
+		return AudioCensorParamsLanguageCa, nil
+	case "nl":
+		return AudioCensorParamsLanguageNl, nil
+	case "ar":
+		return AudioCensorParamsLanguageAr, nil
+	case "sv":
+		return AudioCensorParamsLanguageSv, nil
+	case "it":
+		return AudioCensorParamsLanguageIt, nil
+	case "id":
+		return AudioCensorParamsLanguageID, nil
+	case "hi":
+		return AudioCensorParamsLanguageHi, nil
+	case "fi":
+		return AudioCensorParamsLanguageFi, nil
+	case "vi":
+		return AudioCensorParamsLanguageVi, nil
+	case "he":
+		return AudioCensorParamsLanguageHe, nil
+	case "uk":
+		return AudioCensorParamsLanguageUk, nil
+	case "el":
+		return AudioCensorParamsLanguageEl, nil
+	case "ms":
+		return AudioCensorParamsLanguageMs, nil
+	case "cs":
+		return AudioCensorParamsLanguageCs, nil
+	case "ro":
+		return AudioCensorParamsLanguageRo, nil
+	case "da":
+		return AudioCensorParamsLanguageDa, nil
+	case "hu":
+		return AudioCensorParamsLanguageHu, nil
+	case "ta":
+		return AudioCensorParamsLanguageTa, nil
+	case "no":
+		return AudioCensorParamsLanguageNo, nil
+	case "th":
+		return AudioCensorParamsLanguageTh, nil
+	case "ur":
+		return AudioCensorParamsLanguageUr, nil
+	case "hr":
+		return AudioCensorParamsLanguageHr, nil
+	case "bg":
+		return AudioCensorParamsLanguageBg, nil
+	case "lt":
+		return AudioCensorParamsLanguageLt, nil
+	case "la":
+		return AudioCensorParamsLanguageLa, nil
+	case "mi":
+		return AudioCensorParamsLanguageMi, nil
+	case "ml":
+		return AudioCensorParamsLanguageMl, nil
+	case "cy":
+		return AudioCensorParamsLanguageCy, nil
+	case "sk":
+		return AudioCensorParamsLanguageSk, nil
+	case "te":
+		return AudioCensorParamsLanguageTe, nil
+	case "fa":
+		return AudioCensorParamsLanguageFa, nil
+	case "lv":
+		return AudioCensorParamsLanguageLv, nil
+	case "bn":
+		return AudioCensorParamsLanguageBn, nil
+	case "sr":
+		return AudioCensorParamsLanguageSr, nil
+	case "az":
+		return AudioCensorParamsLanguageAz, nil
+	case "sl":
+		return AudioCensorParamsLanguageSl, nil
+	case "kn":
+		return AudioCensorParamsLanguageKn, nil
+	case "et":
+		return AudioCensorParamsLanguageEt, nil
+	case "mk":
+		return AudioCensorParamsLanguageMk, nil
+	case "br":
+		return AudioCensorParamsLanguageBr, nil
+	case "eu":
+		return AudioCensorParamsLanguageEu, nil
+	case "is":
+		return AudioCensorParamsLanguageIs, nil
+	case "hy":
+		return AudioCensorParamsLanguageHy, nil
+	case "ne":
+		return AudioCensorParamsLanguageNe, nil
+	case "mn":
+		return AudioCensorParamsLanguageMn, nil
+	case "bs":
+		return AudioCensorParamsLanguageBs, nil
+	case "kk":
+		return AudioCensorParamsLanguageKk, nil
+	case "sq":
+		return AudioCensorParamsLanguageSq, nil
+	case "sw":
+		return AudioCensorParamsLanguageSw, nil
+	case "gl":
+		return AudioCensorParamsLanguageGl, nil
+	case "mr":
+		return AudioCensorParamsLanguageMr, nil
+	case "pa":
+		return AudioCensorParamsLanguagePa, nil
+	case "si":
+		return AudioCensorParamsLanguageSi, nil
+	case "km":
+		return AudioCensorParamsLanguageKm, nil
+	case "sn":
+		return AudioCensorParamsLanguageSn, nil
+	case "yo":
+		return AudioCensorParamsLanguageYo, nil
+	case "so":
+		return AudioCensorParamsLanguageSo, nil
+	case "af":
+		return AudioCensorParamsLanguageAf, nil
+	case "oc":
+		return AudioCensorParamsLanguageOc, nil
+	case "ka":
+		return AudioCensorParamsLanguageKa, nil
+	case "be":
+		return AudioCensorParamsLanguageBe, nil
+	case "tg":
+		return AudioCensorParamsLanguageTg, nil
+	case "sd":
+		return AudioCensorParamsLanguageSd, nil
+	case "gu":
+		return AudioCensorParamsLanguageGu, nil
+	case "am":
+		return AudioCensorParamsLanguageAm, nil
+	case "yi":
+		return AudioCensorParamsLanguageYi, nil
+	case "lo":
+		return AudioCensorParamsLanguageLo, nil
+	case "uz":
+		return AudioCensorParamsLanguageUz, nil
+	case "fo":
+		return AudioCensorParamsLanguageFo, nil
+	case "ht":
+		return AudioCensorParamsLanguageHt, nil
+	case "ps":
+		return AudioCensorParamsLanguagePs, nil
+	case "tk":
+		return AudioCensorParamsLanguageTk, nil
+	case "nn":
+		return AudioCensorParamsLanguageNn, nil
+	case "mt":
+		return AudioCensorParamsLanguageMt, nil
+	case "sa":
+		return AudioCensorParamsLanguageSa, nil
+	case "lb":
+		return AudioCensorParamsLanguageLb, nil
+	case "my":
+		return AudioCensorParamsLanguageMy, nil
+	case "bo":
+		return AudioCensorParamsLanguageBo, nil
+	case "tl":
+		return AudioCensorParamsLanguageTl, nil
+	case "mg":
+		return AudioCensorParamsLanguageMg, nil
+	case "as":
+		return AudioCensorParamsLanguageAs, nil
+	case "tt":
+		return AudioCensorParamsLanguageTt, nil
+	case "haw":
+		return AudioCensorParamsLanguageHaw, nil
+	case "ln":
+		return AudioCensorParamsLanguageLn, nil
+	case "ha":
+		return AudioCensorParamsLanguageHa, nil
+	case "ba":
+		return AudioCensorParamsLanguageBa, nil
+	case "jw":
+		return AudioCensorParamsLanguageJw, nil
+	case "su":
+		return AudioCensorParamsLanguageSu, nil
+	case "yue":
+		return AudioCensorParamsLanguageYue, nil
+	}
+	var t AudioCensorParamsLanguage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudioCensorParamsLanguage) Ptr() *AudioCensorParamsLanguage {
+	return &a
+}
+
+// `bleep` plays a 1 kHz tone, or the `sound` input, over each covered word. `silence` drops the audio to zero.
+type AudioCensorParamsMode string
+
+const (
+	AudioCensorParamsModeBleep   AudioCensorParamsMode = "bleep"
+	AudioCensorParamsModeSilence AudioCensorParamsMode = "silence"
+)
+
+func NewAudioCensorParamsModeFromString(s string) (AudioCensorParamsMode, error) {
+	switch s {
+	case "bleep":
+		return AudioCensorParamsModeBleep, nil
+	case "silence":
+		return AudioCensorParamsModeSilence, nil
+	}
+	var t AudioCensorParamsMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudioCensorParamsMode) Ptr() *AudioCensorParamsMode {
+	return &a
+}
+
+var (
 	callbackStatusFieldStatus = big.NewInt(1 << 0)
 )
 
@@ -15618,6 +16134,407 @@ func (s SubmitAnyJobCallbackEventsItem) Ptr() *SubmitAnyJobCallbackEventsItem {
 }
 
 var (
+	submitAudioCensorJobFieldType           = big.NewInt(1 << 0)
+	submitAudioCensorJobFieldInputs         = big.NewInt(1 << 1)
+	submitAudioCensorJobFieldParams         = big.NewInt(1 << 2)
+	submitAudioCensorJobFieldForceAsync     = big.NewInt(1 << 3)
+	submitAudioCensorJobFieldIdempotencyKey = big.NewInt(1 << 4)
+	submitAudioCensorJobFieldLabel          = big.NewInt(1 << 5)
+	submitAudioCensorJobFieldWait           = big.NewInt(1 << 6)
+	submitAudioCensorJobFieldDestinations   = big.NewInt(1 << 7)
+	submitAudioCensorJobFieldCallback       = big.NewInt(1 << 8)
+)
+
+// Submit a audio.censor job.
+type SubmitAudioCensorJob struct {
+	// Job type
+	Type SubmitAudioCensorJobType `json:"type" url:"type"`
+	// Input files (e.g., { source: 'https://...' })
+	Inputs map[string]any     `json:"inputs,omitempty" url:"inputs,omitempty"`
+	Params *AudioCensorParams `json:"params" url:"params"`
+	// Force async dispatch even for sync-eligible job types
+	ForceAsync *bool `json:"forceAsync,omitempty" url:"forceAsync,omitempty"`
+	// Idempotency key to prevent duplicate job creation. Resending the same request with the same key returns the job it created. Reusing the key with a different type, inputs or params is a 409 CONFLICT naming that job.
+	IdempotencyKey *string `json:"idempotencyKey,omitempty" url:"idempotencyKey,omitempty"`
+	// A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
+	Label *string `json:"label,omitempty" url:"label,omitempty"`
+	// Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+	Wait *int `json:"wait,omitempty" url:"wait,omitempty"`
+	// Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).
+	Destinations []string `json:"destinations,omitempty" url:"destinations,omitempty"`
+	// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
+	Callback *SubmitAudioCensorJobCallback `json:"callback,omitempty" url:"callback,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SubmitAudioCensorJob) GetType() SubmitAudioCensorJobType {
+	if s == nil {
+		return ""
+	}
+	return s.Type
+}
+
+func (s *SubmitAudioCensorJob) GetInputs() map[string]any {
+	if s == nil {
+		return nil
+	}
+	return s.Inputs
+}
+
+func (s *SubmitAudioCensorJob) GetParams() *AudioCensorParams {
+	if s == nil {
+		return nil
+	}
+	return s.Params
+}
+
+func (s *SubmitAudioCensorJob) GetForceAsync() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ForceAsync
+}
+
+func (s *SubmitAudioCensorJob) GetIdempotencyKey() *string {
+	if s == nil {
+		return nil
+	}
+	return s.IdempotencyKey
+}
+
+func (s *SubmitAudioCensorJob) GetLabel() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Label
+}
+
+func (s *SubmitAudioCensorJob) GetWait() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Wait
+}
+
+func (s *SubmitAudioCensorJob) GetDestinations() []string {
+	if s == nil {
+		return nil
+	}
+	return s.Destinations
+}
+
+func (s *SubmitAudioCensorJob) GetCallback() *SubmitAudioCensorJobCallback {
+	if s == nil {
+		return nil
+	}
+	return s.Callback
+}
+
+func (s *SubmitAudioCensorJob) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SubmitAudioCensorJob) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetType(type_ SubmitAudioCensorJobType) {
+	s.Type = type_
+	s.require(submitAudioCensorJobFieldType)
+}
+
+// SetInputs sets the Inputs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetInputs(inputs map[string]any) {
+	s.Inputs = inputs
+	s.require(submitAudioCensorJobFieldInputs)
+}
+
+// SetParams sets the Params field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetParams(params *AudioCensorParams) {
+	s.Params = params
+	s.require(submitAudioCensorJobFieldParams)
+}
+
+// SetForceAsync sets the ForceAsync field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetForceAsync(forceAsync *bool) {
+	s.ForceAsync = forceAsync
+	s.require(submitAudioCensorJobFieldForceAsync)
+}
+
+// SetIdempotencyKey sets the IdempotencyKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetIdempotencyKey(idempotencyKey *string) {
+	s.IdempotencyKey = idempotencyKey
+	s.require(submitAudioCensorJobFieldIdempotencyKey)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetLabel(label *string) {
+	s.Label = label
+	s.require(submitAudioCensorJobFieldLabel)
+}
+
+// SetWait sets the Wait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetWait(wait *int) {
+	s.Wait = wait
+	s.require(submitAudioCensorJobFieldWait)
+}
+
+// SetDestinations sets the Destinations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetDestinations(destinations []string) {
+	s.Destinations = destinations
+	s.require(submitAudioCensorJobFieldDestinations)
+}
+
+// SetCallback sets the Callback field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJob) SetCallback(callback *SubmitAudioCensorJobCallback) {
+	s.Callback = callback
+	s.require(submitAudioCensorJobFieldCallback)
+}
+
+func (s *SubmitAudioCensorJob) UnmarshalJSON(data []byte) error {
+	type unmarshaler SubmitAudioCensorJob
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SubmitAudioCensorJob(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SubmitAudioCensorJob) MarshalJSON() ([]byte, error) {
+	type embed SubmitAudioCensorJob
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SubmitAudioCensorJob) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	submitAudioCensorJobCallbackFieldURL     = big.NewInt(1 << 0)
+	submitAudioCensorJobCallbackFieldHeaders = big.NewInt(1 << 1)
+	submitAudioCensorJobCallbackFieldVerify  = big.NewInt(1 << 2)
+	submitAudioCensorJobCallbackFieldEvents  = big.NewInt(1 << 3)
+)
+
+// Per-job completion callback. On complete/failed/cancelled Rendobar POSTs the standard job envelope to this URL.
+type SubmitAudioCensorJobCallback struct {
+	// HTTPS URL Rendobar POSTs the job result to on a terminal state
+	URL string `json:"url" url:"url"`
+	// Custom request headers (e.g. an Authorization bearer) sent with the callback POST. Lets it hit an authed target like Cloudflare's Workflows events endpoint directly. Framing and X-Rendobar-* headers are reserved.
+	Headers map[string]string `json:"headers,omitempty" url:"headers,omitempty"`
+	// Opt into signing: when true, the callback POST carries an X-Rendobar-Signature (HMAC-SHA256, same scheme as webhooks). Verify it with your org callback signing secret (GET /orgs/current/callback-secret) via the SDK's verifyWebhook(). Default false leaves the callback unsigned.
+	Verify *bool `json:"verify,omitempty" url:"verify,omitempty"`
+	// Opt into EXTRA non-terminal events. The terminal events (complete/failed/cancelled) always fire and cannot be filtered out, so a waiter can never hang. Today the only opt-in extra is job.started (a progress ping fired when the job starts running).
+	Events []SubmitAudioCensorJobCallbackEventsItem `json:"events,omitempty" url:"events,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SubmitAudioCensorJobCallback) GetURL() string {
+	if s == nil {
+		return ""
+	}
+	return s.URL
+}
+
+func (s *SubmitAudioCensorJobCallback) GetHeaders() map[string]string {
+	if s == nil {
+		return nil
+	}
+	return s.Headers
+}
+
+func (s *SubmitAudioCensorJobCallback) GetVerify() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Verify
+}
+
+func (s *SubmitAudioCensorJobCallback) GetEvents() []SubmitAudioCensorJobCallbackEventsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Events
+}
+
+func (s *SubmitAudioCensorJobCallback) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SubmitAudioCensorJobCallback) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJobCallback) SetURL(url string) {
+	s.URL = url
+	s.require(submitAudioCensorJobCallbackFieldURL)
+}
+
+// SetHeaders sets the Headers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJobCallback) SetHeaders(headers map[string]string) {
+	s.Headers = headers
+	s.require(submitAudioCensorJobCallbackFieldHeaders)
+}
+
+// SetVerify sets the Verify field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJobCallback) SetVerify(verify *bool) {
+	s.Verify = verify
+	s.require(submitAudioCensorJobCallbackFieldVerify)
+}
+
+// SetEvents sets the Events field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitAudioCensorJobCallback) SetEvents(events []SubmitAudioCensorJobCallbackEventsItem) {
+	s.Events = events
+	s.require(submitAudioCensorJobCallbackFieldEvents)
+}
+
+func (s *SubmitAudioCensorJobCallback) UnmarshalJSON(data []byte) error {
+	type unmarshaler SubmitAudioCensorJobCallback
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SubmitAudioCensorJobCallback(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SubmitAudioCensorJobCallback) MarshalJSON() ([]byte, error) {
+	type embed SubmitAudioCensorJobCallback
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SubmitAudioCensorJobCallback) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SubmitAudioCensorJobCallbackEventsItem string
+
+const (
+	SubmitAudioCensorJobCallbackEventsItemJobStarted SubmitAudioCensorJobCallbackEventsItem = "job.started"
+)
+
+func NewSubmitAudioCensorJobCallbackEventsItemFromString(s string) (SubmitAudioCensorJobCallbackEventsItem, error) {
+	switch s {
+	case "job.started":
+		return SubmitAudioCensorJobCallbackEventsItemJobStarted, nil
+	}
+	var t SubmitAudioCensorJobCallbackEventsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SubmitAudioCensorJobCallbackEventsItem) Ptr() *SubmitAudioCensorJobCallbackEventsItem {
+	return &s
+}
+
+// Job type
+type SubmitAudioCensorJobType string
+
+const (
+	SubmitAudioCensorJobTypeAudioCensor SubmitAudioCensorJobType = "audio.censor"
+)
+
+func NewSubmitAudioCensorJobTypeFromString(s string) (SubmitAudioCensorJobType, error) {
+	switch s {
+	case "audio.censor":
+		return SubmitAudioCensorJobTypeAudioCensor, nil
+	}
+	var t SubmitAudioCensorJobType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SubmitAudioCensorJobType) Ptr() *SubmitAudioCensorJobType {
+	return &s
+}
+
+var (
 	submitCaptionBurnJobFieldType           = big.NewInt(1 << 0)
 	submitCaptionBurnJobFieldInputs         = big.NewInt(1 << 1)
 	submitCaptionBurnJobFieldParams         = big.NewInt(1 << 2)
@@ -19871,6 +20788,7 @@ func (l *ListJobsResponseMeta) String() string {
 }
 
 type SubmitJobRequestBody struct {
+	SubmitAudioCensorJob     *SubmitAudioCensorJob
 	SubmitCaptionBurnJob     *SubmitCaptionBurnJob
 	SubmitCaptionsAnimateJob *SubmitCaptionsAnimateJob
 	SubmitCompressTargetJob  *SubmitCompressTargetJob
@@ -19882,6 +20800,13 @@ type SubmitJobRequestBody struct {
 	SubmitAnyJob             *SubmitAnyJob
 
 	typ string
+}
+
+func (s *SubmitJobRequestBody) GetSubmitAudioCensorJob() *SubmitAudioCensorJob {
+	if s == nil {
+		return nil
+	}
+	return s.SubmitAudioCensorJob
 }
 
 func (s *SubmitJobRequestBody) GetSubmitCaptionBurnJob() *SubmitCaptionBurnJob {
@@ -19948,6 +20873,14 @@ func (s *SubmitJobRequestBody) GetSubmitAnyJob() *SubmitAnyJob {
 }
 
 func (s *SubmitJobRequestBody) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
+		valueSubmitAudioCensorJob := new(SubmitAudioCensorJob)
+		if err := json.Unmarshal(data, &valueSubmitAudioCensorJob); err == nil {
+			s.typ = "SubmitAudioCensorJob"
+			s.SubmitAudioCensorJob = valueSubmitAudioCensorJob
+			return nil
+		}
+	}
 	if internal.MatchesObjectKeys(data, []string{"type", "inputs", "params", "forceAsync", "idempotencyKey", "label", "wait", "destinations", "callback"}, []string{"type", "params"}) {
 		valueSubmitCaptionBurnJob := new(SubmitCaptionBurnJob)
 		if err := json.Unmarshal(data, &valueSubmitCaptionBurnJob); err == nil {
@@ -20017,6 +20950,14 @@ func (s *SubmitJobRequestBody) UnmarshalJSON(data []byte) error {
 		if err := json.Unmarshal(data, &valueSubmitAnyJob); err == nil {
 			s.typ = "SubmitAnyJob"
 			s.SubmitAnyJob = valueSubmitAnyJob
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"type", "params"}) {
+		valueSubmitAudioCensorJob := new(SubmitAudioCensorJob)
+		if err := json.Unmarshal(data, &valueSubmitAudioCensorJob); err == nil {
+			s.typ = "SubmitAudioCensorJob"
+			s.SubmitAudioCensorJob = valueSubmitAudioCensorJob
 			return nil
 		}
 	}
@@ -20092,6 +21033,12 @@ func (s *SubmitJobRequestBody) UnmarshalJSON(data []byte) error {
 			return nil
 		}
 	}
+	valueSubmitAudioCensorJob := new(SubmitAudioCensorJob)
+	if err := json.Unmarshal(data, &valueSubmitAudioCensorJob); err == nil {
+		s.typ = "SubmitAudioCensorJob"
+		s.SubmitAudioCensorJob = valueSubmitAudioCensorJob
+		return nil
+	}
 	valueSubmitCaptionBurnJob := new(SubmitCaptionBurnJob)
 	if err := json.Unmarshal(data, &valueSubmitCaptionBurnJob); err == nil {
 		s.typ = "SubmitCaptionBurnJob"
@@ -20150,6 +21097,9 @@ func (s *SubmitJobRequestBody) UnmarshalJSON(data []byte) error {
 }
 
 func (s SubmitJobRequestBody) MarshalJSON() ([]byte, error) {
+	if s.typ == "SubmitAudioCensorJob" || s.SubmitAudioCensorJob != nil {
+		return json.Marshal(s.SubmitAudioCensorJob)
+	}
 	if s.typ == "SubmitCaptionBurnJob" || s.SubmitCaptionBurnJob != nil {
 		return json.Marshal(s.SubmitCaptionBurnJob)
 	}
@@ -20181,6 +21131,7 @@ func (s SubmitJobRequestBody) MarshalJSON() ([]byte, error) {
 }
 
 type SubmitJobRequestBodyVisitor interface {
+	VisitSubmitAudioCensorJob(*SubmitAudioCensorJob) error
 	VisitSubmitCaptionBurnJob(*SubmitCaptionBurnJob) error
 	VisitSubmitCaptionsAnimateJob(*SubmitCaptionsAnimateJob) error
 	VisitSubmitCompressTargetJob(*SubmitCompressTargetJob) error
@@ -20193,6 +21144,9 @@ type SubmitJobRequestBodyVisitor interface {
 }
 
 func (s *SubmitJobRequestBody) Accept(visitor SubmitJobRequestBodyVisitor) error {
+	if s.typ == "SubmitAudioCensorJob" || s.SubmitAudioCensorJob != nil {
+		return visitor.VisitSubmitAudioCensorJob(s.SubmitAudioCensorJob)
+	}
 	if s.typ == "SubmitCaptionBurnJob" || s.SubmitCaptionBurnJob != nil {
 		return visitor.VisitSubmitCaptionBurnJob(s.SubmitCaptionBurnJob)
 	}

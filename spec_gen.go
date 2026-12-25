@@ -10,18 +10,224 @@ import (
 )
 
 var (
-	pattern1  = regexp.MustCompile("^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
-	pattern2  = regexp.MustCompile("^#?[0-9a-fA-F]{6}$")
-	pattern4  = regexp.MustCompile("^#[0-9a-fA-F]{6}$")
-	pattern7  = regexp.MustCompile("^[0-9a-f]{32}$")
-	pattern9  = regexp.MustCompile("^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
-	pattern8  = regexp.MustCompile("^[a-z0-9-]{2,40}$")
-	pattern5  = regexp.MustCompile("^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
-	pattern10 = regexp.MustCompile("^[a-z]{20}$")
-	pattern3  = regexp.MustCompile("^\\d+(\\.\\d+)?\\s?(b|kb|mb|gb)$")
-	pattern11 = regexp.MustCompile("^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
-	pattern6  = regexp.MustCompile("^data:image\\/(?:png|jpeg|webp|gif|svg\\+xml|x-icon|vnd\\.microsoft\\.icon);base64,[A-Za-z0-9+/]+={0,2}$")
+	pattern1  = regexp.MustCompile("[\\p{L}\\p{N}]")
+	pattern2  = regexp.MustCompile("^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+	pattern3  = regexp.MustCompile("^#?[0-9a-fA-F]{6}$")
+	pattern5  = regexp.MustCompile("^#[0-9a-fA-F]{6}$")
+	pattern8  = regexp.MustCompile("^[0-9a-f]{32}$")
+	pattern10 = regexp.MustCompile("^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
+	pattern9  = regexp.MustCompile("^[a-z0-9-]{2,40}$")
+	pattern6  = regexp.MustCompile("^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
+	pattern11 = regexp.MustCompile("^[a-z]{20}$")
+	pattern4  = regexp.MustCompile("^\\d+(\\.\\d+)?\\s?(b|kb|mb|gb)$")
+	pattern12 = regexp.MustCompile("^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
+	pattern7  = regexp.MustCompile("^data:image\\/(?:png|jpeg|webp|gif|svg\\+xml|x-icon|vnd\\.microsoft\\.icon);base64,[A-Za-z0-9+/]+={0,2}$")
 )
+
+// `bleep` plays a 1 kHz tone, or the `sound` input, over each covered word. `silence` drops the audio to zero. Default: "bleep".
+//
+// Validate refuses a value outside the list below.
+type AudioCensorMode string
+
+// The AudioCensorMode values this SDK knows.
+const (
+	AudioCensorModeBleep   AudioCensorMode = "bleep"
+	AudioCensorModeSilence AudioCensorMode = "silence"
+)
+
+func (v AudioCensorMode) known() bool {
+	switch v {
+	case AudioCensorModeBleep, AudioCensorModeSilence:
+		return true
+	}
+	return false
+}
+
+// Spoken language as an ISO-639-1 code (en, es, ja), or `auto` to detect. Default: "auto".
+//
+// Validate refuses a value outside the list below.
+type AudioCensorLanguage string
+
+// The AudioCensorLanguage values this SDK knows.
+const (
+	AudioCensorLanguageAuto AudioCensorLanguage = "auto"
+	AudioCensorLanguageEn   AudioCensorLanguage = "en"
+	AudioCensorLanguageZh   AudioCensorLanguage = "zh"
+	AudioCensorLanguageDe   AudioCensorLanguage = "de"
+	AudioCensorLanguageEs   AudioCensorLanguage = "es"
+	AudioCensorLanguageRu   AudioCensorLanguage = "ru"
+	AudioCensorLanguageKo   AudioCensorLanguage = "ko"
+	AudioCensorLanguageFr   AudioCensorLanguage = "fr"
+	AudioCensorLanguageJa   AudioCensorLanguage = "ja"
+	AudioCensorLanguagePt   AudioCensorLanguage = "pt"
+	AudioCensorLanguageTr   AudioCensorLanguage = "tr"
+	AudioCensorLanguagePl   AudioCensorLanguage = "pl"
+	AudioCensorLanguageCa   AudioCensorLanguage = "ca"
+	AudioCensorLanguageNl   AudioCensorLanguage = "nl"
+	AudioCensorLanguageAr   AudioCensorLanguage = "ar"
+	AudioCensorLanguageSv   AudioCensorLanguage = "sv"
+	AudioCensorLanguageIt   AudioCensorLanguage = "it"
+	AudioCensorLanguageID   AudioCensorLanguage = "id"
+	AudioCensorLanguageHi   AudioCensorLanguage = "hi"
+	AudioCensorLanguageFi   AudioCensorLanguage = "fi"
+	AudioCensorLanguageVi   AudioCensorLanguage = "vi"
+	AudioCensorLanguageHe   AudioCensorLanguage = "he"
+	AudioCensorLanguageUk   AudioCensorLanguage = "uk"
+	AudioCensorLanguageEl   AudioCensorLanguage = "el"
+	AudioCensorLanguageMs   AudioCensorLanguage = "ms"
+	AudioCensorLanguageCs   AudioCensorLanguage = "cs"
+	AudioCensorLanguageRo   AudioCensorLanguage = "ro"
+	AudioCensorLanguageDa   AudioCensorLanguage = "da"
+	AudioCensorLanguageHu   AudioCensorLanguage = "hu"
+	AudioCensorLanguageTa   AudioCensorLanguage = "ta"
+	AudioCensorLanguageNo   AudioCensorLanguage = "no"
+	AudioCensorLanguageTh   AudioCensorLanguage = "th"
+	AudioCensorLanguageUr   AudioCensorLanguage = "ur"
+	AudioCensorLanguageHr   AudioCensorLanguage = "hr"
+	AudioCensorLanguageBg   AudioCensorLanguage = "bg"
+	AudioCensorLanguageLt   AudioCensorLanguage = "lt"
+	AudioCensorLanguageLa   AudioCensorLanguage = "la"
+	AudioCensorLanguageMi   AudioCensorLanguage = "mi"
+	AudioCensorLanguageMl   AudioCensorLanguage = "ml"
+	AudioCensorLanguageCy   AudioCensorLanguage = "cy"
+	AudioCensorLanguageSk   AudioCensorLanguage = "sk"
+	AudioCensorLanguageTe   AudioCensorLanguage = "te"
+	AudioCensorLanguageFa   AudioCensorLanguage = "fa"
+	AudioCensorLanguageLv   AudioCensorLanguage = "lv"
+	AudioCensorLanguageBn   AudioCensorLanguage = "bn"
+	AudioCensorLanguageSr   AudioCensorLanguage = "sr"
+	AudioCensorLanguageAz   AudioCensorLanguage = "az"
+	AudioCensorLanguageSl   AudioCensorLanguage = "sl"
+	AudioCensorLanguageKn   AudioCensorLanguage = "kn"
+	AudioCensorLanguageEt   AudioCensorLanguage = "et"
+	AudioCensorLanguageMk   AudioCensorLanguage = "mk"
+	AudioCensorLanguageBr   AudioCensorLanguage = "br"
+	AudioCensorLanguageEu   AudioCensorLanguage = "eu"
+	AudioCensorLanguageIs   AudioCensorLanguage = "is"
+	AudioCensorLanguageHy   AudioCensorLanguage = "hy"
+	AudioCensorLanguageNe   AudioCensorLanguage = "ne"
+	AudioCensorLanguageMn   AudioCensorLanguage = "mn"
+	AudioCensorLanguageBs   AudioCensorLanguage = "bs"
+	AudioCensorLanguageKk   AudioCensorLanguage = "kk"
+	AudioCensorLanguageSq   AudioCensorLanguage = "sq"
+	AudioCensorLanguageSw   AudioCensorLanguage = "sw"
+	AudioCensorLanguageGl   AudioCensorLanguage = "gl"
+	AudioCensorLanguageMr   AudioCensorLanguage = "mr"
+	AudioCensorLanguagePa   AudioCensorLanguage = "pa"
+	AudioCensorLanguageSi   AudioCensorLanguage = "si"
+	AudioCensorLanguageKm   AudioCensorLanguage = "km"
+	AudioCensorLanguageSn   AudioCensorLanguage = "sn"
+	AudioCensorLanguageYo   AudioCensorLanguage = "yo"
+	AudioCensorLanguageSo   AudioCensorLanguage = "so"
+	AudioCensorLanguageAf   AudioCensorLanguage = "af"
+	AudioCensorLanguageOc   AudioCensorLanguage = "oc"
+	AudioCensorLanguageKa   AudioCensorLanguage = "ka"
+	AudioCensorLanguageBe   AudioCensorLanguage = "be"
+	AudioCensorLanguageTg   AudioCensorLanguage = "tg"
+	AudioCensorLanguageSd   AudioCensorLanguage = "sd"
+	AudioCensorLanguageGu   AudioCensorLanguage = "gu"
+	AudioCensorLanguageAm   AudioCensorLanguage = "am"
+	AudioCensorLanguageYi   AudioCensorLanguage = "yi"
+	AudioCensorLanguageLo   AudioCensorLanguage = "lo"
+	AudioCensorLanguageUz   AudioCensorLanguage = "uz"
+	AudioCensorLanguageFo   AudioCensorLanguage = "fo"
+	AudioCensorLanguageHt   AudioCensorLanguage = "ht"
+	AudioCensorLanguagePs   AudioCensorLanguage = "ps"
+	AudioCensorLanguageTk   AudioCensorLanguage = "tk"
+	AudioCensorLanguageNn   AudioCensorLanguage = "nn"
+	AudioCensorLanguageMt   AudioCensorLanguage = "mt"
+	AudioCensorLanguageSa   AudioCensorLanguage = "sa"
+	AudioCensorLanguageLb   AudioCensorLanguage = "lb"
+	AudioCensorLanguageMy   AudioCensorLanguage = "my"
+	AudioCensorLanguageBo   AudioCensorLanguage = "bo"
+	AudioCensorLanguageTl   AudioCensorLanguage = "tl"
+	AudioCensorLanguageMg   AudioCensorLanguage = "mg"
+	AudioCensorLanguageAs   AudioCensorLanguage = "as"
+	AudioCensorLanguageTt   AudioCensorLanguage = "tt"
+	AudioCensorLanguageHaw  AudioCensorLanguage = "haw"
+	AudioCensorLanguageLn   AudioCensorLanguage = "ln"
+	AudioCensorLanguageHa   AudioCensorLanguage = "ha"
+	AudioCensorLanguageBa   AudioCensorLanguage = "ba"
+	AudioCensorLanguageJw   AudioCensorLanguage = "jw"
+	AudioCensorLanguageSu   AudioCensorLanguage = "su"
+	AudioCensorLanguageYue  AudioCensorLanguage = "yue"
+)
+
+func (v AudioCensorLanguage) known() bool {
+	switch v {
+	case AudioCensorLanguageAuto, AudioCensorLanguageEn, AudioCensorLanguageZh, AudioCensorLanguageDe, AudioCensorLanguageEs, AudioCensorLanguageRu, AudioCensorLanguageKo, AudioCensorLanguageFr, AudioCensorLanguageJa, AudioCensorLanguagePt, AudioCensorLanguageTr, AudioCensorLanguagePl, AudioCensorLanguageCa, AudioCensorLanguageNl, AudioCensorLanguageAr, AudioCensorLanguageSv, AudioCensorLanguageIt, AudioCensorLanguageID, AudioCensorLanguageHi, AudioCensorLanguageFi, AudioCensorLanguageVi, AudioCensorLanguageHe, AudioCensorLanguageUk, AudioCensorLanguageEl, AudioCensorLanguageMs, AudioCensorLanguageCs, AudioCensorLanguageRo, AudioCensorLanguageDa, AudioCensorLanguageHu, AudioCensorLanguageTa, AudioCensorLanguageNo, AudioCensorLanguageTh, AudioCensorLanguageUr, AudioCensorLanguageHr, AudioCensorLanguageBg, AudioCensorLanguageLt, AudioCensorLanguageLa, AudioCensorLanguageMi, AudioCensorLanguageMl, AudioCensorLanguageCy, AudioCensorLanguageSk, AudioCensorLanguageTe, AudioCensorLanguageFa, AudioCensorLanguageLv, AudioCensorLanguageBn, AudioCensorLanguageSr, AudioCensorLanguageAz, AudioCensorLanguageSl, AudioCensorLanguageKn, AudioCensorLanguageEt, AudioCensorLanguageMk, AudioCensorLanguageBr, AudioCensorLanguageEu, AudioCensorLanguageIs, AudioCensorLanguageHy, AudioCensorLanguageNe, AudioCensorLanguageMn, AudioCensorLanguageBs, AudioCensorLanguageKk, AudioCensorLanguageSq, AudioCensorLanguageSw, AudioCensorLanguageGl, AudioCensorLanguageMr, AudioCensorLanguagePa, AudioCensorLanguageSi, AudioCensorLanguageKm, AudioCensorLanguageSn, AudioCensorLanguageYo, AudioCensorLanguageSo, AudioCensorLanguageAf, AudioCensorLanguageOc, AudioCensorLanguageKa, AudioCensorLanguageBe, AudioCensorLanguageTg, AudioCensorLanguageSd, AudioCensorLanguageGu, AudioCensorLanguageAm, AudioCensorLanguageYi, AudioCensorLanguageLo, AudioCensorLanguageUz, AudioCensorLanguageFo, AudioCensorLanguageHt, AudioCensorLanguagePs, AudioCensorLanguageTk, AudioCensorLanguageNn, AudioCensorLanguageMt, AudioCensorLanguageSa, AudioCensorLanguageLb, AudioCensorLanguageMy, AudioCensorLanguageBo, AudioCensorLanguageTl, AudioCensorLanguageMg, AudioCensorLanguageAs, AudioCensorLanguageTt, AudioCensorLanguageHaw, AudioCensorLanguageLn, AudioCensorLanguageHa, AudioCensorLanguageBa, AudioCensorLanguageJw, AudioCensorLanguageSu, AudioCensorLanguageYue:
+		return true
+	}
+	return false
+}
+
+// AudioCensorParams are the params of an audio.censor job.
+type AudioCensorParams struct {
+	// Words and phrases to cover, on top of the built-in list. Case and punctuation are ignored. A phrase matches consecutive spoken words. `*` is a wildcard inside a word.
+	Words []string `json:"words,omitempty"`
+	// Words and phrases to leave out of the built-in list, such as `damn` or `hell*`. Same rules as `words`. An entry in `words` is still covered.
+	Allow []string `json:"allow,omitempty"`
+	// Cover the built-in English profanity list. It applies to English speech only, `words` apply in every language. Default: true.
+	Profanity *bool `json:"profanity,omitempty"`
+	// `bleep` plays a 1 kHz tone, or the `sound` input, over each covered word. `silence` drops the audio to zero. Default: "bleep".
+	Mode AudioCensorMode `json:"mode,omitempty"`
+	// Gain on the bleep in dB, for the tone or the `sound` input. 0 leaves it as it is. Default: 0.
+	Volume *float64 `json:"volume,omitempty"`
+	// Spoken language as an ISO-639-1 code (en, es, ja), or `auto` to detect. Default: "auto".
+	Language AudioCensorLanguage `json:"language,omitempty"`
+}
+
+// JobType returns JobTypeAudioCensor.
+func (AudioCensorParams) JobType() JobType { return JobTypeAudioCensor }
+
+// Validate checks the params against the job type's schema without sending anything.
+// It returns an *Error with code INVALID_ARGUMENT listing each problem.
+func (v AudioCensorParams) Validate() error {
+	var c check
+	v.validate(&c, "")
+	return c.err()
+}
+
+func (AudioCensorParams) isJobParams() {}
+
+func (v AudioCensorParams) validate(c *check, path string) {
+	if len(v.Words) > 1000 {
+		c.fail(join(path, "words"), "must have at most 1000 items")
+	}
+	for i, e := range v.Words {
+		if utf8.RuneCountInString(string(e)) > 60 {
+			c.fail(join(join(path, "words"), strconv.Itoa(i)), "must be at most 60 characters")
+		}
+		if !pattern1.MatchString(string(e)) {
+			c.fail(join(join(path, "words"), strconv.Itoa(i)), "must match [\\p{L}\\p{N}]")
+		}
+	}
+	if len(v.Allow) > 1000 {
+		c.fail(join(path, "allow"), "must have at most 1000 items")
+	}
+	for i, e := range v.Allow {
+		if utf8.RuneCountInString(string(e)) > 60 {
+			c.fail(join(join(path, "allow"), strconv.Itoa(i)), "must be at most 60 characters")
+		}
+		if !pattern1.MatchString(string(e)) {
+			c.fail(join(join(path, "allow"), strconv.Itoa(i)), "must match [\\p{L}\\p{N}]")
+		}
+	}
+	if v.Mode != "" && !v.Mode.known() {
+		c.fail(join(path, "mode"), "is not one of the known values")
+	}
+	if v.Volume != nil {
+		if float64(*v.Volume) < -40 {
+			c.fail(join(path, "volume"), "must be at least -40")
+		}
+		if float64(*v.Volume) > 12 {
+			c.fail(join(path, "volume"), "must be at most 12")
+		}
+	}
+	if v.Language != "" && !v.Language.known() {
+		c.fail(join(path, "language"), "is not one of the known values")
+	}
+}
 
 // Spoken language for auto-transcription as an ISO-639-1 code (e.g. en, es, ja), or 'auto' to detect. Ignored when a subtitle file is provided. Default: "auto".
 //
@@ -245,12 +451,12 @@ func (v CaptionBurnParams) validate(c *check, path string) {
 		}
 	}
 	if v.FontColor != "" {
-		if !pattern1.MatchString(string(v.FontColor)) {
+		if !pattern2.MatchString(string(v.FontColor)) {
 			c.fail(join(path, "fontColor"), "must match ^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 		}
 	}
 	if v.OutlineColor != "" {
-		if !pattern1.MatchString(string(v.OutlineColor)) {
+		if !pattern2.MatchString(string(v.OutlineColor)) {
 			c.fail(join(path, "outlineColor"), "must match ^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 		}
 	}
@@ -271,7 +477,7 @@ func (v CaptionBurnParams) validate(c *check, path string) {
 		}
 	}
 	if v.BoxColor != "" {
-		if !pattern1.MatchString(string(v.BoxColor)) {
+		if !pattern2.MatchString(string(v.BoxColor)) {
 			c.fail(join(path, "boxColor"), "must match ^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 		}
 	}
@@ -407,7 +613,7 @@ func (v CaptionsAnimateStyleStroke) validate(c *check, path string) {
 	if v.Color == "" {
 		c.fail(join(path, "color"), "is required")
 	} else {
-		if !pattern2.MatchString(string(v.Color)) {
+		if !pattern3.MatchString(string(v.Color)) {
 			c.fail(join(path, "color"), "must match ^#?[0-9a-fA-F]{6}$")
 		}
 	}
@@ -452,12 +658,12 @@ func (v CaptionsAnimateStyleHighlight) validate(c *check, path string) {
 		c.fail(join(path, "mode"), "is not one of the known values")
 	}
 	if v.Color != "" {
-		if !pattern2.MatchString(string(v.Color)) {
+		if !pattern3.MatchString(string(v.Color)) {
 			c.fail(join(path, "color"), "must match ^#?[0-9a-fA-F]{6}$")
 		}
 	}
 	if v.TextColor != "" {
-		if !pattern2.MatchString(string(v.TextColor)) {
+		if !pattern3.MatchString(string(v.TextColor)) {
 			c.fail(join(path, "textColor"), "must match ^#?[0-9a-fA-F]{6}$")
 		}
 	}
@@ -515,7 +721,7 @@ func (v CaptionsAnimateStyleEmphasis) validate(c *check, path string) {
 	if v.Color == "" {
 		c.fail(join(path, "color"), "is required")
 	} else {
-		if !pattern2.MatchString(string(v.Color)) {
+		if !pattern3.MatchString(string(v.Color)) {
 			c.fail(join(path, "color"), "must match ^#?[0-9a-fA-F]{6}$")
 		}
 	}
@@ -588,7 +794,7 @@ func (v CaptionsAnimateStyle) validate(c *check, path string) {
 		c.fail(join(path, "case"), "is not one of the known values")
 	}
 	if v.Fill != "" {
-		if !pattern2.MatchString(string(v.Fill)) {
+		if !pattern3.MatchString(string(v.Fill)) {
 			c.fail(join(path, "fill"), "must match ^#?[0-9a-fA-F]{6}$")
 		}
 	}
@@ -809,7 +1015,7 @@ func (v CompressTargetTargetMaxSize) validate(c *check, path string) {
 	if v.MaxSize == "" {
 		c.fail(join(path, "maxSize"), "is required")
 	} else {
-		if !pattern3.MatchString(string(v.MaxSize)) {
+		if !pattern4.MatchString(string(v.MaxSize)) {
 			c.fail(join(path, "maxSize"), "must match ^\\d+(\\.\\d+)?\\s?(b|kb|mb|gb)$")
 		}
 	}
@@ -988,7 +1194,7 @@ func (CompressTargetAlphaMode) isCompressTargetAlpha() {}
 type CompressTargetAlphaColor string
 
 func (v CompressTargetAlphaColor) validate(c *check, path string) {
-	if !pattern4.MatchString(string(string(v))) {
+	if !pattern5.MatchString(string(string(v))) {
 		c.fail(path, "must match ^#[0-9a-fA-F]{6}$")
 	}
 }
@@ -2703,6 +2909,7 @@ const (
 // The job types with typed params in this SDK. Jobs.Types lists every live
 // type, which may include ones newer than this list.
 const (
+	JobTypeAudioCensor     JobType = "audio.censor"
 	JobTypeCaptionBurn     JobType = "caption.burn"
 	JobTypeCaptionsAnimate JobType = "captions.animate"
 	JobTypeCompressTarget  JobType = "compress.target"
@@ -3112,7 +3319,7 @@ func (v CreateOrgParams) validate(c *check, path string) {
 		if utf8.RuneCountInString(string(v.Slug)) > 48 {
 			c.fail(join(path, "slug"), "must be at most 48 characters")
 		}
-		if !pattern5.MatchString(string(v.Slug)) {
+		if !pattern6.MatchString(string(v.Slug)) {
 			c.fail(join(path, "slug"), "must match ^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
 		}
 	}
@@ -3141,7 +3348,7 @@ func (v UpdateOrgParams) validate(c *check, path string) {
 		if utf8.RuneCountInString(string(v.Slug)) > 50 {
 			c.fail(join(path, "slug"), "must be at most 50 characters")
 		}
-		if !pattern5.MatchString(string(v.Slug)) {
+		if !pattern6.MatchString(string(v.Slug)) {
 			c.fail(join(path, "slug"), "must match ^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$")
 		}
 	}
@@ -3149,7 +3356,7 @@ func (v UpdateOrgParams) validate(c *check, path string) {
 		if utf8.RuneCountInString(string(v.Logo)) > 196608 {
 			c.fail(join(path, "logo"), "must be at most 196608 characters")
 		}
-		if !pattern6.MatchString(string(v.Logo)) {
+		if !pattern7.MatchString(string(v.Logo)) {
 			c.fail(join(path, "logo"), "must match ^data:image\\/(?:png|jpeg|webp|gif|svg\\+xml|x-icon|vnd\\.microsoft\\.icon);base64,[A-Za-z0-9+/]+={0,2}$")
 		}
 	}
@@ -3256,29 +3463,9 @@ func (v MarkReadParams) validate(c *check, path string) {
 }
 
 // CheckoutCreditsParams is what Billing.CheckoutCredits sends. It is checked before anything is sent.
-// Omit for a one-time purchase. "month" starts a recurring top-up of the same amount every month.
-//
-// Validate refuses a value outside the list below.
-type CheckoutCreditsInterval string
-
-// The CheckoutCreditsInterval values this SDK knows.
-const (
-	CheckoutCreditsIntervalMonth CheckoutCreditsInterval = "month"
-)
-
-func (v CheckoutCreditsInterval) known() bool {
-	switch v {
-	case CheckoutCreditsIntervalMonth:
-		return true
-	}
-	return false
-}
-
 type CheckoutCreditsParams struct {
 	// Amount in dollars (minimum $10)
 	Amount *float64 `json:"amount,omitempty"`
-	// Omit for a one-time purchase. "month" starts a recurring top-up of the same amount every month.
-	Interval CheckoutCreditsInterval `json:"interval,omitempty"`
 }
 
 func (v CheckoutCreditsParams) validate(c *check, path string) {
@@ -3288,9 +3475,6 @@ func (v CheckoutCreditsParams) validate(c *check, path string) {
 		if float64(*v.Amount) < 10 {
 			c.fail(join(path, "amount"), "must be at least 10")
 		}
-	}
-	if v.Interval != "" && !v.Interval.known() {
-		c.fail(join(path, "interval"), "is not one of the known values")
 	}
 }
 
@@ -3419,7 +3603,7 @@ func (v CreateStorageR2Params) MarshalJSON() ([]byte, error) {
 
 func (v CreateStorageR2Params) validate(c *check, path string) {
 	if v.AccountID != "" {
-		if !pattern7.MatchString(string(v.AccountID)) {
+		if !pattern8.MatchString(string(v.AccountID)) {
 			c.fail(join(path, "accountId"), "must match ^[0-9a-f]{32}$")
 		}
 	}
@@ -3434,14 +3618,14 @@ func (v CreateStorageR2Params) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.ID)) {
+		if !pattern9.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.Bucket)) {
+		if !pattern10.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3498,7 +3682,7 @@ func (v CreateStorageSupabaseParams) MarshalJSON() ([]byte, error) {
 
 func (v CreateStorageSupabaseParams) validate(c *check, path string) {
 	if v.ProjectRef != "" {
-		if !pattern10.MatchString(string(v.ProjectRef)) {
+		if !pattern11.MatchString(string(v.ProjectRef)) {
 			c.fail(join(path, "projectRef"), "must match ^[a-z]{20}$")
 		}
 	}
@@ -3513,14 +3697,14 @@ func (v CreateStorageSupabaseParams) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.ID)) {
+		if !pattern9.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.Bucket)) {
+		if !pattern10.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3550,7 +3734,7 @@ func (v StorageAWSRole) validate(c *check, path string) {
 	if v.RoleARN == "" {
 		c.fail(join(path, "roleArn"), "is required")
 	} else {
-		if !pattern11.MatchString(string(v.RoleARN)) {
+		if !pattern12.MatchString(string(v.RoleARN)) {
 			c.fail(join(path, "roleArn"), "must match ^arn:aws:iam::\\d{12}:role\\/[\\w+=,.@/-]+$")
 		}
 	}
@@ -3582,14 +3766,14 @@ func (v CreateStorageS3Params) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.ID)) {
+		if !pattern9.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.Bucket)) {
+		if !pattern10.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3629,14 +3813,14 @@ func (v CreateStorageS3CompatibleParams) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.ID)) {
+		if !pattern9.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.Bucket)) {
+		if !pattern10.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3730,14 +3914,14 @@ func (v PrepareAWSStorageParams) validate(c *check, path string) {
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.ID)) {
+		if !pattern9.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.Bucket)) {
+		if !pattern10.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -3763,21 +3947,21 @@ func (v FinishSupabaseParams) validate(c *check, path string) {
 	if v.ProjectRef == "" {
 		c.fail(join(path, "projectRef"), "is required")
 	} else {
-		if !pattern10.MatchString(string(v.ProjectRef)) {
+		if !pattern11.MatchString(string(v.ProjectRef)) {
 			c.fail(join(path, "projectRef"), "must match ^[a-z]{20}$")
 		}
 	}
 	if v.ID == "" {
 		c.fail(join(path, "id"), "is required")
 	} else {
-		if !pattern8.MatchString(string(v.ID)) {
+		if !pattern9.MatchString(string(v.ID)) {
 			c.fail(join(path, "id"), "must match ^[a-z0-9-]{2,40}$")
 		}
 	}
 	if v.Bucket == "" {
 		c.fail(join(path, "bucket"), "is required")
 	} else {
-		if !pattern9.MatchString(string(v.Bucket)) {
+		if !pattern10.MatchString(string(v.Bucket)) {
 			c.fail(join(path, "bucket"), "must match ^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,253}[A-Za-z0-9])?$")
 		}
 	}
@@ -4055,8 +4239,6 @@ type BillingStateSubscription struct {
 	ChangesInPlace bool `json:"changesInPlace"`
 	// True when a move to a cheaper plan, or to monthly billing, waits for the end of the paid period instead of crediting the difference
 	DowngradesAtPeriodEnd bool `json:"downgradesAtPeriodEnd"`
-	// Unix ms by which this plan needs a payment method saved with Rendobar's current payment provider to keep renewing, or null when nothing is needed
-	PaymentMethodNeededBy *int64 `json:"paymentMethodNeededBy"`
 	// A move waiting for the end of the paid period, or null
 	ScheduledChange *BillingStateSubscriptionScheduledChange `json:"scheduledChange"`
 }
@@ -4105,16 +4287,6 @@ type BillingStateCreditsAdded struct {
 	Granted float64 `json:"granted"`
 }
 
-// Active recurring credit top-up, or null when the org has none
-type BillingStateCreditSchedule struct {
-	// Amount added each month, in cents
-	AmountCents int64 `json:"amountCents"`
-	// Unix ms of the next charge
-	CurrentPeriodEnd UnixMillis `json:"currentPeriodEnd"`
-	// True when the schedule ends at the current period
-	CancelAtPeriodEnd bool `json:"cancelAtPeriodEnd"`
-}
-
 // Next plan up for upgrade comparison. Null if on highest plan.
 type BillingStateUpgradePlan struct {
 	// Plan slug
@@ -4139,8 +4311,6 @@ type BillingState struct {
 	// Bonus multiplier on credit purchases
 	CreditBonusRate float64                   `json:"creditBonusRate"`
 	CreditsAdded    *BillingStateCreditsAdded `json:"creditsAdded"`
-	// Active recurring credit top-up, or null when the org has none
-	CreditSchedule *BillingStateCreditSchedule `json:"creditSchedule"`
 	// Next plan up for upgrade comparison. Null if on highest plan.
 	UpgradePlan *BillingStateUpgradePlan `json:"upgradePlan"`
 }
@@ -4321,7 +4491,7 @@ type CurrentOrgSubscription struct {
 	PlanID string `json:"planId"`
 	// Subscription status (active|cancelled|past_due|trialing)
 	Status string `json:"status"`
-	// Payment provider (stripe|polar|manual)
+	// Payment provider: stripe or manual. Older records may carry a retired value.
 	AdapterID string `json:"adapterId"`
 	// Period start (Unix ms)
 	CurrentPeriodStart UnixMillis `json:"currentPeriodStart"`
