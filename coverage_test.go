@@ -22,6 +22,8 @@ var specSkips = map[string]string{
 	"GET /jobs/{id}/metrics":                                 "deprecated alias of GET /jobs/{id}/resources",
 	"GET /jobs/{id}/throughput":                              "encode telemetry for the dashboard's charts, not in @rendobar/sdk's surface",
 	"POST /jobs/{id}/dispute":                                "a charge dispute goes to manual review from the dashboard, not in @rendobar/sdk's surface",
+	"GET /jobs/{id}/live":                                    "live progress telemetry for the dashboard, not in @rendobar/sdk's surface",
+	"POST /jobs/validate":                                    "a dry-run check of a job request, not in @rendobar/sdk's surface",
 	"GET /models":                                            "model catalogue for the dashboard, not in @rendobar/sdk's surface. Jobs.Schema describes each type's params",
 	"POST /billing/checkout/pro":                             "deprecated, Billing.CheckoutPlan replaces it",
 	"GET /billing/history/{id}/pdf":                          "a redirect to a PDF for the browser, not in @rendobar/sdk's surface",

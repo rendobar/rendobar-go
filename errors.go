@@ -66,6 +66,8 @@ const (
 	CodeNotImplemented       ErrorCode = "NOT_IMPLEMENTED"
 	CodeUpstream             ErrorCode = "UPSTREAM_ERROR"
 	CodeNotConfigured        ErrorCode = "NOT_CONFIGURED"
+	CodeUsageCapReached      ErrorCode = "USAGE_CAP_REACHED"
+	CodeWorkspaceNotBound    ErrorCode = "WORKSPACE_NOT_BOUND"
 )
 
 // Error is an error with a stable code: a refusal from the API (a 4xx or 5xx

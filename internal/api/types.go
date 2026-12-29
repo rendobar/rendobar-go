@@ -7205,16 +7205,22 @@ func (f *FfprobeWarning) String() string {
 }
 
 var (
-	genModelFieldID             = big.NewInt(1 << 0)
-	genModelFieldJobs           = big.NewInt(1 << 1)
-	genModelFieldTier           = big.NewInt(1 << 2)
-	genModelFieldUnderReview    = big.NewInt(1 << 3)
-	genModelFieldPriceTier      = big.NewInt(1 << 4)
-	genModelFieldMaxRefImages   = big.NewInt(1 << 5)
-	genModelFieldSteps          = big.NewInt(1 << 6)
-	genModelFieldSupports       = big.NewInt(1 << 7)
-	genModelFieldEnhanceDefault = big.NewInt(1 << 8)
-	genModelFieldStatus         = big.NewInt(1 << 9)
+	genModelFieldID              = big.NewInt(1 << 0)
+	genModelFieldJobs            = big.NewInt(1 << 1)
+	genModelFieldTier            = big.NewInt(1 << 2)
+	genModelFieldUnderReview     = big.NewInt(1 << 3)
+	genModelFieldRelease         = big.NewInt(1 << 4)
+	genModelFieldBestFor         = big.NewInt(1 << 5)
+	genModelFieldLimits          = big.NewInt(1 << 6)
+	genModelFieldLicense         = big.NewInt(1 << 7)
+	genModelFieldPriceTier       = big.NewInt(1 << 8)
+	genModelFieldMaxRefImages    = big.NewInt(1 << 9)
+	genModelFieldSteps           = big.NewInt(1 << 10)
+	genModelFieldSupports        = big.NewInt(1 << 11)
+	genModelFieldEnhanceDefault  = big.NewInt(1 << 12)
+	genModelFieldSupportedParams = big.NewInt(1 << 13)
+	genModelFieldParamRanges     = big.NewInt(1 << 14)
+	genModelFieldStatus          = big.NewInt(1 << 15)
 )
 
 // genModelNullableFields maps the wire names of GenModel's nullable fields (required or optional) to their field bits.
@@ -7232,6 +7238,14 @@ type GenModel struct {
 	Tier *GenModelTier `json:"tier,omitempty" url:"tier,omitempty"`
 	// True while this model is pulled from tier resolution pending a cost/quality re-evaluation. Still listed for transparency, but submitting it (even by exact id) is rejected.
 	UnderReview bool `json:"underReview" url:"underReview"`
+	// Who may run this model: ga is open to every workspace, internal only to Rendobar's own. A workspace never sees a model it cannot run.
+	Release GenModelRelease `json:"release" url:"release"`
+	// What this model does best, in a sentence. Empty when we have not written it yet.
+	BestFor string `json:"bestFor" url:"bestFor"`
+	// Known weaknesses, from our own tests where we have them. Empty when none are recorded.
+	Limits string `json:"limits" url:"limits"`
+	// Licence of the model weights, for example Apache-2.0. Empty when not recorded.
+	License string `json:"license" url:"license"`
 	// Relative price, cheapest ($) to priciest ($$$$). Not a dollar estimate.
 	PriceTier GenModelPriceTier `json:"priceTier" url:"priceTier"`
 	// Max reference images accepted (0 for generate-only models)
@@ -7241,6 +7255,10 @@ type GenModel struct {
 	Supports *GenModelSupports `json:"supports" url:"supports"`
 	// Whether prompt enhancement defaults to on for this model
 	EnhanceDefault bool `json:"enhanceDefault" url:"enhanceDefault"`
+	// The optional params this model honours, as dotted paths such as tracks.bpm. A job that sets an optional param the model does not list is refused. Empty for a model whose job has no per-model params.
+	SupportedParams []string `json:"supportedParams" url:"supportedParams"`
+	// The model's own bounds on numeric params, by dotted path, both ends allowed. A value outside is refused, never clamped. Empty when the model declares none.
+	ParamRanges map[string]*GenModelParamRangesValue `json:"paramRanges" url:"paramRanges"`
 	// Model availability status
 	Status GenModelStatus `json:"status" url:"status"`
 
@@ -7279,6 +7297,34 @@ func (g *GenModel) GetUnderReview() bool {
 	return g.UnderReview
 }
 
+func (g *GenModel) GetRelease() GenModelRelease {
+	if g == nil {
+		return ""
+	}
+	return g.Release
+}
+
+func (g *GenModel) GetBestFor() string {
+	if g == nil {
+		return ""
+	}
+	return g.BestFor
+}
+
+func (g *GenModel) GetLimits() string {
+	if g == nil {
+		return ""
+	}
+	return g.Limits
+}
+
+func (g *GenModel) GetLicense() string {
+	if g == nil {
+		return ""
+	}
+	return g.License
+}
+
 func (g *GenModel) GetPriceTier() GenModelPriceTier {
 	if g == nil {
 		return ""
@@ -7312,6 +7358,20 @@ func (g *GenModel) GetEnhanceDefault() bool {
 		return false
 	}
 	return g.EnhanceDefault
+}
+
+func (g *GenModel) GetSupportedParams() []string {
+	if g == nil {
+		return nil
+	}
+	return g.SupportedParams
+}
+
+func (g *GenModel) GetParamRanges() map[string]*GenModelParamRangesValue {
+	if g == nil {
+		return nil
+	}
+	return g.ParamRanges
 }
 
 func (g *GenModel) GetStatus() GenModelStatus {
@@ -7365,6 +7425,34 @@ func (g *GenModel) SetUnderReview(underReview bool) {
 	g.require(genModelFieldUnderReview)
 }
 
+// SetRelease sets the Release field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModel) SetRelease(release GenModelRelease) {
+	g.Release = release
+	g.require(genModelFieldRelease)
+}
+
+// SetBestFor sets the BestFor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModel) SetBestFor(bestFor string) {
+	g.BestFor = bestFor
+	g.require(genModelFieldBestFor)
+}
+
+// SetLimits sets the Limits field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModel) SetLimits(limits string) {
+	g.Limits = limits
+	g.require(genModelFieldLimits)
+}
+
+// SetLicense sets the License field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModel) SetLicense(license string) {
+	g.License = license
+	g.require(genModelFieldLicense)
+}
+
 // SetPriceTier sets the PriceTier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (g *GenModel) SetPriceTier(priceTier GenModelPriceTier) {
@@ -7398,6 +7486,20 @@ func (g *GenModel) SetSupports(supports *GenModelSupports) {
 func (g *GenModel) SetEnhanceDefault(enhanceDefault bool) {
 	g.EnhanceDefault = enhanceDefault
 	g.require(genModelFieldEnhanceDefault)
+}
+
+// SetSupportedParams sets the SupportedParams field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModel) SetSupportedParams(supportedParams []string) {
+	g.SupportedParams = supportedParams
+	g.require(genModelFieldSupportedParams)
+}
+
+// SetParamRanges sets the ParamRanges field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModel) SetParamRanges(paramRanges map[string]*GenModelParamRangesValue) {
+	g.ParamRanges = paramRanges
+	g.require(genModelFieldParamRanges)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
@@ -7456,6 +7558,108 @@ func (g *GenModel) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
+var (
+	genModelParamRangesValueFieldMin = big.NewInt(1 << 0)
+	genModelParamRangesValueFieldMax = big.NewInt(1 << 1)
+)
+
+type GenModelParamRangesValue struct {
+	Min *float64 `json:"min,omitempty" url:"min,omitempty"`
+	Max float64  `json:"max" url:"max"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GenModelParamRangesValue) GetMin() *float64 {
+	if g == nil {
+		return nil
+	}
+	return g.Min
+}
+
+func (g *GenModelParamRangesValue) GetMax() float64 {
+	if g == nil {
+		return 0
+	}
+	return g.Max
+}
+
+func (g *GenModelParamRangesValue) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GenModelParamRangesValue) require(field *big.Int) {
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
+	}
+	next.Or(next, field)
+	g.explicitFields = next
+}
+
+// SetMin sets the Min field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModelParamRangesValue) SetMin(min *float64) {
+	g.Min = min
+	g.require(genModelParamRangesValueFieldMin)
+}
+
+// SetMax sets the Max field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GenModelParamRangesValue) SetMax(max float64) {
+	g.Max = max
+	g.require(genModelParamRangesValueFieldMax)
+}
+
+func (g *GenModelParamRangesValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler GenModelParamRangesValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GenModelParamRangesValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GenModelParamRangesValue) MarshalJSON() ([]byte, error) {
+	type embed GenModelParamRangesValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GenModelParamRangesValue) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
 // Relative price, cheapest ($) to priciest ($$$$). Not a dollar estimate.
 type GenModelPriceTier string
 
@@ -7482,6 +7686,29 @@ func NewGenModelPriceTierFromString(s string) (GenModelPriceTier, error) {
 }
 
 func (g GenModelPriceTier) Ptr() *GenModelPriceTier {
+	return &g
+}
+
+// Who may run this model: ga is open to every workspace, internal only to Rendobar's own. A workspace never sees a model it cannot run.
+type GenModelRelease string
+
+const (
+	GenModelReleaseGa       GenModelRelease = "ga"
+	GenModelReleaseInternal GenModelRelease = "internal"
+)
+
+func NewGenModelReleaseFromString(s string) (GenModelRelease, error) {
+	switch s {
+	case "ga":
+		return GenModelReleaseGa, nil
+	case "internal":
+		return GenModelReleaseInternal, nil
+	}
+	var t GenModelRelease
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (g GenModelRelease) Ptr() *GenModelRelease {
 	return &g
 }
 
@@ -11149,6 +11376,1440 @@ func NewJobStartedWebhookEventVersionFromString(s string) (JobStartedWebhookEven
 }
 
 func (j JobStartedWebhookEventVersion) Ptr() *JobStartedWebhookEventVersion {
+	return &j
+}
+
+type JobValidation struct {
+	JobValidationConfirm *JobValidationConfirm
+	JobValidationIssues  *JobValidationIssues
+
+	typ string
+}
+
+func (j *JobValidation) GetJobValidationConfirm() *JobValidationConfirm {
+	if j == nil {
+		return nil
+	}
+	return j.JobValidationConfirm
+}
+
+func (j *JobValidation) GetJobValidationIssues() *JobValidationIssues {
+	if j == nil {
+		return nil
+	}
+	return j.JobValidationIssues
+}
+
+func (j *JobValidation) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"valid", "type", "resolved", "warnings", "estimate", "confirm", "costNote"}, []string{"valid", "type", "resolved", "warnings"}) {
+		valueJobValidationConfirm := new(JobValidationConfirm)
+		if err := json.Unmarshal(data, &valueJobValidationConfirm); err == nil {
+			j.typ = "JobValidationConfirm"
+			j.JobValidationConfirm = valueJobValidationConfirm
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"valid", "type", "problems", "issues", "warnings", "costNote"}, []string{"valid", "type", "problems", "issues", "warnings"}) {
+		valueJobValidationIssues := new(JobValidationIssues)
+		if err := json.Unmarshal(data, &valueJobValidationIssues); err == nil {
+			j.typ = "JobValidationIssues"
+			j.JobValidationIssues = valueJobValidationIssues
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"valid", "type", "resolved", "warnings"}) {
+		valueJobValidationConfirm := new(JobValidationConfirm)
+		if err := json.Unmarshal(data, &valueJobValidationConfirm); err == nil {
+			j.typ = "JobValidationConfirm"
+			j.JobValidationConfirm = valueJobValidationConfirm
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"valid", "type", "problems", "issues", "warnings"}) {
+		valueJobValidationIssues := new(JobValidationIssues)
+		if err := json.Unmarshal(data, &valueJobValidationIssues); err == nil {
+			j.typ = "JobValidationIssues"
+			j.JobValidationIssues = valueJobValidationIssues
+			return nil
+		}
+	}
+	valueJobValidationConfirm := new(JobValidationConfirm)
+	if err := json.Unmarshal(data, &valueJobValidationConfirm); err == nil {
+		j.typ = "JobValidationConfirm"
+		j.JobValidationConfirm = valueJobValidationConfirm
+		return nil
+	}
+	valueJobValidationIssues := new(JobValidationIssues)
+	if err := json.Unmarshal(data, &valueJobValidationIssues); err == nil {
+		j.typ = "JobValidationIssues"
+		j.JobValidationIssues = valueJobValidationIssues
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, j)
+}
+
+func (j JobValidation) MarshalJSON() ([]byte, error) {
+	if j.typ == "JobValidationConfirm" || j.JobValidationConfirm != nil {
+		return json.Marshal(j.JobValidationConfirm)
+	}
+	if j.typ == "JobValidationIssues" || j.JobValidationIssues != nil {
+		return json.Marshal(j.JobValidationIssues)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+type JobValidationVisitor interface {
+	VisitJobValidationConfirm(*JobValidationConfirm) error
+	VisitJobValidationIssues(*JobValidationIssues) error
+}
+
+func (j *JobValidation) Accept(visitor JobValidationVisitor) error {
+	if j.typ == "JobValidationConfirm" || j.JobValidationConfirm != nil {
+		return visitor.VisitJobValidationConfirm(j.JobValidationConfirm)
+	}
+	if j.typ == "JobValidationIssues" || j.JobValidationIssues != nil {
+		return visitor.VisitJobValidationIssues(j.JobValidationIssues)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+var (
+	jobValidationConfirmFieldValid    = big.NewInt(1 << 0)
+	jobValidationConfirmFieldType     = big.NewInt(1 << 1)
+	jobValidationConfirmFieldResolved = big.NewInt(1 << 2)
+	jobValidationConfirmFieldWarnings = big.NewInt(1 << 3)
+	jobValidationConfirmFieldEstimate = big.NewInt(1 << 4)
+	jobValidationConfirmFieldConfirm  = big.NewInt(1 << 5)
+	jobValidationConfirmFieldCostNote = big.NewInt(1 << 6)
+)
+
+type JobValidationConfirm struct {
+	Valid bool `json:"valid" url:"valid"`
+	// The job type, its canonical name when you passed an alias.
+	Type string `json:"type" url:"type"`
+	// The params as the job would run them, defaults filled in. A setting only a submit can know (a drawn seed, an input file's format) is null here.
+	Resolved map[string]any `json:"resolved" url:"resolved"`
+	// What runs but not as written. These do not stop a submit.
+	Warnings []*JobValidationConfirmWarningsItem `json:"warnings" url:"warnings"`
+	// Not returned yet.
+	Estimate *JobValidationConfirmEstimate `json:"estimate,omitempty" url:"estimate,omitempty"`
+	// The settings that matter in one line, to put to the user before a long submit. Only on job types that write one.
+	Confirm *string `json:"confirm,omitempty" url:"confirm,omitempty"`
+	// What the job is metered on, in one line, for job types that quote no price before the run.
+	CostNote *string `json:"costNote,omitempty" url:"costNote,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationConfirm) GetValid() bool {
+	if j == nil {
+		return false
+	}
+	return j.Valid
+}
+
+func (j *JobValidationConfirm) GetType() string {
+	if j == nil {
+		return ""
+	}
+	return j.Type
+}
+
+func (j *JobValidationConfirm) GetResolved() map[string]any {
+	if j == nil {
+		return nil
+	}
+	return j.Resolved
+}
+
+func (j *JobValidationConfirm) GetWarnings() []*JobValidationConfirmWarningsItem {
+	if j == nil {
+		return nil
+	}
+	return j.Warnings
+}
+
+func (j *JobValidationConfirm) GetEstimate() *JobValidationConfirmEstimate {
+	if j == nil {
+		return nil
+	}
+	return j.Estimate
+}
+
+func (j *JobValidationConfirm) GetConfirm() *string {
+	if j == nil {
+		return nil
+	}
+	return j.Confirm
+}
+
+func (j *JobValidationConfirm) GetCostNote() *string {
+	if j == nil {
+		return nil
+	}
+	return j.CostNote
+}
+
+func (j *JobValidationConfirm) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationConfirm) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetValid sets the Valid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetValid(valid bool) {
+	j.Valid = valid
+	j.require(jobValidationConfirmFieldValid)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetType(type_ string) {
+	j.Type = type_
+	j.require(jobValidationConfirmFieldType)
+}
+
+// SetResolved sets the Resolved field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetResolved(resolved map[string]any) {
+	j.Resolved = resolved
+	j.require(jobValidationConfirmFieldResolved)
+}
+
+// SetWarnings sets the Warnings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetWarnings(warnings []*JobValidationConfirmWarningsItem) {
+	j.Warnings = warnings
+	j.require(jobValidationConfirmFieldWarnings)
+}
+
+// SetEstimate sets the Estimate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetEstimate(estimate *JobValidationConfirmEstimate) {
+	j.Estimate = estimate
+	j.require(jobValidationConfirmFieldEstimate)
+}
+
+// SetConfirm sets the Confirm field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetConfirm(confirm *string) {
+	j.Confirm = confirm
+	j.require(jobValidationConfirmFieldConfirm)
+}
+
+// SetCostNote sets the CostNote field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirm) SetCostNote(costNote *string) {
+	j.CostNote = costNote
+	j.require(jobValidationConfirmFieldCostNote)
+}
+
+func (j *JobValidationConfirm) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationConfirm
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationConfirm(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationConfirm) MarshalJSON() ([]byte, error) {
+	type embed JobValidationConfirm
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationConfirm) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+var (
+	jobValidationConfirmEstimateFieldLowUsd  = big.NewInt(1 << 0)
+	jobValidationConfirmEstimateFieldHighUsd = big.NewInt(1 << 1)
+)
+
+// Not returned yet.
+type JobValidationConfirmEstimate struct {
+	// The low end of the expected charge.
+	LowUsd float64 `json:"lowUsd" url:"lowUsd"`
+	// The high end of the expected charge.
+	HighUsd float64 `json:"highUsd" url:"highUsd"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationConfirmEstimate) GetLowUsd() float64 {
+	if j == nil {
+		return 0
+	}
+	return j.LowUsd
+}
+
+func (j *JobValidationConfirmEstimate) GetHighUsd() float64 {
+	if j == nil {
+		return 0
+	}
+	return j.HighUsd
+}
+
+func (j *JobValidationConfirmEstimate) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationConfirmEstimate) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetLowUsd sets the LowUsd field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirmEstimate) SetLowUsd(lowUsd float64) {
+	j.LowUsd = lowUsd
+	j.require(jobValidationConfirmEstimateFieldLowUsd)
+}
+
+// SetHighUsd sets the HighUsd field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirmEstimate) SetHighUsd(highUsd float64) {
+	j.HighUsd = highUsd
+	j.require(jobValidationConfirmEstimateFieldHighUsd)
+}
+
+func (j *JobValidationConfirmEstimate) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationConfirmEstimate
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationConfirmEstimate(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationConfirmEstimate) MarshalJSON() ([]byte, error) {
+	type embed JobValidationConfirmEstimate
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationConfirmEstimate) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+var (
+	jobValidationConfirmWarningsItemFieldCode      = big.NewInt(1 << 0)
+	jobValidationConfirmWarningsItemFieldMessage   = big.NewInt(1 << 1)
+	jobValidationConfirmWarningsItemFieldPath      = big.NewInt(1 << 2)
+	jobValidationConfirmWarningsItemFieldUpgradeTo = big.NewInt(1 << 3)
+)
+
+// jobValidationConfirmWarningsItemNullableFields maps the wire names of JobValidationConfirmWarningsItem's nullable fields (required or optional) to their field bits.
+var jobValidationConfirmWarningsItemNullableFields = map[string]*big.Int{
+	"upgradeTo": jobValidationConfirmWarningsItemFieldUpgradeTo,
+}
+
+type JobValidationConfirmWarningsItem struct {
+	// Stable machine code. Branch on this, never on the message.
+	Code string `json:"code" url:"code"`
+	// What is wrong and how to fix it.
+	Message string `json:"message" url:"message"`
+	// Where in the request it is, as keys and indexes.
+	Path []*JobValidationConfirmWarningsItemPathItem `json:"path" url:"path"`
+	// Only on a request above your plan: the cheapest plan that runs it, or null when only an enterprise plan does.
+	UpgradeTo *JobValidationConfirmWarningsItemUpgradeTo `json:"upgradeTo,omitempty" url:"upgradeTo,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationConfirmWarningsItem) GetCode() string {
+	if j == nil {
+		return ""
+	}
+	return j.Code
+}
+
+func (j *JobValidationConfirmWarningsItem) GetMessage() string {
+	if j == nil {
+		return ""
+	}
+	return j.Message
+}
+
+func (j *JobValidationConfirmWarningsItem) GetPath() []*JobValidationConfirmWarningsItemPathItem {
+	if j == nil {
+		return nil
+	}
+	return j.Path
+}
+
+func (j *JobValidationConfirmWarningsItem) GetUpgradeTo() *JobValidationConfirmWarningsItemUpgradeTo {
+	if j == nil {
+		return nil
+	}
+	return j.UpgradeTo
+}
+
+func (j *JobValidationConfirmWarningsItem) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationConfirmWarningsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirmWarningsItem) SetCode(code string) {
+	j.Code = code
+	j.require(jobValidationConfirmWarningsItemFieldCode)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirmWarningsItem) SetMessage(message string) {
+	j.Message = message
+	j.require(jobValidationConfirmWarningsItemFieldMessage)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirmWarningsItem) SetPath(path []*JobValidationConfirmWarningsItemPathItem) {
+	j.Path = path
+	j.require(jobValidationConfirmWarningsItemFieldPath)
+}
+
+// SetUpgradeTo sets the UpgradeTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationConfirmWarningsItem) SetUpgradeTo(upgradeTo *JobValidationConfirmWarningsItemUpgradeTo) {
+	j.UpgradeTo = upgradeTo
+	j.require(jobValidationConfirmWarningsItemFieldUpgradeTo)
+}
+
+func (j *JobValidationConfirmWarningsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationConfirmWarningsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationConfirmWarningsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, jobValidationConfirmWarningsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		j.require(presentFields)
+	}
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationConfirmWarningsItem) MarshalJSON() ([]byte, error) {
+	type embed JobValidationConfirmWarningsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationConfirmWarningsItem) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+type JobValidationConfirmWarningsItemPathItem struct {
+	String string
+	Double float64
+
+	typ string
+}
+
+func (j *JobValidationConfirmWarningsItemPathItem) GetString() string {
+	if j == nil {
+		return ""
+	}
+	return j.String
+}
+
+func (j *JobValidationConfirmWarningsItemPathItem) GetDouble() float64 {
+	if j == nil {
+		return 0
+	}
+	return j.Double
+}
+
+func (j *JobValidationConfirmWarningsItemPathItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		j.typ = "String"
+		j.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		j.typ = "Double"
+		j.Double = valueDouble
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, j)
+}
+
+func (j JobValidationConfirmWarningsItemPathItem) MarshalJSON() ([]byte, error) {
+	if j.typ == "String" || j.String != "" {
+		return json.Marshal(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return json.Marshal(j.Double)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+type JobValidationConfirmWarningsItemPathItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+}
+
+func (j *JobValidationConfirmWarningsItemPathItem) Accept(visitor JobValidationConfirmWarningsItemPathItemVisitor) error {
+	if j.typ == "String" || j.String != "" {
+		return visitor.VisitString(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return visitor.VisitDouble(j.Double)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+// Only on a request above your plan: the cheapest plan that runs it, or null when only an enterprise plan does.
+type JobValidationConfirmWarningsItemUpgradeTo string
+
+const (
+	JobValidationConfirmWarningsItemUpgradeToPro    JobValidationConfirmWarningsItemUpgradeTo = "pro"
+	JobValidationConfirmWarningsItemUpgradeToStudio JobValidationConfirmWarningsItemUpgradeTo = "studio"
+	JobValidationConfirmWarningsItemUpgradeToMax    JobValidationConfirmWarningsItemUpgradeTo = "max"
+)
+
+func NewJobValidationConfirmWarningsItemUpgradeToFromString(s string) (JobValidationConfirmWarningsItemUpgradeTo, error) {
+	switch s {
+	case "pro":
+		return JobValidationConfirmWarningsItemUpgradeToPro, nil
+	case "studio":
+		return JobValidationConfirmWarningsItemUpgradeToStudio, nil
+	case "max":
+		return JobValidationConfirmWarningsItemUpgradeToMax, nil
+	}
+	var t JobValidationConfirmWarningsItemUpgradeTo
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (j JobValidationConfirmWarningsItemUpgradeTo) Ptr() *JobValidationConfirmWarningsItemUpgradeTo {
+	return &j
+}
+
+var (
+	jobValidationIssuesFieldValid    = big.NewInt(1 << 0)
+	jobValidationIssuesFieldType     = big.NewInt(1 << 1)
+	jobValidationIssuesFieldProblems = big.NewInt(1 << 2)
+	jobValidationIssuesFieldIssues   = big.NewInt(1 << 3)
+	jobValidationIssuesFieldWarnings = big.NewInt(1 << 4)
+	jobValidationIssuesFieldCostNote = big.NewInt(1 << 5)
+)
+
+type JobValidationIssues struct {
+	Valid bool   `json:"valid" url:"valid"`
+	Type  string `json:"type" url:"type"`
+	// Rule failures, each with a machine code.
+	Problems []*JobValidationIssuesProblemsItem `json:"problems" url:"problems"`
+	// Fields that did not parse.
+	Issues   []*JobValidationIssuesIssuesItem   `json:"issues" url:"issues"`
+	Warnings []*JobValidationIssuesWarningsItem `json:"warnings" url:"warnings"`
+	// What the job is metered on, in one line, for job types that quote no price before the run.
+	CostNote *string `json:"costNote,omitempty" url:"costNote,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationIssues) GetValid() bool {
+	if j == nil {
+		return false
+	}
+	return j.Valid
+}
+
+func (j *JobValidationIssues) GetType() string {
+	if j == nil {
+		return ""
+	}
+	return j.Type
+}
+
+func (j *JobValidationIssues) GetProblems() []*JobValidationIssuesProblemsItem {
+	if j == nil {
+		return nil
+	}
+	return j.Problems
+}
+
+func (j *JobValidationIssues) GetIssues() []*JobValidationIssuesIssuesItem {
+	if j == nil {
+		return nil
+	}
+	return j.Issues
+}
+
+func (j *JobValidationIssues) GetWarnings() []*JobValidationIssuesWarningsItem {
+	if j == nil {
+		return nil
+	}
+	return j.Warnings
+}
+
+func (j *JobValidationIssues) GetCostNote() *string {
+	if j == nil {
+		return nil
+	}
+	return j.CostNote
+}
+
+func (j *JobValidationIssues) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationIssues) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetValid sets the Valid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssues) SetValid(valid bool) {
+	j.Valid = valid
+	j.require(jobValidationIssuesFieldValid)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssues) SetType(type_ string) {
+	j.Type = type_
+	j.require(jobValidationIssuesFieldType)
+}
+
+// SetProblems sets the Problems field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssues) SetProblems(problems []*JobValidationIssuesProblemsItem) {
+	j.Problems = problems
+	j.require(jobValidationIssuesFieldProblems)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssues) SetIssues(issues []*JobValidationIssuesIssuesItem) {
+	j.Issues = issues
+	j.require(jobValidationIssuesFieldIssues)
+}
+
+// SetWarnings sets the Warnings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssues) SetWarnings(warnings []*JobValidationIssuesWarningsItem) {
+	j.Warnings = warnings
+	j.require(jobValidationIssuesFieldWarnings)
+}
+
+// SetCostNote sets the CostNote field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssues) SetCostNote(costNote *string) {
+	j.CostNote = costNote
+	j.require(jobValidationIssuesFieldCostNote)
+}
+
+func (j *JobValidationIssues) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationIssues
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationIssues(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationIssues) MarshalJSON() ([]byte, error) {
+	type embed JobValidationIssues
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationIssues) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+var (
+	jobValidationIssuesIssuesItemFieldPath    = big.NewInt(1 << 0)
+	jobValidationIssuesIssuesItemFieldMessage = big.NewInt(1 << 1)
+)
+
+type JobValidationIssuesIssuesItem struct {
+	Path    []*JobValidationIssuesIssuesItemPathItem `json:"path" url:"path"`
+	Message string                                   `json:"message" url:"message"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationIssuesIssuesItem) GetPath() []*JobValidationIssuesIssuesItemPathItem {
+	if j == nil {
+		return nil
+	}
+	return j.Path
+}
+
+func (j *JobValidationIssuesIssuesItem) GetMessage() string {
+	if j == nil {
+		return ""
+	}
+	return j.Message
+}
+
+func (j *JobValidationIssuesIssuesItem) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationIssuesIssuesItem) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesIssuesItem) SetPath(path []*JobValidationIssuesIssuesItemPathItem) {
+	j.Path = path
+	j.require(jobValidationIssuesIssuesItemFieldPath)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesIssuesItem) SetMessage(message string) {
+	j.Message = message
+	j.require(jobValidationIssuesIssuesItemFieldMessage)
+}
+
+func (j *JobValidationIssuesIssuesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationIssuesIssuesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationIssuesIssuesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationIssuesIssuesItem) MarshalJSON() ([]byte, error) {
+	type embed JobValidationIssuesIssuesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationIssuesIssuesItem) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+type JobValidationIssuesIssuesItemPathItem struct {
+	String string
+	Double float64
+
+	typ string
+}
+
+func (j *JobValidationIssuesIssuesItemPathItem) GetString() string {
+	if j == nil {
+		return ""
+	}
+	return j.String
+}
+
+func (j *JobValidationIssuesIssuesItemPathItem) GetDouble() float64 {
+	if j == nil {
+		return 0
+	}
+	return j.Double
+}
+
+func (j *JobValidationIssuesIssuesItemPathItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		j.typ = "String"
+		j.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		j.typ = "Double"
+		j.Double = valueDouble
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, j)
+}
+
+func (j JobValidationIssuesIssuesItemPathItem) MarshalJSON() ([]byte, error) {
+	if j.typ == "String" || j.String != "" {
+		return json.Marshal(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return json.Marshal(j.Double)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+type JobValidationIssuesIssuesItemPathItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+}
+
+func (j *JobValidationIssuesIssuesItemPathItem) Accept(visitor JobValidationIssuesIssuesItemPathItemVisitor) error {
+	if j.typ == "String" || j.String != "" {
+		return visitor.VisitString(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return visitor.VisitDouble(j.Double)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+var (
+	jobValidationIssuesProblemsItemFieldCode      = big.NewInt(1 << 0)
+	jobValidationIssuesProblemsItemFieldMessage   = big.NewInt(1 << 1)
+	jobValidationIssuesProblemsItemFieldPath      = big.NewInt(1 << 2)
+	jobValidationIssuesProblemsItemFieldUpgradeTo = big.NewInt(1 << 3)
+)
+
+// jobValidationIssuesProblemsItemNullableFields maps the wire names of JobValidationIssuesProblemsItem's nullable fields (required or optional) to their field bits.
+var jobValidationIssuesProblemsItemNullableFields = map[string]*big.Int{
+	"upgradeTo": jobValidationIssuesProblemsItemFieldUpgradeTo,
+}
+
+type JobValidationIssuesProblemsItem struct {
+	// Stable machine code. Branch on this, never on the message.
+	Code string `json:"code" url:"code"`
+	// What is wrong and how to fix it.
+	Message string `json:"message" url:"message"`
+	// Where in the request it is, as keys and indexes.
+	Path []*JobValidationIssuesProblemsItemPathItem `json:"path" url:"path"`
+	// Only on a request above your plan: the cheapest plan that runs it, or null when only an enterprise plan does.
+	UpgradeTo *JobValidationIssuesProblemsItemUpgradeTo `json:"upgradeTo,omitempty" url:"upgradeTo,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationIssuesProblemsItem) GetCode() string {
+	if j == nil {
+		return ""
+	}
+	return j.Code
+}
+
+func (j *JobValidationIssuesProblemsItem) GetMessage() string {
+	if j == nil {
+		return ""
+	}
+	return j.Message
+}
+
+func (j *JobValidationIssuesProblemsItem) GetPath() []*JobValidationIssuesProblemsItemPathItem {
+	if j == nil {
+		return nil
+	}
+	return j.Path
+}
+
+func (j *JobValidationIssuesProblemsItem) GetUpgradeTo() *JobValidationIssuesProblemsItemUpgradeTo {
+	if j == nil {
+		return nil
+	}
+	return j.UpgradeTo
+}
+
+func (j *JobValidationIssuesProblemsItem) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationIssuesProblemsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesProblemsItem) SetCode(code string) {
+	j.Code = code
+	j.require(jobValidationIssuesProblemsItemFieldCode)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesProblemsItem) SetMessage(message string) {
+	j.Message = message
+	j.require(jobValidationIssuesProblemsItemFieldMessage)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesProblemsItem) SetPath(path []*JobValidationIssuesProblemsItemPathItem) {
+	j.Path = path
+	j.require(jobValidationIssuesProblemsItemFieldPath)
+}
+
+// SetUpgradeTo sets the UpgradeTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesProblemsItem) SetUpgradeTo(upgradeTo *JobValidationIssuesProblemsItemUpgradeTo) {
+	j.UpgradeTo = upgradeTo
+	j.require(jobValidationIssuesProblemsItemFieldUpgradeTo)
+}
+
+func (j *JobValidationIssuesProblemsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationIssuesProblemsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationIssuesProblemsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, jobValidationIssuesProblemsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		j.require(presentFields)
+	}
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationIssuesProblemsItem) MarshalJSON() ([]byte, error) {
+	type embed JobValidationIssuesProblemsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationIssuesProblemsItem) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+type JobValidationIssuesProblemsItemPathItem struct {
+	String string
+	Double float64
+
+	typ string
+}
+
+func (j *JobValidationIssuesProblemsItemPathItem) GetString() string {
+	if j == nil {
+		return ""
+	}
+	return j.String
+}
+
+func (j *JobValidationIssuesProblemsItemPathItem) GetDouble() float64 {
+	if j == nil {
+		return 0
+	}
+	return j.Double
+}
+
+func (j *JobValidationIssuesProblemsItemPathItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		j.typ = "String"
+		j.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		j.typ = "Double"
+		j.Double = valueDouble
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, j)
+}
+
+func (j JobValidationIssuesProblemsItemPathItem) MarshalJSON() ([]byte, error) {
+	if j.typ == "String" || j.String != "" {
+		return json.Marshal(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return json.Marshal(j.Double)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+type JobValidationIssuesProblemsItemPathItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+}
+
+func (j *JobValidationIssuesProblemsItemPathItem) Accept(visitor JobValidationIssuesProblemsItemPathItemVisitor) error {
+	if j.typ == "String" || j.String != "" {
+		return visitor.VisitString(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return visitor.VisitDouble(j.Double)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+// Only on a request above your plan: the cheapest plan that runs it, or null when only an enterprise plan does.
+type JobValidationIssuesProblemsItemUpgradeTo string
+
+const (
+	JobValidationIssuesProblemsItemUpgradeToPro    JobValidationIssuesProblemsItemUpgradeTo = "pro"
+	JobValidationIssuesProblemsItemUpgradeToStudio JobValidationIssuesProblemsItemUpgradeTo = "studio"
+	JobValidationIssuesProblemsItemUpgradeToMax    JobValidationIssuesProblemsItemUpgradeTo = "max"
+)
+
+func NewJobValidationIssuesProblemsItemUpgradeToFromString(s string) (JobValidationIssuesProblemsItemUpgradeTo, error) {
+	switch s {
+	case "pro":
+		return JobValidationIssuesProblemsItemUpgradeToPro, nil
+	case "studio":
+		return JobValidationIssuesProblemsItemUpgradeToStudio, nil
+	case "max":
+		return JobValidationIssuesProblemsItemUpgradeToMax, nil
+	}
+	var t JobValidationIssuesProblemsItemUpgradeTo
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (j JobValidationIssuesProblemsItemUpgradeTo) Ptr() *JobValidationIssuesProblemsItemUpgradeTo {
+	return &j
+}
+
+var (
+	jobValidationIssuesWarningsItemFieldCode      = big.NewInt(1 << 0)
+	jobValidationIssuesWarningsItemFieldMessage   = big.NewInt(1 << 1)
+	jobValidationIssuesWarningsItemFieldPath      = big.NewInt(1 << 2)
+	jobValidationIssuesWarningsItemFieldUpgradeTo = big.NewInt(1 << 3)
+)
+
+// jobValidationIssuesWarningsItemNullableFields maps the wire names of JobValidationIssuesWarningsItem's nullable fields (required or optional) to their field bits.
+var jobValidationIssuesWarningsItemNullableFields = map[string]*big.Int{
+	"upgradeTo": jobValidationIssuesWarningsItemFieldUpgradeTo,
+}
+
+type JobValidationIssuesWarningsItem struct {
+	// Stable machine code. Branch on this, never on the message.
+	Code string `json:"code" url:"code"`
+	// What is wrong and how to fix it.
+	Message string `json:"message" url:"message"`
+	// Where in the request it is, as keys and indexes.
+	Path []*JobValidationIssuesWarningsItemPathItem `json:"path" url:"path"`
+	// Only on a request above your plan: the cheapest plan that runs it, or null when only an enterprise plan does.
+	UpgradeTo *JobValidationIssuesWarningsItemUpgradeTo `json:"upgradeTo,omitempty" url:"upgradeTo,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (j *JobValidationIssuesWarningsItem) GetCode() string {
+	if j == nil {
+		return ""
+	}
+	return j.Code
+}
+
+func (j *JobValidationIssuesWarningsItem) GetMessage() string {
+	if j == nil {
+		return ""
+	}
+	return j.Message
+}
+
+func (j *JobValidationIssuesWarningsItem) GetPath() []*JobValidationIssuesWarningsItemPathItem {
+	if j == nil {
+		return nil
+	}
+	return j.Path
+}
+
+func (j *JobValidationIssuesWarningsItem) GetUpgradeTo() *JobValidationIssuesWarningsItemUpgradeTo {
+	if j == nil {
+		return nil
+	}
+	return j.UpgradeTo
+}
+
+func (j *JobValidationIssuesWarningsItem) GetExtraProperties() map[string]interface{} {
+	if j == nil {
+		return nil
+	}
+	return j.extraProperties
+}
+
+func (j *JobValidationIssuesWarningsItem) require(field *big.Int) {
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
+	}
+	next.Or(next, field)
+	j.explicitFields = next
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesWarningsItem) SetCode(code string) {
+	j.Code = code
+	j.require(jobValidationIssuesWarningsItemFieldCode)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesWarningsItem) SetMessage(message string) {
+	j.Message = message
+	j.require(jobValidationIssuesWarningsItemFieldMessage)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesWarningsItem) SetPath(path []*JobValidationIssuesWarningsItemPathItem) {
+	j.Path = path
+	j.require(jobValidationIssuesWarningsItemFieldPath)
+}
+
+// SetUpgradeTo sets the UpgradeTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JobValidationIssuesWarningsItem) SetUpgradeTo(upgradeTo *JobValidationIssuesWarningsItemUpgradeTo) {
+	j.UpgradeTo = upgradeTo
+	j.require(jobValidationIssuesWarningsItemFieldUpgradeTo)
+}
+
+func (j *JobValidationIssuesWarningsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler JobValidationIssuesWarningsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*j = JobValidationIssuesWarningsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *j)
+	if err != nil {
+		return err
+	}
+	j.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, jobValidationIssuesWarningsItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		j.require(presentFields)
+	}
+	j.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (j *JobValidationIssuesWarningsItem) MarshalJSON() ([]byte, error) {
+	type embed JobValidationIssuesWarningsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*j),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, j.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (j *JobValidationIssuesWarningsItem) String() string {
+	if j == nil {
+		return "<nil>"
+	}
+	if len(j.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(j.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(j); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", j)
+}
+
+type JobValidationIssuesWarningsItemPathItem struct {
+	String string
+	Double float64
+
+	typ string
+}
+
+func (j *JobValidationIssuesWarningsItemPathItem) GetString() string {
+	if j == nil {
+		return ""
+	}
+	return j.String
+}
+
+func (j *JobValidationIssuesWarningsItemPathItem) GetDouble() float64 {
+	if j == nil {
+		return 0
+	}
+	return j.Double
+}
+
+func (j *JobValidationIssuesWarningsItemPathItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		j.typ = "String"
+		j.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		j.typ = "Double"
+		j.Double = valueDouble
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, j)
+}
+
+func (j JobValidationIssuesWarningsItemPathItem) MarshalJSON() ([]byte, error) {
+	if j.typ == "String" || j.String != "" {
+		return json.Marshal(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return json.Marshal(j.Double)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+type JobValidationIssuesWarningsItemPathItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+}
+
+func (j *JobValidationIssuesWarningsItemPathItem) Accept(visitor JobValidationIssuesWarningsItemPathItemVisitor) error {
+	if j.typ == "String" || j.String != "" {
+		return visitor.VisitString(j.String)
+	}
+	if j.typ == "Double" || j.Double != 0 {
+		return visitor.VisitDouble(j.Double)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", j)
+}
+
+// Only on a request above your plan: the cheapest plan that runs it, or null when only an enterprise plan does.
+type JobValidationIssuesWarningsItemUpgradeTo string
+
+const (
+	JobValidationIssuesWarningsItemUpgradeToPro    JobValidationIssuesWarningsItemUpgradeTo = "pro"
+	JobValidationIssuesWarningsItemUpgradeToStudio JobValidationIssuesWarningsItemUpgradeTo = "studio"
+	JobValidationIssuesWarningsItemUpgradeToMax    JobValidationIssuesWarningsItemUpgradeTo = "max"
+)
+
+func NewJobValidationIssuesWarningsItemUpgradeToFromString(s string) (JobValidationIssuesWarningsItemUpgradeTo, error) {
+	switch s {
+	case "pro":
+		return JobValidationIssuesWarningsItemUpgradeToPro, nil
+	case "studio":
+		return JobValidationIssuesWarningsItemUpgradeToStudio, nil
+	case "max":
+		return JobValidationIssuesWarningsItemUpgradeToMax, nil
+	}
+	var t JobValidationIssuesWarningsItemUpgradeTo
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (j JobValidationIssuesWarningsItemUpgradeTo) Ptr() *JobValidationIssuesWarningsItemUpgradeTo {
 	return &j
 }
 
