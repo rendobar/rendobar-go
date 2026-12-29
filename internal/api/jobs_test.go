@@ -9909,6 +9909,39 @@ func TestGettersImageEditParams(t *testing.T) {
 		_ = obj.GetQwenImageEdit2511() // Should return zero value
 	})
 
+	t.Run("GetQwenImageEdit2511Bf16", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParams{}
+		var expected *ImageEditParamsQwenImageEdit2511Bf16
+		obj.QwenImageEdit2511Bf16 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetQwenImageEdit2511Bf16(), "getter should return the property value")
+	})
+
+	t.Run("GetQwenImageEdit2511Bf16_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParams{}
+		obj.QwenImageEdit2511Bf16 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetQwenImageEdit2511Bf16(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetQwenImageEdit2511Bf16_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetQwenImageEdit2511Bf16() // Should return zero value
+	})
+
 	t.Run("GetQwenImageEdit2511Lightning", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -9982,6 +10015,30 @@ func TestSettersImageEditParamsEconomy(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsEconomy{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsEconomy{}
+		var fernTestValueFormat *ImageEditParamsEconomyFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsEconomy{}
+		var fernTestValueAspectRatio *ImageEditParamsEconomyAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -10143,6 +10200,105 @@ func TestGettersImageEditParamsEconomy(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsEconomy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		var expected *ImageEditParamsEconomyFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsEconomy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		var expected *ImageEditParamsEconomyAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsEconomy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageEditParamsEconomy(t *testing.T) {
@@ -10301,6 +10457,99 @@ func TestSettersMarkExplicitImageEditParamsEconomy(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		var fernTestValueFormat *ImageEditParamsEconomyFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsEconomy{}
+		var fernTestValueAspectRatio *ImageEditParamsEconomyAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageEditParamsFlux2Klein4B(t *testing.T) {
@@ -10341,6 +10590,30 @@ func TestSettersImageEditParamsFlux2Klein4B(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var fernTestValueFormat *ImageEditParamsFlux2Klein4BFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var fernTestValueAspectRatio *ImageEditParamsFlux2Klein4BAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -10502,6 +10775,105 @@ func TestGettersImageEditParamsFlux2Klein4B(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsFlux2Klein4B
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var expected *ImageEditParamsFlux2Klein4BFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsFlux2Klein4B
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var expected *ImageEditParamsFlux2Klein4BAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsFlux2Klein4B
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageEditParamsFlux2Klein4B(t *testing.T) {
@@ -10660,6 +11032,99 @@ func TestSettersMarkExplicitImageEditParamsFlux2Klein4B(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var fernTestValueFormat *ImageEditParamsFlux2Klein4BFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsFlux2Klein4B{}
+		var fernTestValueAspectRatio *ImageEditParamsFlux2Klein4BAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageEditParamsPremium(t *testing.T) {
@@ -10700,6 +11165,30 @@ func TestSettersImageEditParamsPremium(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsPremium{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsPremium{}
+		var fernTestValueFormat *ImageEditParamsPremiumFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsPremium{}
+		var fernTestValueAspectRatio *ImageEditParamsPremiumAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -10861,6 +11350,105 @@ func TestGettersImageEditParamsPremium(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsPremium
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		var expected *ImageEditParamsPremiumFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsPremium
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		var expected *ImageEditParamsPremiumAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsPremium
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageEditParamsPremium(t *testing.T) {
@@ -11019,6 +11607,99 @@ func TestSettersMarkExplicitImageEditParamsPremium(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		var fernTestValueFormat *ImageEditParamsPremiumFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsPremium{}
+		var fernTestValueAspectRatio *ImageEditParamsPremiumAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageEditParamsQwenImageEdit2511(t *testing.T) {
@@ -11059,6 +11740,30 @@ func TestSettersImageEditParamsQwenImageEdit2511(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var fernTestValueFormat *ImageEditParamsQwenImageEdit2511Format
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var fernTestValueAspectRatio *ImageEditParamsQwenImageEdit2511AspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -11242,6 +11947,105 @@ func TestGettersImageEditParamsQwenImageEdit2511(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var expected *ImageEditParamsQwenImageEdit2511Format
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var expected *ImageEditParamsQwenImageEdit2511AspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
 	})
 
 	t.Run("GetNegativePrompt", func(t *testing.T) {
@@ -11501,6 +12305,99 @@ func TestSettersMarkExplicitImageEditParamsQwenImageEdit2511(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var fernTestValueFormat *ImageEditParamsQwenImageEdit2511Format
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511{}
+		var fernTestValueAspectRatio *ImageEditParamsQwenImageEdit2511AspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetNegativePrompt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -11596,6 +12493,797 @@ func TestSettersMarkExplicitImageEditParamsQwenImageEdit2511(t *testing.T) {
 
 }
 
+func TestSettersImageEditParamsQwenImageEdit2511Bf16(t *testing.T) {
+	t.Run("SetPrompt", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValuePrompt string
+		obj.SetPrompt(fernTestValuePrompt)
+		assert.Equal(t, fernTestValuePrompt, obj.Prompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWidth", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueWidth *int
+		obj.SetWidth(fernTestValueWidth)
+		assert.Equal(t, fernTestValueWidth, obj.Width)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHeight", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueHeight *int
+		obj.SetHeight(fernTestValueHeight)
+		assert.Equal(t, fernTestValueHeight, obj.Height)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSeed", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueSeed *int
+		obj.SetSeed(fernTestValueSeed)
+		assert.Equal(t, fernTestValueSeed, obj.Seed)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEnhancePrompt", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueEnhancePrompt *bool
+		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueFormat *ImageEditParamsQwenImageEdit2511Bf16Format
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueAspectRatio *ImageEditParamsQwenImageEdit2511Bf16AspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetNegativePrompt", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueNegativePrompt *string
+		obj.SetNegativePrompt(fernTestValueNegativePrompt)
+		assert.Equal(t, fernTestValueNegativePrompt, obj.NegativePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetGuidance", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueGuidance *float64
+		obj.SetGuidance(fernTestValueGuidance)
+		assert.Equal(t, fernTestValueGuidance, obj.Guidance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSteps", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueSteps *int
+		obj.SetSteps(fernTestValueSteps)
+		assert.Equal(t, fernTestValueSteps, obj.Steps)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersImageEditParamsQwenImageEdit2511Bf16(t *testing.T) {
+	t.Run("GetPrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected string
+		obj.Prompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetPrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPrompt() // Should return zero value
+	})
+
+	t.Run("GetWidth", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *int
+		obj.Width = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWidth(), "getter should return the property value")
+	})
+
+	t.Run("GetWidth_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Width = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWidth(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWidth_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWidth() // Should return zero value
+	})
+
+	t.Run("GetHeight", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *int
+		obj.Height = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHeight(), "getter should return the property value")
+	})
+
+	t.Run("GetHeight_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Height = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHeight(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHeight_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHeight() // Should return zero value
+	})
+
+	t.Run("GetSeed", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *int
+		obj.Seed = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSeed(), "getter should return the property value")
+	})
+
+	t.Run("GetSeed_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Seed = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSeed(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSeed_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSeed() // Should return zero value
+	})
+
+	t.Run("GetEnhancePrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *bool
+		obj.EnhancePrompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEnhancePrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetEnhancePrompt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.EnhancePrompt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEnhancePrompt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEnhancePrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *ImageEditParamsQwenImageEdit2511Bf16Format
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *ImageEditParamsQwenImageEdit2511Bf16AspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
+	t.Run("GetNegativePrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *string
+		obj.NegativePrompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNegativePrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetNegativePrompt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.NegativePrompt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNegativePrompt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNegativePrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNegativePrompt() // Should return zero value
+	})
+
+	t.Run("GetGuidance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *float64
+		obj.Guidance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGuidance(), "getter should return the property value")
+	})
+
+	t.Run("GetGuidance_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Guidance = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGuidance(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGuidance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGuidance() // Should return zero value
+	})
+
+	t.Run("GetSteps", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var expected *int
+		obj.Steps = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSteps(), "getter should return the property value")
+	})
+
+	t.Run("GetSteps_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		obj.Steps = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSteps(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSteps_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSteps() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitImageEditParamsQwenImageEdit2511Bf16(t *testing.T) {
+	t.Run("SetPrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValuePrompt string
+
+		// Act
+		obj.SetPrompt(fernTestValuePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWidth_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueWidth *int
+
+		// Act
+		obj.SetWidth(fernTestValueWidth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHeight_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueHeight *int
+
+		// Act
+		obj.SetHeight(fernTestValueHeight)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSeed_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueSeed *int
+
+		// Act
+		obj.SetSeed(fernTestValueSeed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEnhancePrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueEnhancePrompt *bool
+
+		// Act
+		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueFormat *ImageEditParamsQwenImageEdit2511Bf16Format
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueAspectRatio *ImageEditParamsQwenImageEdit2511Bf16AspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNegativePrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueNegativePrompt *string
+
+		// Act
+		obj.SetNegativePrompt(fernTestValueNegativePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetGuidance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueGuidance *float64
+
+		// Act
+		obj.SetGuidance(fernTestValueGuidance)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSteps_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		var fernTestValueSteps *int
+
+		// Act
+		obj.SetSteps(fernTestValueSteps)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersImageEditParamsQwenImageEdit2511Lightning(t *testing.T) {
 	t.Run("SetPrompt", func(t *testing.T) {
 		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
@@ -11634,6 +13322,30 @@ func TestSettersImageEditParamsQwenImageEdit2511Lightning(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var fernTestValueFormat *ImageEditParamsQwenImageEdit2511LightningFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var fernTestValueAspectRatio *ImageEditParamsQwenImageEdit2511LightningAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -11801,6 +13513,105 @@ func TestGettersImageEditParamsQwenImageEdit2511Lightning(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Lightning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var expected *ImageEditParamsQwenImageEdit2511LightningFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Lightning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var expected *ImageEditParamsQwenImageEdit2511LightningAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Lightning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
 	})
 
 	t.Run("GetSteps", func(t *testing.T) {
@@ -11994,6 +13805,99 @@ func TestSettersMarkExplicitImageEditParamsQwenImageEdit2511Lightning(t *testing
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var fernTestValueFormat *ImageEditParamsQwenImageEdit2511LightningFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Lightning{}
+		var fernTestValueAspectRatio *ImageEditParamsQwenImageEdit2511LightningAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetSteps_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -12065,6 +13969,30 @@ func TestSettersImageEditParamsStandard(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageEditParamsStandard{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageEditParamsStandard{}
+		var fernTestValueFormat *ImageEditParamsStandardFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageEditParamsStandard{}
+		var fernTestValueAspectRatio *ImageEditParamsStandardAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -12226,6 +14154,105 @@ func TestGettersImageEditParamsStandard(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsStandard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		var expected *ImageEditParamsStandardFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsStandard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		var expected *ImageEditParamsStandardAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsStandard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageEditParamsStandard(t *testing.T) {
@@ -12361,6 +14388,99 @@ func TestSettersMarkExplicitImageEditParamsStandard(t *testing.T) {
 
 		// Act
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		var fernTestValueFormat *ImageEditParamsStandardFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsStandard{}
+		var fernTestValueAspectRatio *ImageEditParamsStandardAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12641,6 +14761,39 @@ func TestGettersImageGenerateParams(t *testing.T) {
 		_ = obj.GetQwenImage2512() // Should return zero value
 	})
 
+	t.Run("GetQwenImage2512Bf16", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParams{}
+		var expected *ImageGenerateParamsQwenImage2512Bf16
+		obj.QwenImage2512Bf16 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetQwenImage2512Bf16(), "getter should return the property value")
+	})
+
+	t.Run("GetQwenImage2512Bf16_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParams{}
+		obj.QwenImage2512Bf16 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetQwenImage2512Bf16(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetQwenImage2512Bf16_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetQwenImage2512Bf16() // Should return zero value
+	})
+
 	t.Run("GetQwenImage2512Lightning", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -12707,6 +14860,39 @@ func TestGettersImageGenerateParams(t *testing.T) {
 		_ = obj.GetFlux2Dev() // Should return zero value
 	})
 
+	t.Run("GetMingImage02Design", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParams{}
+		var expected *ImageGenerateParamsMingImage02Design
+		obj.MingImage02Design = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMingImage02Design(), "getter should return the property value")
+	})
+
+	t.Run("GetMingImage02Design_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParams{}
+		obj.MingImage02Design = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMingImage02Design(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMingImage02Design_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParams
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMingImage02Design() // Should return zero value
+	})
+
 }
 
 func TestSettersImageGenerateParamsEconomy(t *testing.T) {
@@ -12747,6 +14933,30 @@ func TestSettersImageGenerateParamsEconomy(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsEconomy{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsEconomy{}
+		var fernTestValueFormat *ImageGenerateParamsEconomyFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsEconomy{}
+		var fernTestValueAspectRatio *ImageGenerateParamsEconomyAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -12908,6 +15118,105 @@ func TestGettersImageGenerateParamsEconomy(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsEconomy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		var expected *ImageGenerateParamsEconomyFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsEconomy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		var expected *ImageGenerateParamsEconomyAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsEconomy
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageGenerateParamsEconomy(t *testing.T) {
@@ -13066,6 +15375,99 @@ func TestSettersMarkExplicitImageGenerateParamsEconomy(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		var fernTestValueFormat *ImageGenerateParamsEconomyFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsEconomy{}
+		var fernTestValueAspectRatio *ImageGenerateParamsEconomyAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageGenerateParamsErnieImageTurbo(t *testing.T) {
@@ -13106,6 +15508,30 @@ func TestSettersImageGenerateParamsErnieImageTurbo(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var fernTestValueFormat *ImageGenerateParamsErnieImageTurboFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var fernTestValueAspectRatio *ImageGenerateParamsErnieImageTurboAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -13267,6 +15693,105 @@ func TestGettersImageGenerateParamsErnieImageTurbo(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsErnieImageTurbo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var expected *ImageGenerateParamsErnieImageTurboFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsErnieImageTurbo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var expected *ImageGenerateParamsErnieImageTurboAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsErnieImageTurbo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageGenerateParamsErnieImageTurbo(t *testing.T) {
@@ -13425,6 +15950,99 @@ func TestSettersMarkExplicitImageGenerateParamsErnieImageTurbo(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var fernTestValueFormat *ImageGenerateParamsErnieImageTurboFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsErnieImageTurbo{}
+		var fernTestValueAspectRatio *ImageGenerateParamsErnieImageTurboAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageGenerateParamsFlux2Dev(t *testing.T) {
@@ -13465,6 +16083,30 @@ func TestSettersImageGenerateParamsFlux2Dev(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var fernTestValueFormat *ImageGenerateParamsFlux2DevFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var fernTestValueAspectRatio *ImageGenerateParamsFlux2DevAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -13640,6 +16282,105 @@ func TestGettersImageGenerateParamsFlux2Dev(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsFlux2Dev
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var expected *ImageGenerateParamsFlux2DevFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsFlux2Dev
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var expected *ImageGenerateParamsFlux2DevAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsFlux2Dev
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
 	})
 
 	t.Run("GetGuidance", func(t *testing.T) {
@@ -13866,6 +16607,99 @@ func TestSettersMarkExplicitImageGenerateParamsFlux2Dev(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var fernTestValueFormat *ImageGenerateParamsFlux2DevFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Dev{}
+		var fernTestValueAspectRatio *ImageGenerateParamsFlux2DevAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetGuidance_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -13968,6 +16802,30 @@ func TestSettersImageGenerateParamsFlux2Klein4B(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var fernTestValueFormat *ImageGenerateParamsFlux2Klein4BFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var fernTestValueAspectRatio *ImageGenerateParamsFlux2Klein4BAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -14129,6 +16987,105 @@ func TestGettersImageGenerateParamsFlux2Klein4B(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsFlux2Klein4B
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var expected *ImageGenerateParamsFlux2Klein4BFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsFlux2Klein4B
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var expected *ImageGenerateParamsFlux2Klein4BAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsFlux2Klein4B
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageGenerateParamsFlux2Klein4B(t *testing.T) {
@@ -14287,6 +17244,674 @@ func TestSettersMarkExplicitImageGenerateParamsFlux2Klein4B(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var fernTestValueFormat *ImageGenerateParamsFlux2Klein4BFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsFlux2Klein4B{}
+		var fernTestValueAspectRatio *ImageGenerateParamsFlux2Klein4BAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersImageGenerateParamsMingImage02Design(t *testing.T) {
+	t.Run("SetPrompt", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValuePrompt string
+		obj.SetPrompt(fernTestValuePrompt)
+		assert.Equal(t, fernTestValuePrompt, obj.Prompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWidth", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueWidth *int
+		obj.SetWidth(fernTestValueWidth)
+		assert.Equal(t, fernTestValueWidth, obj.Width)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHeight", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueHeight *int
+		obj.SetHeight(fernTestValueHeight)
+		assert.Equal(t, fernTestValueHeight, obj.Height)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSeed", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueSeed *int
+		obj.SetSeed(fernTestValueSeed)
+		assert.Equal(t, fernTestValueSeed, obj.Seed)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEnhancePrompt", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueEnhancePrompt *bool
+		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueFormat *ImageGenerateParamsMingImage02DesignFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueAspectRatio *ImageGenerateParamsMingImage02DesignAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersImageGenerateParamsMingImage02Design(t *testing.T) {
+	t.Run("GetPrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected string
+		obj.Prompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetPrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPrompt() // Should return zero value
+	})
+
+	t.Run("GetWidth", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *int
+		obj.Width = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWidth(), "getter should return the property value")
+	})
+
+	t.Run("GetWidth_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.Width = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWidth(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWidth_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWidth() // Should return zero value
+	})
+
+	t.Run("GetHeight", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *int
+		obj.Height = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHeight(), "getter should return the property value")
+	})
+
+	t.Run("GetHeight_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.Height = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHeight(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHeight_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHeight() // Should return zero value
+	})
+
+	t.Run("GetSeed", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *int
+		obj.Seed = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSeed(), "getter should return the property value")
+	})
+
+	t.Run("GetSeed_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.Seed = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSeed(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSeed_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSeed() // Should return zero value
+	})
+
+	t.Run("GetEnhancePrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *bool
+		obj.EnhancePrompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEnhancePrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetEnhancePrompt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.EnhancePrompt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEnhancePrompt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEnhancePrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *ImageGenerateParamsMingImage02DesignFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var expected *ImageGenerateParamsMingImage02DesignAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitImageGenerateParamsMingImage02Design(t *testing.T) {
+	t.Run("SetPrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValuePrompt string
+
+		// Act
+		obj.SetPrompt(fernTestValuePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWidth_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueWidth *int
+
+		// Act
+		obj.SetWidth(fernTestValueWidth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHeight_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueHeight *int
+
+		// Act
+		obj.SetHeight(fernTestValueHeight)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSeed_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueSeed *int
+
+		// Act
+		obj.SetSeed(fernTestValueSeed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEnhancePrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueEnhancePrompt *bool
+
+		// Act
+		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueFormat *ImageGenerateParamsMingImage02DesignFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+		var fernTestValueAspectRatio *ImageGenerateParamsMingImage02DesignAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageGenerateParamsPremium(t *testing.T) {
@@ -14327,6 +17952,30 @@ func TestSettersImageGenerateParamsPremium(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsPremium{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsPremium{}
+		var fernTestValueFormat *ImageGenerateParamsPremiumFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsPremium{}
+		var fernTestValueAspectRatio *ImageGenerateParamsPremiumAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -14488,6 +18137,105 @@ func TestGettersImageGenerateParamsPremium(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsPremium
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		var expected *ImageGenerateParamsPremiumFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsPremium
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		var expected *ImageGenerateParamsPremiumAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsPremium
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageGenerateParamsPremium(t *testing.T) {
@@ -14646,6 +18394,99 @@ func TestSettersMarkExplicitImageGenerateParamsPremium(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		var fernTestValueFormat *ImageGenerateParamsPremiumFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsPremium{}
+		var fernTestValueAspectRatio *ImageGenerateParamsPremiumAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageGenerateParamsQwenImage2512(t *testing.T) {
@@ -14686,6 +18527,30 @@ func TestSettersImageGenerateParamsQwenImage2512(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var fernTestValueFormat *ImageGenerateParamsQwenImage2512Format
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var fernTestValueAspectRatio *ImageGenerateParamsQwenImage2512AspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -14869,6 +18734,105 @@ func TestGettersImageGenerateParamsQwenImage2512(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var expected *ImageGenerateParamsQwenImage2512Format
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var expected *ImageGenerateParamsQwenImage2512AspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
 	})
 
 	t.Run("GetNegativePrompt", func(t *testing.T) {
@@ -15128,6 +19092,99 @@ func TestSettersMarkExplicitImageGenerateParamsQwenImage2512(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var fernTestValueFormat *ImageGenerateParamsQwenImage2512Format
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512{}
+		var fernTestValueAspectRatio *ImageGenerateParamsQwenImage2512AspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetNegativePrompt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -15223,6 +19280,797 @@ func TestSettersMarkExplicitImageGenerateParamsQwenImage2512(t *testing.T) {
 
 }
 
+func TestSettersImageGenerateParamsQwenImage2512Bf16(t *testing.T) {
+	t.Run("SetPrompt", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValuePrompt string
+		obj.SetPrompt(fernTestValuePrompt)
+		assert.Equal(t, fernTestValuePrompt, obj.Prompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWidth", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueWidth *int
+		obj.SetWidth(fernTestValueWidth)
+		assert.Equal(t, fernTestValueWidth, obj.Width)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHeight", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueHeight *int
+		obj.SetHeight(fernTestValueHeight)
+		assert.Equal(t, fernTestValueHeight, obj.Height)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSeed", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueSeed *int
+		obj.SetSeed(fernTestValueSeed)
+		assert.Equal(t, fernTestValueSeed, obj.Seed)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEnhancePrompt", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueEnhancePrompt *bool
+		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueFormat *ImageGenerateParamsQwenImage2512Bf16Format
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueAspectRatio *ImageGenerateParamsQwenImage2512Bf16AspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetNegativePrompt", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueNegativePrompt *string
+		obj.SetNegativePrompt(fernTestValueNegativePrompt)
+		assert.Equal(t, fernTestValueNegativePrompt, obj.NegativePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetGuidance", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueGuidance *float64
+		obj.SetGuidance(fernTestValueGuidance)
+		assert.Equal(t, fernTestValueGuidance, obj.Guidance)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSteps", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueSteps *int
+		obj.SetSteps(fernTestValueSteps)
+		assert.Equal(t, fernTestValueSteps, obj.Steps)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersImageGenerateParamsQwenImage2512Bf16(t *testing.T) {
+	t.Run("GetPrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected string
+		obj.Prompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetPrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPrompt() // Should return zero value
+	})
+
+	t.Run("GetWidth", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *int
+		obj.Width = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWidth(), "getter should return the property value")
+	})
+
+	t.Run("GetWidth_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Width = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWidth(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWidth_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWidth() // Should return zero value
+	})
+
+	t.Run("GetHeight", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *int
+		obj.Height = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHeight(), "getter should return the property value")
+	})
+
+	t.Run("GetHeight_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Height = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHeight(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHeight_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHeight() // Should return zero value
+	})
+
+	t.Run("GetSeed", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *int
+		obj.Seed = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSeed(), "getter should return the property value")
+	})
+
+	t.Run("GetSeed_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Seed = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSeed(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSeed_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSeed() // Should return zero value
+	})
+
+	t.Run("GetEnhancePrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *bool
+		obj.EnhancePrompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEnhancePrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetEnhancePrompt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.EnhancePrompt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEnhancePrompt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEnhancePrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *ImageGenerateParamsQwenImage2512Bf16Format
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *ImageGenerateParamsQwenImage2512Bf16AspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
+	t.Run("GetNegativePrompt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *string
+		obj.NegativePrompt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNegativePrompt(), "getter should return the property value")
+	})
+
+	t.Run("GetNegativePrompt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.NegativePrompt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNegativePrompt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNegativePrompt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNegativePrompt() // Should return zero value
+	})
+
+	t.Run("GetGuidance", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *float64
+		obj.Guidance = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGuidance(), "getter should return the property value")
+	})
+
+	t.Run("GetGuidance_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Guidance = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGuidance(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGuidance_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGuidance() // Should return zero value
+	})
+
+	t.Run("GetSteps", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var expected *int
+		obj.Steps = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSteps(), "getter should return the property value")
+	})
+
+	t.Run("GetSteps_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		obj.Steps = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSteps(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSteps_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSteps() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitImageGenerateParamsQwenImage2512Bf16(t *testing.T) {
+	t.Run("SetPrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValuePrompt string
+
+		// Act
+		obj.SetPrompt(fernTestValuePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWidth_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueWidth *int
+
+		// Act
+		obj.SetWidth(fernTestValueWidth)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHeight_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueHeight *int
+
+		// Act
+		obj.SetHeight(fernTestValueHeight)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSeed_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueSeed *int
+
+		// Act
+		obj.SetSeed(fernTestValueSeed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEnhancePrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueEnhancePrompt *bool
+
+		// Act
+		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueFormat *ImageGenerateParamsQwenImage2512Bf16Format
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueAspectRatio *ImageGenerateParamsQwenImage2512Bf16AspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNegativePrompt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueNegativePrompt *string
+
+		// Act
+		obj.SetNegativePrompt(fernTestValueNegativePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetGuidance_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueGuidance *float64
+
+		// Act
+		obj.SetGuidance(fernTestValueGuidance)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSteps_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		var fernTestValueSteps *int
+
+		// Act
+		obj.SetSteps(fernTestValueSteps)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersImageGenerateParamsQwenImage2512Lightning(t *testing.T) {
 	t.Run("SetPrompt", func(t *testing.T) {
 		obj := &ImageGenerateParamsQwenImage2512Lightning{}
@@ -15261,6 +20109,30 @@ func TestSettersImageGenerateParamsQwenImage2512Lightning(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var fernTestValueFormat *ImageGenerateParamsQwenImage2512LightningFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var fernTestValueAspectRatio *ImageGenerateParamsQwenImage2512LightningAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -15428,6 +20300,105 @@ func TestGettersImageGenerateParamsQwenImage2512Lightning(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Lightning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var expected *ImageGenerateParamsQwenImage2512LightningFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Lightning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var expected *ImageGenerateParamsQwenImage2512LightningAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Lightning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
 	})
 
 	t.Run("GetSteps", func(t *testing.T) {
@@ -15621,6 +20592,99 @@ func TestSettersMarkExplicitImageGenerateParamsQwenImage2512Lightning(t *testing
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var fernTestValueFormat *ImageGenerateParamsQwenImage2512LightningFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Lightning{}
+		var fernTestValueAspectRatio *ImageGenerateParamsQwenImage2512LightningAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetSteps_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -15692,6 +20756,30 @@ func TestSettersImageGenerateParamsStandard(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsStandard{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsStandard{}
+		var fernTestValueFormat *ImageGenerateParamsStandardFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsStandard{}
+		var fernTestValueAspectRatio *ImageGenerateParamsStandardAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -15853,6 +20941,105 @@ func TestGettersImageGenerateParamsStandard(t *testing.T) {
 		_ = obj.GetEnhancePrompt() // Should return zero value
 	})
 
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsStandard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		var expected *ImageGenerateParamsStandardFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsStandard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		var expected *ImageGenerateParamsStandardAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsStandard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitImageGenerateParamsStandard(t *testing.T) {
@@ -16011,6 +21198,99 @@ func TestSettersMarkExplicitImageGenerateParamsStandard(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		var fernTestValueFormat *ImageGenerateParamsStandardFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsStandard{}
+		var fernTestValueAspectRatio *ImageGenerateParamsStandardAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersImageGenerateParamsZImageTurbo(t *testing.T) {
@@ -16051,6 +21331,30 @@ func TestSettersImageGenerateParamsZImageTurbo(t *testing.T) {
 		var fernTestValueEnhancePrompt *bool
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
 		assert.Equal(t, fernTestValueEnhancePrompt, obj.EnhancePrompt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCount", func(t *testing.T) {
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var fernTestValueCount *int
+		obj.SetCount(fernTestValueCount)
+		assert.Equal(t, fernTestValueCount, obj.Count)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFormat", func(t *testing.T) {
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var fernTestValueFormat *ImageGenerateParamsZImageTurboFormat
+		obj.SetFormat(fernTestValueFormat)
+		assert.Equal(t, fernTestValueFormat, obj.Format)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAspectRatio", func(t *testing.T) {
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var fernTestValueAspectRatio *ImageGenerateParamsZImageTurboAspectRatio
+		obj.SetAspectRatio(fernTestValueAspectRatio)
+		assert.Equal(t, fernTestValueAspectRatio, obj.AspectRatio)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -16218,6 +21522,105 @@ func TestGettersImageGenerateParamsZImageTurbo(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEnhancePrompt() // Should return zero value
+	})
+
+	t.Run("GetCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var expected *int
+		obj.Count = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCount(), "getter should return the property value")
+	})
+
+	t.Run("GetCount_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		obj.Count = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCount(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsZImageTurbo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCount() // Should return zero value
+	})
+
+	t.Run("GetFormat", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var expected *ImageGenerateParamsZImageTurboFormat
+		obj.Format = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFormat(), "getter should return the property value")
+	})
+
+	t.Run("GetFormat_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		obj.Format = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFormat(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFormat_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsZImageTurbo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFormat() // Should return zero value
+	})
+
+	t.Run("GetAspectRatio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var expected *ImageGenerateParamsZImageTurboAspectRatio
+		obj.AspectRatio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAspectRatio(), "getter should return the property value")
+	})
+
+	t.Run("GetAspectRatio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		obj.AspectRatio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAspectRatio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAspectRatio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsZImageTurbo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAspectRatio() // Should return zero value
 	})
 
 	t.Run("GetSteps", func(t *testing.T) {
@@ -16388,6 +21791,99 @@ func TestSettersMarkExplicitImageGenerateParamsZImageTurbo(t *testing.T) {
 
 		// Act
 		obj.SetEnhancePrompt(fernTestValueEnhancePrompt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var fernTestValueCount *int
+
+		// Act
+		obj.SetCount(fernTestValueCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFormat_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var fernTestValueFormat *ImageGenerateParamsZImageTurboFormat
+
+		// Act
+		obj.SetFormat(fernTestValueFormat)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAspectRatio_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsZImageTurbo{}
+		var fernTestValueAspectRatio *ImageGenerateParamsZImageTurboAspectRatio
+
+		// Act
+		obj.SetAspectRatio(fernTestValueAspectRatio)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -47328,6 +52824,39 @@ func TestJSONMarshalingImageEditParamsQwenImageEdit2511(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingImageEditParamsQwenImageEdit2511Bf16(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ImageEditParamsQwenImageEdit2511Bf16
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ImageEditParamsQwenImageEdit2511Bf16
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ImageEditParamsQwenImageEdit2511Bf16
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingImageEditParamsQwenImageEdit2511Lightning(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -47526,6 +53055,39 @@ func TestJSONMarshalingImageGenerateParamsFlux2Klein4B(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingImageGenerateParamsMingImage02Design(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsMingImage02Design{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ImageGenerateParamsMingImage02Design
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ImageGenerateParamsMingImage02Design
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ImageGenerateParamsMingImage02Design
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingImageGenerateParamsPremium(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -47587,6 +53149,39 @@ func TestJSONMarshalingImageGenerateParamsQwenImage2512(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj ImageGenerateParamsQwenImage2512
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingImageGenerateParamsQwenImage2512Bf16(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ImageGenerateParamsQwenImage2512Bf16
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ImageGenerateParamsQwenImage2512Bf16
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ImageGenerateParamsQwenImage2512Bf16
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -50661,6 +56256,22 @@ func TestStringImageEditParamsQwenImageEdit2511(t *testing.T) {
 	})
 }
 
+func TestStringImageEditParamsQwenImageEdit2511Bf16(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringImageEditParamsQwenImageEdit2511Lightning(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -50757,6 +56368,22 @@ func TestStringImageGenerateParamsFlux2Klein4B(t *testing.T) {
 	})
 }
 
+func TestStringImageGenerateParamsMingImage02Design(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ImageGenerateParamsMingImage02Design{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringImageGenerateParamsPremium(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -50784,6 +56411,22 @@ func TestStringImageGenerateParamsQwenImage2512(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ImageGenerateParamsQwenImage2512
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringImageGenerateParamsQwenImage2512Bf16(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -54252,6 +59895,1932 @@ func TestEnumFfmpegParamsGpu(t *testing.T) {
 	})
 }
 
+func TestEnumImageEditParamsEconomyAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsEconomyAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsEconomyAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsEconomyFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsEconomyFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsEconomyFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsEconomyFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsEconomyFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsFlux2Klein4BAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsFlux2Klein4BAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsFlux2Klein4BFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsFlux2Klein4BFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsFlux2Klein4BFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsFlux2Klein4BFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsFlux2Klein4BFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsPremiumAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsPremiumAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsPremiumAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsPremiumFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsPremiumFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsPremiumFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsPremiumFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsPremiumFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsQwenImageEdit2511AspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511AspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsQwenImageEdit2511AspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsQwenImageEdit2511Bf16AspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16AspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsQwenImageEdit2511Bf16Format(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16FormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16Format("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16FormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16Format("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16FormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Bf16Format("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsQwenImageEdit2511Bf16FormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsQwenImageEdit2511Bf16FormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsQwenImageEdit2511Format(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511FormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Format("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511FormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Format("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511FormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511Format("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsQwenImageEdit2511FormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsQwenImageEdit2511FormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsQwenImageEdit2511LightningAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsQwenImageEdit2511LightningFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsQwenImageEdit2511LightningFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsQwenImageEdit2511LightningFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsQwenImageEdit2511LightningFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsQwenImageEdit2511LightningFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsStandardAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsStandardAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsStandardAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageEditParamsStandardFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageEditParamsStandardFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageEditParamsStandardFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageEditParamsStandardFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageEditParamsStandardFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsEconomyAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsEconomyAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsEconomyAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsEconomyFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsEconomyFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsEconomyFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsEconomyFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsEconomyFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsErnieImageTurboAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsErnieImageTurboAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsErnieImageTurboFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsErnieImageTurboFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsErnieImageTurboFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsErnieImageTurboFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsErnieImageTurboFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsFlux2DevAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsFlux2DevAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsFlux2DevFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2DevFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2DevFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsFlux2DevFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsFlux2DevFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsFlux2Klein4BAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsFlux2Klein4BAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsFlux2Klein4BFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsFlux2Klein4BFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsFlux2Klein4BFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsFlux2Klein4BFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsFlux2Klein4BFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsMingImage02DesignAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsMingImage02DesignAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsMingImage02DesignFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsMingImage02DesignFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsMingImage02DesignFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsMingImage02DesignFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsMingImage02DesignFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsPremiumAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsPremiumAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsPremiumAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsPremiumFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsPremiumFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsPremiumFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsPremiumFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsPremiumFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsQwenImage2512AspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512AspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsQwenImage2512AspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsQwenImage2512Bf16AspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16AspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsQwenImage2512Bf16Format(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16FormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16Format("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16FormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16Format("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512Bf16FormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Bf16Format("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsQwenImage2512Bf16FormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsQwenImage2512Bf16FormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsQwenImage2512Format(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512FormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Format("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512FormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Format("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512FormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512Format("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsQwenImage2512FormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsQwenImage2512FormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsQwenImage2512LightningAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsQwenImage2512LightningFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsQwenImage2512LightningFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsQwenImage2512LightningFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsQwenImage2512LightningFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsQwenImage2512LightningFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsStandardAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsStandardAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsStandardAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsStandardFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsStandardFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsStandardFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsStandardFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsStandardFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsZImageTurboAspectRatio(t *testing.T) {
+	t.Run("NewFromString_1_1", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("1:1")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("1:1"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_16_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("16:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("16:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_9_16", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("9:16")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("9:16"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_4_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("4:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("4:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_4", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("3:4")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("3:4"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_3_2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("3:2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("3:2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_2_3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("2:3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("2:3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_21_9", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("21:9")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboAspectRatio("21:9"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsZImageTurboAspectRatioFromString("1:1")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumImageGenerateParamsZImageTurboFormat(t *testing.T) {
+	t.Run("NewFromString_webp", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboFormatFromString("webp")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboFormat("webp"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_png", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboFormatFromString("png")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboFormat("png"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_jpeg", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewImageGenerateParamsZImageTurboFormatFromString("jpeg")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ImageGenerateParamsZImageTurboFormat("jpeg"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewImageGenerateParamsZImageTurboFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewImageGenerateParamsZImageTurboFormatFromString("webp")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumImageUpscaleParamsColorCorrection(t *testing.T) {
 	t.Run("NewFromString_lab", func(t *testing.T) {
 		t.Parallel()
@@ -56200,6 +63769,29 @@ func TestExtraPropertiesImageEditParamsQwenImageEdit2511(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesImageEditParamsQwenImageEdit2511Bf16(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ImageEditParamsQwenImageEdit2511Bf16{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageEditParamsQwenImageEdit2511Bf16
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesImageEditParamsQwenImageEdit2511Lightning(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -56338,6 +63930,29 @@ func TestExtraPropertiesImageGenerateParamsFlux2Klein4B(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesImageGenerateParamsMingImage02Design(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ImageGenerateParamsMingImage02Design{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsMingImage02Design
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesImageGenerateParamsPremium(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -56379,6 +63994,29 @@ func TestExtraPropertiesImageGenerateParamsQwenImage2512(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ImageGenerateParamsQwenImage2512
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesImageGenerateParamsQwenImage2512Bf16(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ImageGenerateParamsQwenImage2512Bf16{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ImageGenerateParamsQwenImage2512Bf16
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

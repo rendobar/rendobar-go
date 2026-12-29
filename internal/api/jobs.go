@@ -2753,7 +2753,7 @@ type CompressTargetParams struct {
 	Effort *CompressTargetParamsEffort `json:"effort,omitempty" url:"effort,omitempty"`
 	// Re-encode even if the input already meets the target.
 	ForceReencode *bool `json:"forceReencode,omitempty" url:"forceReencode,omitempty"`
-	// Return a predicted result (size, quality, cost) without encoding.
+	// Run the probe encodes and return the predicted size, quality and cost without writing an output file. Billed about the same as the real job; use it to pick settings, not to check price.
 	DryRun *bool `json:"dryRun,omitempty" url:"dryRun,omitempty"`
 	// Video stream handling: whether soft subtitle tracks survive the encode, and which audio tracks are kept.
 	Video *CompressTargetParamsVideo `json:"video,omitempty" url:"video,omitempty"`
@@ -5708,6 +5708,7 @@ type ImageEditParams struct {
 	Premium                    *ImageEditParamsPremium
 	Flux2Klein4B               *ImageEditParamsFlux2Klein4B
 	QwenImageEdit2511          *ImageEditParamsQwenImageEdit2511
+	QwenImageEdit2511Bf16      *ImageEditParamsQwenImageEdit2511Bf16
 	QwenImageEdit2511Lightning *ImageEditParamsQwenImageEdit2511Lightning
 
 	rawJSON json.RawMessage
@@ -5753,6 +5754,13 @@ func (i *ImageEditParams) GetQwenImageEdit2511() *ImageEditParamsQwenImageEdit25
 		return nil
 	}
 	return i.QwenImageEdit2511
+}
+
+func (i *ImageEditParams) GetQwenImageEdit2511Bf16() *ImageEditParamsQwenImageEdit2511Bf16 {
+	if i == nil {
+		return nil
+	}
+	return i.QwenImageEdit2511Bf16
 }
 
 func (i *ImageEditParams) GetQwenImageEdit2511Lightning() *ImageEditParamsQwenImageEdit2511Lightning {
@@ -5804,6 +5812,12 @@ func (i *ImageEditParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		i.QwenImageEdit2511 = value
+	case "qwen-image-edit-2511-bf16":
+		value := new(ImageEditParamsQwenImageEdit2511Bf16)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.QwenImageEdit2511Bf16 = value
 	case "qwen-image-edit-2511-lightning":
 		value := new(ImageEditParamsQwenImageEdit2511Lightning)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -5834,6 +5848,9 @@ func (i ImageEditParams) MarshalJSON() ([]byte, error) {
 	if i.QwenImageEdit2511 != nil {
 		return internal.MarshalJSONWithExtraProperty(i.QwenImageEdit2511, "model", "qwen-image-edit-2511")
 	}
+	if i.QwenImageEdit2511Bf16 != nil {
+		return internal.MarshalJSONWithExtraProperty(i.QwenImageEdit2511Bf16, "model", "qwen-image-edit-2511-bf16")
+	}
 	if i.QwenImageEdit2511Lightning != nil {
 		return internal.MarshalJSONWithExtraProperty(i.QwenImageEdit2511Lightning, "model", "qwen-image-edit-2511-lightning")
 	}
@@ -5849,6 +5866,7 @@ type ImageEditParamsVisitor interface {
 	VisitPremium(*ImageEditParamsPremium) error
 	VisitFlux2Klein4B(*ImageEditParamsFlux2Klein4B) error
 	VisitQwenImageEdit2511(*ImageEditParamsQwenImageEdit2511) error
+	VisitQwenImageEdit2511Bf16(*ImageEditParamsQwenImageEdit2511Bf16) error
 	VisitQwenImageEdit2511Lightning(*ImageEditParamsQwenImageEdit2511Lightning) error
 }
 
@@ -5867,6 +5885,9 @@ func (i *ImageEditParams) Accept(visitor ImageEditParamsVisitor) error {
 	}
 	if i.QwenImageEdit2511 != nil {
 		return visitor.VisitQwenImageEdit2511(i.QwenImageEdit2511)
+	}
+	if i.QwenImageEdit2511Bf16 != nil {
+		return visitor.VisitQwenImageEdit2511Bf16(i.QwenImageEdit2511Bf16)
 	}
 	if i.QwenImageEdit2511Lightning != nil {
 		return visitor.VisitQwenImageEdit2511Lightning(i.QwenImageEdit2511Lightning)
@@ -5893,6 +5914,9 @@ func (i *ImageEditParams) validate() error {
 	}
 	if i.QwenImageEdit2511 != nil {
 		fields = append(fields, "qwen-image-edit-2511")
+	}
+	if i.QwenImageEdit2511Bf16 != nil {
+		fields = append(fields, "qwen-image-edit-2511-bf16")
 	}
 	if i.QwenImageEdit2511Lightning != nil {
 		fields = append(fields, "qwen-image-edit-2511-lightning")
@@ -5929,6 +5953,9 @@ var (
 	imageEditParamsEconomyFieldHeight        = big.NewInt(1 << 2)
 	imageEditParamsEconomyFieldSeed          = big.NewInt(1 << 3)
 	imageEditParamsEconomyFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageEditParamsEconomyFieldCount         = big.NewInt(1 << 5)
+	imageEditParamsEconomyFieldFormat        = big.NewInt(1 << 6)
+	imageEditParamsEconomyFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageEditParamsEconomy struct {
@@ -5942,6 +5969,12 @@ type ImageEditParamsEconomy struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsEconomyFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsEconomyAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5983,6 +6016,27 @@ func (i *ImageEditParamsEconomy) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsEconomy) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsEconomy) GetFormat() *ImageEditParamsEconomyFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsEconomy) GetAspectRatio() *ImageEditParamsEconomyAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageEditParamsEconomy) GetExtraProperties() map[string]interface{} {
@@ -6036,6 +6090,27 @@ func (i *ImageEditParamsEconomy) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageEditParamsEconomyFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsEconomy) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsEconomyFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsEconomy) SetFormat(format *ImageEditParamsEconomyFormat) {
+	i.Format = format
+	i.require(imageEditParamsEconomyFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsEconomy) SetAspectRatio(aspectRatio *ImageEditParamsEconomyAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsEconomyFieldAspectRatio)
+}
+
 func (i *ImageEditParamsEconomy) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageEditParamsEconomy
 	var value unmarshaler
@@ -6078,12 +6153,82 @@ func (i *ImageEditParamsEconomy) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsEconomyAspectRatio string
+
+const (
+	ImageEditParamsEconomyAspectRatioOne1       ImageEditParamsEconomyAspectRatio = "1:1"
+	ImageEditParamsEconomyAspectRatioSixteen9   ImageEditParamsEconomyAspectRatio = "16:9"
+	ImageEditParamsEconomyAspectRatioNine16     ImageEditParamsEconomyAspectRatio = "9:16"
+	ImageEditParamsEconomyAspectRatioFour3      ImageEditParamsEconomyAspectRatio = "4:3"
+	ImageEditParamsEconomyAspectRatioThree4     ImageEditParamsEconomyAspectRatio = "3:4"
+	ImageEditParamsEconomyAspectRatioThree2     ImageEditParamsEconomyAspectRatio = "3:2"
+	ImageEditParamsEconomyAspectRatioTwo3       ImageEditParamsEconomyAspectRatio = "2:3"
+	ImageEditParamsEconomyAspectRatioTwentyOne9 ImageEditParamsEconomyAspectRatio = "21:9"
+)
+
+func NewImageEditParamsEconomyAspectRatioFromString(s string) (ImageEditParamsEconomyAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsEconomyAspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsEconomyAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsEconomyAspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsEconomyAspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsEconomyAspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsEconomyAspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsEconomyAspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsEconomyAspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsEconomyAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsEconomyAspectRatio) Ptr() *ImageEditParamsEconomyAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsEconomyFormat string
+
+const (
+	ImageEditParamsEconomyFormatWebp ImageEditParamsEconomyFormat = "webp"
+	ImageEditParamsEconomyFormatPng  ImageEditParamsEconomyFormat = "png"
+	ImageEditParamsEconomyFormatJpeg ImageEditParamsEconomyFormat = "jpeg"
+)
+
+func NewImageEditParamsEconomyFormatFromString(s string) (ImageEditParamsEconomyFormat, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsEconomyFormatWebp, nil
+	case "png":
+		return ImageEditParamsEconomyFormatPng, nil
+	case "jpeg":
+		return ImageEditParamsEconomyFormatJpeg, nil
+	}
+	var t ImageEditParamsEconomyFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsEconomyFormat) Ptr() *ImageEditParamsEconomyFormat {
+	return &i
+}
+
 var (
 	imageEditParamsFlux2Klein4BFieldPrompt        = big.NewInt(1 << 0)
 	imageEditParamsFlux2Klein4BFieldWidth         = big.NewInt(1 << 1)
 	imageEditParamsFlux2Klein4BFieldHeight        = big.NewInt(1 << 2)
 	imageEditParamsFlux2Klein4BFieldSeed          = big.NewInt(1 << 3)
 	imageEditParamsFlux2Klein4BFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageEditParamsFlux2Klein4BFieldCount         = big.NewInt(1 << 5)
+	imageEditParamsFlux2Klein4BFieldFormat        = big.NewInt(1 << 6)
+	imageEditParamsFlux2Klein4BFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageEditParamsFlux2Klein4B struct {
@@ -6097,6 +6242,12 @@ type ImageEditParamsFlux2Klein4B struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsFlux2Klein4BFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsFlux2Klein4BAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6138,6 +6289,27 @@ func (i *ImageEditParamsFlux2Klein4B) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsFlux2Klein4B) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsFlux2Klein4B) GetFormat() *ImageEditParamsFlux2Klein4BFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsFlux2Klein4B) GetAspectRatio() *ImageEditParamsFlux2Klein4BAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageEditParamsFlux2Klein4B) GetExtraProperties() map[string]interface{} {
@@ -6191,6 +6363,27 @@ func (i *ImageEditParamsFlux2Klein4B) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageEditParamsFlux2Klein4BFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsFlux2Klein4B) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsFlux2Klein4BFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsFlux2Klein4B) SetFormat(format *ImageEditParamsFlux2Klein4BFormat) {
+	i.Format = format
+	i.require(imageEditParamsFlux2Klein4BFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsFlux2Klein4B) SetAspectRatio(aspectRatio *ImageEditParamsFlux2Klein4BAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsFlux2Klein4BFieldAspectRatio)
+}
+
 func (i *ImageEditParamsFlux2Klein4B) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageEditParamsFlux2Klein4B
 	var value unmarshaler
@@ -6233,12 +6426,82 @@ func (i *ImageEditParamsFlux2Klein4B) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsFlux2Klein4BAspectRatio string
+
+const (
+	ImageEditParamsFlux2Klein4BAspectRatioOne1       ImageEditParamsFlux2Klein4BAspectRatio = "1:1"
+	ImageEditParamsFlux2Klein4BAspectRatioSixteen9   ImageEditParamsFlux2Klein4BAspectRatio = "16:9"
+	ImageEditParamsFlux2Klein4BAspectRatioNine16     ImageEditParamsFlux2Klein4BAspectRatio = "9:16"
+	ImageEditParamsFlux2Klein4BAspectRatioFour3      ImageEditParamsFlux2Klein4BAspectRatio = "4:3"
+	ImageEditParamsFlux2Klein4BAspectRatioThree4     ImageEditParamsFlux2Klein4BAspectRatio = "3:4"
+	ImageEditParamsFlux2Klein4BAspectRatioThree2     ImageEditParamsFlux2Klein4BAspectRatio = "3:2"
+	ImageEditParamsFlux2Klein4BAspectRatioTwo3       ImageEditParamsFlux2Klein4BAspectRatio = "2:3"
+	ImageEditParamsFlux2Klein4BAspectRatioTwentyOne9 ImageEditParamsFlux2Klein4BAspectRatio = "21:9"
+)
+
+func NewImageEditParamsFlux2Klein4BAspectRatioFromString(s string) (ImageEditParamsFlux2Klein4BAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsFlux2Klein4BAspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsFlux2Klein4BAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsFlux2Klein4BAspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsFlux2Klein4BAspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsFlux2Klein4BAspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsFlux2Klein4BAspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsFlux2Klein4BAspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsFlux2Klein4BAspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsFlux2Klein4BAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsFlux2Klein4BAspectRatio) Ptr() *ImageEditParamsFlux2Klein4BAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsFlux2Klein4BFormat string
+
+const (
+	ImageEditParamsFlux2Klein4BFormatWebp ImageEditParamsFlux2Klein4BFormat = "webp"
+	ImageEditParamsFlux2Klein4BFormatPng  ImageEditParamsFlux2Klein4BFormat = "png"
+	ImageEditParamsFlux2Klein4BFormatJpeg ImageEditParamsFlux2Klein4BFormat = "jpeg"
+)
+
+func NewImageEditParamsFlux2Klein4BFormatFromString(s string) (ImageEditParamsFlux2Klein4BFormat, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsFlux2Klein4BFormatWebp, nil
+	case "png":
+		return ImageEditParamsFlux2Klein4BFormatPng, nil
+	case "jpeg":
+		return ImageEditParamsFlux2Klein4BFormatJpeg, nil
+	}
+	var t ImageEditParamsFlux2Klein4BFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsFlux2Klein4BFormat) Ptr() *ImageEditParamsFlux2Klein4BFormat {
+	return &i
+}
+
 var (
 	imageEditParamsPremiumFieldPrompt        = big.NewInt(1 << 0)
 	imageEditParamsPremiumFieldWidth         = big.NewInt(1 << 1)
 	imageEditParamsPremiumFieldHeight        = big.NewInt(1 << 2)
 	imageEditParamsPremiumFieldSeed          = big.NewInt(1 << 3)
 	imageEditParamsPremiumFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageEditParamsPremiumFieldCount         = big.NewInt(1 << 5)
+	imageEditParamsPremiumFieldFormat        = big.NewInt(1 << 6)
+	imageEditParamsPremiumFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageEditParamsPremium struct {
@@ -6252,6 +6515,12 @@ type ImageEditParamsPremium struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsPremiumFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsPremiumAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6293,6 +6562,27 @@ func (i *ImageEditParamsPremium) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsPremium) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsPremium) GetFormat() *ImageEditParamsPremiumFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsPremium) GetAspectRatio() *ImageEditParamsPremiumAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageEditParamsPremium) GetExtraProperties() map[string]interface{} {
@@ -6346,6 +6636,27 @@ func (i *ImageEditParamsPremium) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageEditParamsPremiumFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsPremium) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsPremiumFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsPremium) SetFormat(format *ImageEditParamsPremiumFormat) {
+	i.Format = format
+	i.require(imageEditParamsPremiumFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsPremium) SetAspectRatio(aspectRatio *ImageEditParamsPremiumAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsPremiumFieldAspectRatio)
+}
+
 func (i *ImageEditParamsPremium) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageEditParamsPremium
 	var value unmarshaler
@@ -6388,15 +6699,85 @@ func (i *ImageEditParamsPremium) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsPremiumAspectRatio string
+
+const (
+	ImageEditParamsPremiumAspectRatioOne1       ImageEditParamsPremiumAspectRatio = "1:1"
+	ImageEditParamsPremiumAspectRatioSixteen9   ImageEditParamsPremiumAspectRatio = "16:9"
+	ImageEditParamsPremiumAspectRatioNine16     ImageEditParamsPremiumAspectRatio = "9:16"
+	ImageEditParamsPremiumAspectRatioFour3      ImageEditParamsPremiumAspectRatio = "4:3"
+	ImageEditParamsPremiumAspectRatioThree4     ImageEditParamsPremiumAspectRatio = "3:4"
+	ImageEditParamsPremiumAspectRatioThree2     ImageEditParamsPremiumAspectRatio = "3:2"
+	ImageEditParamsPremiumAspectRatioTwo3       ImageEditParamsPremiumAspectRatio = "2:3"
+	ImageEditParamsPremiumAspectRatioTwentyOne9 ImageEditParamsPremiumAspectRatio = "21:9"
+)
+
+func NewImageEditParamsPremiumAspectRatioFromString(s string) (ImageEditParamsPremiumAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsPremiumAspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsPremiumAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsPremiumAspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsPremiumAspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsPremiumAspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsPremiumAspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsPremiumAspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsPremiumAspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsPremiumAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsPremiumAspectRatio) Ptr() *ImageEditParamsPremiumAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsPremiumFormat string
+
+const (
+	ImageEditParamsPremiumFormatWebp ImageEditParamsPremiumFormat = "webp"
+	ImageEditParamsPremiumFormatPng  ImageEditParamsPremiumFormat = "png"
+	ImageEditParamsPremiumFormatJpeg ImageEditParamsPremiumFormat = "jpeg"
+)
+
+func NewImageEditParamsPremiumFormatFromString(s string) (ImageEditParamsPremiumFormat, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsPremiumFormatWebp, nil
+	case "png":
+		return ImageEditParamsPremiumFormatPng, nil
+	case "jpeg":
+		return ImageEditParamsPremiumFormatJpeg, nil
+	}
+	var t ImageEditParamsPremiumFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsPremiumFormat) Ptr() *ImageEditParamsPremiumFormat {
+	return &i
+}
+
 var (
 	imageEditParamsQwenImageEdit2511FieldPrompt         = big.NewInt(1 << 0)
 	imageEditParamsQwenImageEdit2511FieldWidth          = big.NewInt(1 << 1)
 	imageEditParamsQwenImageEdit2511FieldHeight         = big.NewInt(1 << 2)
 	imageEditParamsQwenImageEdit2511FieldSeed           = big.NewInt(1 << 3)
 	imageEditParamsQwenImageEdit2511FieldEnhancePrompt  = big.NewInt(1 << 4)
-	imageEditParamsQwenImageEdit2511FieldNegativePrompt = big.NewInt(1 << 5)
-	imageEditParamsQwenImageEdit2511FieldGuidance       = big.NewInt(1 << 6)
-	imageEditParamsQwenImageEdit2511FieldSteps          = big.NewInt(1 << 7)
+	imageEditParamsQwenImageEdit2511FieldCount          = big.NewInt(1 << 5)
+	imageEditParamsQwenImageEdit2511FieldFormat         = big.NewInt(1 << 6)
+	imageEditParamsQwenImageEdit2511FieldAspectRatio    = big.NewInt(1 << 7)
+	imageEditParamsQwenImageEdit2511FieldNegativePrompt = big.NewInt(1 << 8)
+	imageEditParamsQwenImageEdit2511FieldGuidance       = big.NewInt(1 << 9)
+	imageEditParamsQwenImageEdit2511FieldSteps          = big.NewInt(1 << 10)
 )
 
 type ImageEditParamsQwenImageEdit2511 struct {
@@ -6410,6 +6791,12 @@ type ImageEditParamsQwenImageEdit2511 struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsQwenImageEdit2511Format `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsQwenImageEdit2511AspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 	// What to keep out of the edited image.
 	NegativePrompt *string `json:"negativePrompt,omitempty" url:"negativePrompt,omitempty"`
 	// How strictly to follow the instruction. Higher is stricter.
@@ -6457,6 +6844,27 @@ func (i *ImageEditParamsQwenImageEdit2511) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsQwenImageEdit2511) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsQwenImageEdit2511) GetFormat() *ImageEditParamsQwenImageEdit2511Format {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsQwenImageEdit2511) GetAspectRatio() *ImageEditParamsQwenImageEdit2511AspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageEditParamsQwenImageEdit2511) GetNegativePrompt() *string {
@@ -6531,6 +6939,27 @@ func (i *ImageEditParamsQwenImageEdit2511) SetEnhancePrompt(enhancePrompt *bool)
 	i.require(imageEditParamsQwenImageEdit2511FieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsQwenImageEdit2511FieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511) SetFormat(format *ImageEditParamsQwenImageEdit2511Format) {
+	i.Format = format
+	i.require(imageEditParamsQwenImageEdit2511FieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511) SetAspectRatio(aspectRatio *ImageEditParamsQwenImageEdit2511AspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsQwenImageEdit2511FieldAspectRatio)
+}
+
 // SetNegativePrompt sets the NegativePrompt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *ImageEditParamsQwenImageEdit2511) SetNegativePrompt(negativePrompt *string) {
@@ -6594,13 +7023,407 @@ func (i *ImageEditParamsQwenImageEdit2511) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsQwenImageEdit2511AspectRatio string
+
+const (
+	ImageEditParamsQwenImageEdit2511AspectRatioOne1       ImageEditParamsQwenImageEdit2511AspectRatio = "1:1"
+	ImageEditParamsQwenImageEdit2511AspectRatioSixteen9   ImageEditParamsQwenImageEdit2511AspectRatio = "16:9"
+	ImageEditParamsQwenImageEdit2511AspectRatioNine16     ImageEditParamsQwenImageEdit2511AspectRatio = "9:16"
+	ImageEditParamsQwenImageEdit2511AspectRatioFour3      ImageEditParamsQwenImageEdit2511AspectRatio = "4:3"
+	ImageEditParamsQwenImageEdit2511AspectRatioThree4     ImageEditParamsQwenImageEdit2511AspectRatio = "3:4"
+	ImageEditParamsQwenImageEdit2511AspectRatioThree2     ImageEditParamsQwenImageEdit2511AspectRatio = "3:2"
+	ImageEditParamsQwenImageEdit2511AspectRatioTwo3       ImageEditParamsQwenImageEdit2511AspectRatio = "2:3"
+	ImageEditParamsQwenImageEdit2511AspectRatioTwentyOne9 ImageEditParamsQwenImageEdit2511AspectRatio = "21:9"
+)
+
+func NewImageEditParamsQwenImageEdit2511AspectRatioFromString(s string) (ImageEditParamsQwenImageEdit2511AspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsQwenImageEdit2511AspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsQwenImageEdit2511AspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsQwenImageEdit2511AspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsQwenImageEdit2511AspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsQwenImageEdit2511AspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsQwenImageEdit2511AspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsQwenImageEdit2511AspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsQwenImageEdit2511AspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsQwenImageEdit2511AspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsQwenImageEdit2511AspectRatio) Ptr() *ImageEditParamsQwenImageEdit2511AspectRatio {
+	return &i
+}
+
+var (
+	imageEditParamsQwenImageEdit2511Bf16FieldPrompt         = big.NewInt(1 << 0)
+	imageEditParamsQwenImageEdit2511Bf16FieldWidth          = big.NewInt(1 << 1)
+	imageEditParamsQwenImageEdit2511Bf16FieldHeight         = big.NewInt(1 << 2)
+	imageEditParamsQwenImageEdit2511Bf16FieldSeed           = big.NewInt(1 << 3)
+	imageEditParamsQwenImageEdit2511Bf16FieldEnhancePrompt  = big.NewInt(1 << 4)
+	imageEditParamsQwenImageEdit2511Bf16FieldCount          = big.NewInt(1 << 5)
+	imageEditParamsQwenImageEdit2511Bf16FieldFormat         = big.NewInt(1 << 6)
+	imageEditParamsQwenImageEdit2511Bf16FieldAspectRatio    = big.NewInt(1 << 7)
+	imageEditParamsQwenImageEdit2511Bf16FieldNegativePrompt = big.NewInt(1 << 8)
+	imageEditParamsQwenImageEdit2511Bf16FieldGuidance       = big.NewInt(1 << 9)
+	imageEditParamsQwenImageEdit2511Bf16FieldSteps          = big.NewInt(1 << 10)
+)
+
+type ImageEditParamsQwenImageEdit2511Bf16 struct {
+	// What you want. For image.edit, describe the change to make. Plain language, no special syntax.
+	Prompt string `json:"prompt" url:"prompt"`
+	// Requested output width in pixels. Snapped to what the model can render.
+	Width *int `json:"width,omitempty" url:"width,omitempty"`
+	// Requested output height in pixels. Snapped to what the model can render.
+	Height *int `json:"height,omitempty" url:"height,omitempty"`
+	// Fixed seed for a reproducible result. The seed used is echoed back.
+	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
+	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsQwenImageEdit2511Bf16Format `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsQwenImageEdit2511Bf16AspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
+	// What to keep out of the edited image.
+	NegativePrompt *string `json:"negativePrompt,omitempty" url:"negativePrompt,omitempty"`
+	// How strictly to follow the instruction. Higher is stricter.
+	Guidance *float64 `json:"guidance,omitempty" url:"guidance,omitempty"`
+	// Denoise steps. More steps means more detail and more time.
+	Steps *int `json:"steps,omitempty" url:"steps,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetPrompt() string {
+	if i == nil {
+		return ""
+	}
+	return i.Prompt
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetWidth() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Width
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetHeight() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Height
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetSeed() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Seed
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetEnhancePrompt() *bool {
+	if i == nil {
+		return nil
+	}
+	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetFormat() *ImageEditParamsQwenImageEdit2511Bf16Format {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetAspectRatio() *ImageEditParamsQwenImageEdit2511Bf16AspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetNegativePrompt() *string {
+	if i == nil {
+		return nil
+	}
+	return i.NegativePrompt
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetGuidance() *float64 {
+	if i == nil {
+		return nil
+	}
+	return i.Guidance
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetSteps() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Steps
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetPrompt(prompt string) {
+	i.Prompt = prompt
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldPrompt)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetWidth(width *int) {
+	i.Width = width
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldWidth)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetHeight(height *int) {
+	i.Height = height
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldHeight)
+}
+
+// SetSeed sets the Seed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetSeed(seed *int) {
+	i.Seed = seed
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldSeed)
+}
+
+// SetEnhancePrompt sets the EnhancePrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetEnhancePrompt(enhancePrompt *bool) {
+	i.EnhancePrompt = enhancePrompt
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldEnhancePrompt)
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetFormat(format *ImageEditParamsQwenImageEdit2511Bf16Format) {
+	i.Format = format
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetAspectRatio(aspectRatio *ImageEditParamsQwenImageEdit2511Bf16AspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldAspectRatio)
+}
+
+// SetNegativePrompt sets the NegativePrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetNegativePrompt(negativePrompt *string) {
+	i.NegativePrompt = negativePrompt
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldNegativePrompt)
+}
+
+// SetGuidance sets the Guidance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetGuidance(guidance *float64) {
+	i.Guidance = guidance
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldGuidance)
+}
+
+// SetSteps sets the Steps field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Bf16) SetSteps(steps *int) {
+	i.Steps = steps
+	i.require(imageEditParamsQwenImageEdit2511Bf16FieldSteps)
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) UnmarshalJSON(data []byte) error {
+	type unmarshaler ImageEditParamsQwenImageEdit2511Bf16
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = ImageEditParamsQwenImageEdit2511Bf16(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) MarshalJSON() ([]byte, error) {
+	type embed ImageEditParamsQwenImageEdit2511Bf16
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Bf16) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsQwenImageEdit2511Bf16AspectRatio string
+
+const (
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioOne1       ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "1:1"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioSixteen9   ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "16:9"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioNine16     ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "9:16"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioFour3      ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "4:3"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioThree4     ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "3:4"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioThree2     ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "3:2"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioTwo3       ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "2:3"
+	ImageEditParamsQwenImageEdit2511Bf16AspectRatioTwentyOne9 ImageEditParamsQwenImageEdit2511Bf16AspectRatio = "21:9"
+)
+
+func NewImageEditParamsQwenImageEdit2511Bf16AspectRatioFromString(s string) (ImageEditParamsQwenImageEdit2511Bf16AspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsQwenImageEdit2511Bf16AspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsQwenImageEdit2511Bf16AspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsQwenImageEdit2511Bf16AspectRatio) Ptr() *ImageEditParamsQwenImageEdit2511Bf16AspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsQwenImageEdit2511Bf16Format string
+
+const (
+	ImageEditParamsQwenImageEdit2511Bf16FormatWebp ImageEditParamsQwenImageEdit2511Bf16Format = "webp"
+	ImageEditParamsQwenImageEdit2511Bf16FormatPng  ImageEditParamsQwenImageEdit2511Bf16Format = "png"
+	ImageEditParamsQwenImageEdit2511Bf16FormatJpeg ImageEditParamsQwenImageEdit2511Bf16Format = "jpeg"
+)
+
+func NewImageEditParamsQwenImageEdit2511Bf16FormatFromString(s string) (ImageEditParamsQwenImageEdit2511Bf16Format, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsQwenImageEdit2511Bf16FormatWebp, nil
+	case "png":
+		return ImageEditParamsQwenImageEdit2511Bf16FormatPng, nil
+	case "jpeg":
+		return ImageEditParamsQwenImageEdit2511Bf16FormatJpeg, nil
+	}
+	var t ImageEditParamsQwenImageEdit2511Bf16Format
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsQwenImageEdit2511Bf16Format) Ptr() *ImageEditParamsQwenImageEdit2511Bf16Format {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsQwenImageEdit2511Format string
+
+const (
+	ImageEditParamsQwenImageEdit2511FormatWebp ImageEditParamsQwenImageEdit2511Format = "webp"
+	ImageEditParamsQwenImageEdit2511FormatPng  ImageEditParamsQwenImageEdit2511Format = "png"
+	ImageEditParamsQwenImageEdit2511FormatJpeg ImageEditParamsQwenImageEdit2511Format = "jpeg"
+)
+
+func NewImageEditParamsQwenImageEdit2511FormatFromString(s string) (ImageEditParamsQwenImageEdit2511Format, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsQwenImageEdit2511FormatWebp, nil
+	case "png":
+		return ImageEditParamsQwenImageEdit2511FormatPng, nil
+	case "jpeg":
+		return ImageEditParamsQwenImageEdit2511FormatJpeg, nil
+	}
+	var t ImageEditParamsQwenImageEdit2511Format
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsQwenImageEdit2511Format) Ptr() *ImageEditParamsQwenImageEdit2511Format {
+	return &i
+}
+
 var (
 	imageEditParamsQwenImageEdit2511LightningFieldPrompt        = big.NewInt(1 << 0)
 	imageEditParamsQwenImageEdit2511LightningFieldWidth         = big.NewInt(1 << 1)
 	imageEditParamsQwenImageEdit2511LightningFieldHeight        = big.NewInt(1 << 2)
 	imageEditParamsQwenImageEdit2511LightningFieldSeed          = big.NewInt(1 << 3)
 	imageEditParamsQwenImageEdit2511LightningFieldEnhancePrompt = big.NewInt(1 << 4)
-	imageEditParamsQwenImageEdit2511LightningFieldSteps         = big.NewInt(1 << 5)
+	imageEditParamsQwenImageEdit2511LightningFieldCount         = big.NewInt(1 << 5)
+	imageEditParamsQwenImageEdit2511LightningFieldFormat        = big.NewInt(1 << 6)
+	imageEditParamsQwenImageEdit2511LightningFieldAspectRatio   = big.NewInt(1 << 7)
+	imageEditParamsQwenImageEdit2511LightningFieldSteps         = big.NewInt(1 << 8)
 )
 
 type ImageEditParamsQwenImageEdit2511Lightning struct {
@@ -6614,6 +7437,12 @@ type ImageEditParamsQwenImageEdit2511Lightning struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsQwenImageEdit2511LightningFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsQwenImageEdit2511LightningAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
 	Steps *int `json:"steps,omitempty" url:"steps,omitempty"`
 
@@ -6657,6 +7486,27 @@ func (i *ImageEditParamsQwenImageEdit2511Lightning) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Lightning) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Lightning) GetFormat() *ImageEditParamsQwenImageEdit2511LightningFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsQwenImageEdit2511Lightning) GetAspectRatio() *ImageEditParamsQwenImageEdit2511LightningAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageEditParamsQwenImageEdit2511Lightning) GetSteps() *int {
@@ -6717,6 +7567,27 @@ func (i *ImageEditParamsQwenImageEdit2511Lightning) SetEnhancePrompt(enhanceProm
 	i.require(imageEditParamsQwenImageEdit2511LightningFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Lightning) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsQwenImageEdit2511LightningFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Lightning) SetFormat(format *ImageEditParamsQwenImageEdit2511LightningFormat) {
+	i.Format = format
+	i.require(imageEditParamsQwenImageEdit2511LightningFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsQwenImageEdit2511Lightning) SetAspectRatio(aspectRatio *ImageEditParamsQwenImageEdit2511LightningAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsQwenImageEdit2511LightningFieldAspectRatio)
+}
+
 // SetSteps sets the Steps field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *ImageEditParamsQwenImageEdit2511Lightning) SetSteps(steps *int) {
@@ -6766,12 +7637,82 @@ func (i *ImageEditParamsQwenImageEdit2511Lightning) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsQwenImageEdit2511LightningAspectRatio string
+
+const (
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioOne1       ImageEditParamsQwenImageEdit2511LightningAspectRatio = "1:1"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioSixteen9   ImageEditParamsQwenImageEdit2511LightningAspectRatio = "16:9"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioNine16     ImageEditParamsQwenImageEdit2511LightningAspectRatio = "9:16"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioFour3      ImageEditParamsQwenImageEdit2511LightningAspectRatio = "4:3"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioThree4     ImageEditParamsQwenImageEdit2511LightningAspectRatio = "3:4"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioThree2     ImageEditParamsQwenImageEdit2511LightningAspectRatio = "3:2"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioTwo3       ImageEditParamsQwenImageEdit2511LightningAspectRatio = "2:3"
+	ImageEditParamsQwenImageEdit2511LightningAspectRatioTwentyOne9 ImageEditParamsQwenImageEdit2511LightningAspectRatio = "21:9"
+)
+
+func NewImageEditParamsQwenImageEdit2511LightningAspectRatioFromString(s string) (ImageEditParamsQwenImageEdit2511LightningAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsQwenImageEdit2511LightningAspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsQwenImageEdit2511LightningAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsQwenImageEdit2511LightningAspectRatio) Ptr() *ImageEditParamsQwenImageEdit2511LightningAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsQwenImageEdit2511LightningFormat string
+
+const (
+	ImageEditParamsQwenImageEdit2511LightningFormatWebp ImageEditParamsQwenImageEdit2511LightningFormat = "webp"
+	ImageEditParamsQwenImageEdit2511LightningFormatPng  ImageEditParamsQwenImageEdit2511LightningFormat = "png"
+	ImageEditParamsQwenImageEdit2511LightningFormatJpeg ImageEditParamsQwenImageEdit2511LightningFormat = "jpeg"
+)
+
+func NewImageEditParamsQwenImageEdit2511LightningFormatFromString(s string) (ImageEditParamsQwenImageEdit2511LightningFormat, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsQwenImageEdit2511LightningFormatWebp, nil
+	case "png":
+		return ImageEditParamsQwenImageEdit2511LightningFormatPng, nil
+	case "jpeg":
+		return ImageEditParamsQwenImageEdit2511LightningFormatJpeg, nil
+	}
+	var t ImageEditParamsQwenImageEdit2511LightningFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsQwenImageEdit2511LightningFormat) Ptr() *ImageEditParamsQwenImageEdit2511LightningFormat {
+	return &i
+}
+
 var (
 	imageEditParamsStandardFieldPrompt        = big.NewInt(1 << 0)
 	imageEditParamsStandardFieldWidth         = big.NewInt(1 << 1)
 	imageEditParamsStandardFieldHeight        = big.NewInt(1 << 2)
 	imageEditParamsStandardFieldSeed          = big.NewInt(1 << 3)
 	imageEditParamsStandardFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageEditParamsStandardFieldCount         = big.NewInt(1 << 5)
+	imageEditParamsStandardFieldFormat        = big.NewInt(1 << 6)
+	imageEditParamsStandardFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageEditParamsStandard struct {
@@ -6785,6 +7726,12 @@ type ImageEditParamsStandard struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageEditParamsStandardFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageEditParamsStandardAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6826,6 +7773,27 @@ func (i *ImageEditParamsStandard) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageEditParamsStandard) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageEditParamsStandard) GetFormat() *ImageEditParamsStandardFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageEditParamsStandard) GetAspectRatio() *ImageEditParamsStandardAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageEditParamsStandard) GetExtraProperties() map[string]interface{} {
@@ -6879,6 +7847,27 @@ func (i *ImageEditParamsStandard) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageEditParamsStandardFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsStandard) SetCount(count *int) {
+	i.Count = count
+	i.require(imageEditParamsStandardFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsStandard) SetFormat(format *ImageEditParamsStandardFormat) {
+	i.Format = format
+	i.require(imageEditParamsStandardFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageEditParamsStandard) SetAspectRatio(aspectRatio *ImageEditParamsStandardAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageEditParamsStandardFieldAspectRatio)
+}
+
 func (i *ImageEditParamsStandard) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageEditParamsStandard
 	var value unmarshaler
@@ -6921,6 +7910,73 @@ func (i *ImageEditParamsStandard) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageEditParamsStandardAspectRatio string
+
+const (
+	ImageEditParamsStandardAspectRatioOne1       ImageEditParamsStandardAspectRatio = "1:1"
+	ImageEditParamsStandardAspectRatioSixteen9   ImageEditParamsStandardAspectRatio = "16:9"
+	ImageEditParamsStandardAspectRatioNine16     ImageEditParamsStandardAspectRatio = "9:16"
+	ImageEditParamsStandardAspectRatioFour3      ImageEditParamsStandardAspectRatio = "4:3"
+	ImageEditParamsStandardAspectRatioThree4     ImageEditParamsStandardAspectRatio = "3:4"
+	ImageEditParamsStandardAspectRatioThree2     ImageEditParamsStandardAspectRatio = "3:2"
+	ImageEditParamsStandardAspectRatioTwo3       ImageEditParamsStandardAspectRatio = "2:3"
+	ImageEditParamsStandardAspectRatioTwentyOne9 ImageEditParamsStandardAspectRatio = "21:9"
+)
+
+func NewImageEditParamsStandardAspectRatioFromString(s string) (ImageEditParamsStandardAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageEditParamsStandardAspectRatioOne1, nil
+	case "16:9":
+		return ImageEditParamsStandardAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageEditParamsStandardAspectRatioNine16, nil
+	case "4:3":
+		return ImageEditParamsStandardAspectRatioFour3, nil
+	case "3:4":
+		return ImageEditParamsStandardAspectRatioThree4, nil
+	case "3:2":
+		return ImageEditParamsStandardAspectRatioThree2, nil
+	case "2:3":
+		return ImageEditParamsStandardAspectRatioTwo3, nil
+	case "21:9":
+		return ImageEditParamsStandardAspectRatioTwentyOne9, nil
+	}
+	var t ImageEditParamsStandardAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsStandardAspectRatio) Ptr() *ImageEditParamsStandardAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageEditParamsStandardFormat string
+
+const (
+	ImageEditParamsStandardFormatWebp ImageEditParamsStandardFormat = "webp"
+	ImageEditParamsStandardFormatPng  ImageEditParamsStandardFormat = "png"
+	ImageEditParamsStandardFormatJpeg ImageEditParamsStandardFormat = "jpeg"
+)
+
+func NewImageEditParamsStandardFormatFromString(s string) (ImageEditParamsStandardFormat, error) {
+	switch s {
+	case "webp":
+		return ImageEditParamsStandardFormatWebp, nil
+	case "png":
+		return ImageEditParamsStandardFormatPng, nil
+	case "jpeg":
+		return ImageEditParamsStandardFormatJpeg, nil
+	}
+	var t ImageEditParamsStandardFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageEditParamsStandardFormat) Ptr() *ImageEditParamsStandardFormat {
+	return &i
+}
+
 // Params of the image.generate job.
 type ImageGenerateParams struct {
 	Model                  string
@@ -6931,8 +7987,10 @@ type ImageGenerateParams struct {
 	ErnieImageTurbo        *ImageGenerateParamsErnieImageTurbo
 	ZImageTurbo            *ImageGenerateParamsZImageTurbo
 	QwenImage2512          *ImageGenerateParamsQwenImage2512
+	QwenImage2512Bf16      *ImageGenerateParamsQwenImage2512Bf16
 	QwenImage2512Lightning *ImageGenerateParamsQwenImage2512Lightning
 	Flux2Dev               *ImageGenerateParamsFlux2Dev
+	MingImage02Design      *ImageGenerateParamsMingImage02Design
 
 	rawJSON json.RawMessage
 }
@@ -6993,6 +8051,13 @@ func (i *ImageGenerateParams) GetQwenImage2512() *ImageGenerateParamsQwenImage25
 	return i.QwenImage2512
 }
 
+func (i *ImageGenerateParams) GetQwenImage2512Bf16() *ImageGenerateParamsQwenImage2512Bf16 {
+	if i == nil {
+		return nil
+	}
+	return i.QwenImage2512Bf16
+}
+
 func (i *ImageGenerateParams) GetQwenImage2512Lightning() *ImageGenerateParamsQwenImage2512Lightning {
 	if i == nil {
 		return nil
@@ -7005,6 +8070,13 @@ func (i *ImageGenerateParams) GetFlux2Dev() *ImageGenerateParamsFlux2Dev {
 		return nil
 	}
 	return i.Flux2Dev
+}
+
+func (i *ImageGenerateParams) GetMingImage02Design() *ImageGenerateParamsMingImage02Design {
+	if i == nil {
+		return nil
+	}
+	return i.MingImage02Design
 }
 
 func (i *ImageGenerateParams) UnmarshalJSON(data []byte) error {
@@ -7061,6 +8133,12 @@ func (i *ImageGenerateParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		i.QwenImage2512 = value
+	case "qwen-image-2512-bf16":
+		value := new(ImageGenerateParamsQwenImage2512Bf16)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.QwenImage2512Bf16 = value
 	case "qwen-image-2512-lightning":
 		value := new(ImageGenerateParamsQwenImage2512Lightning)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -7073,6 +8151,12 @@ func (i *ImageGenerateParams) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		i.Flux2Dev = value
+	case "ming-image-0.2-design":
+		value := new(ImageGenerateParamsMingImage02Design)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.MingImage02Design = value
 	}
 	i.rawJSON = json.RawMessage(data)
 	return nil
@@ -7103,11 +8187,17 @@ func (i ImageGenerateParams) MarshalJSON() ([]byte, error) {
 	if i.QwenImage2512 != nil {
 		return internal.MarshalJSONWithExtraProperty(i.QwenImage2512, "model", "qwen-image-2512")
 	}
+	if i.QwenImage2512Bf16 != nil {
+		return internal.MarshalJSONWithExtraProperty(i.QwenImage2512Bf16, "model", "qwen-image-2512-bf16")
+	}
 	if i.QwenImage2512Lightning != nil {
 		return internal.MarshalJSONWithExtraProperty(i.QwenImage2512Lightning, "model", "qwen-image-2512-lightning")
 	}
 	if i.Flux2Dev != nil {
 		return internal.MarshalJSONWithExtraProperty(i.Flux2Dev, "model", "flux-2-dev")
+	}
+	if i.MingImage02Design != nil {
+		return internal.MarshalJSONWithExtraProperty(i.MingImage02Design, "model", "ming-image-0.2-design")
 	}
 	if len(i.rawJSON) > 0 {
 		return i.rawJSON, nil
@@ -7123,8 +8213,10 @@ type ImageGenerateParamsVisitor interface {
 	VisitErnieImageTurbo(*ImageGenerateParamsErnieImageTurbo) error
 	VisitZImageTurbo(*ImageGenerateParamsZImageTurbo) error
 	VisitQwenImage2512(*ImageGenerateParamsQwenImage2512) error
+	VisitQwenImage2512Bf16(*ImageGenerateParamsQwenImage2512Bf16) error
 	VisitQwenImage2512Lightning(*ImageGenerateParamsQwenImage2512Lightning) error
 	VisitFlux2Dev(*ImageGenerateParamsFlux2Dev) error
+	VisitMingImage02Design(*ImageGenerateParamsMingImage02Design) error
 }
 
 func (i *ImageGenerateParams) Accept(visitor ImageGenerateParamsVisitor) error {
@@ -7149,11 +8241,17 @@ func (i *ImageGenerateParams) Accept(visitor ImageGenerateParamsVisitor) error {
 	if i.QwenImage2512 != nil {
 		return visitor.VisitQwenImage2512(i.QwenImage2512)
 	}
+	if i.QwenImage2512Bf16 != nil {
+		return visitor.VisitQwenImage2512Bf16(i.QwenImage2512Bf16)
+	}
 	if i.QwenImage2512Lightning != nil {
 		return visitor.VisitQwenImage2512Lightning(i.QwenImage2512Lightning)
 	}
 	if i.Flux2Dev != nil {
 		return visitor.VisitFlux2Dev(i.Flux2Dev)
+	}
+	if i.MingImage02Design != nil {
+		return visitor.VisitMingImage02Design(i.MingImage02Design)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", i)
 }
@@ -7184,11 +8282,17 @@ func (i *ImageGenerateParams) validate() error {
 	if i.QwenImage2512 != nil {
 		fields = append(fields, "qwen-image-2512")
 	}
+	if i.QwenImage2512Bf16 != nil {
+		fields = append(fields, "qwen-image-2512-bf16")
+	}
 	if i.QwenImage2512Lightning != nil {
 		fields = append(fields, "qwen-image-2512-lightning")
 	}
 	if i.Flux2Dev != nil {
 		fields = append(fields, "flux-2-dev")
+	}
+	if i.MingImage02Design != nil {
+		fields = append(fields, "ming-image-0.2-design")
 	}
 	if len(fields) == 0 {
 		if i.Model != "" {
@@ -7222,6 +8326,9 @@ var (
 	imageGenerateParamsEconomyFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsEconomyFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsEconomyFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageGenerateParamsEconomyFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsEconomyFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsEconomyFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageGenerateParamsEconomy struct {
@@ -7235,6 +8342,12 @@ type ImageGenerateParamsEconomy struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsEconomyFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsEconomyAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7276,6 +8389,27 @@ func (i *ImageGenerateParamsEconomy) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsEconomy) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsEconomy) GetFormat() *ImageGenerateParamsEconomyFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsEconomy) GetAspectRatio() *ImageGenerateParamsEconomyAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsEconomy) GetExtraProperties() map[string]interface{} {
@@ -7329,6 +8463,27 @@ func (i *ImageGenerateParamsEconomy) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageGenerateParamsEconomyFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsEconomy) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsEconomyFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsEconomy) SetFormat(format *ImageGenerateParamsEconomyFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsEconomyFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsEconomy) SetAspectRatio(aspectRatio *ImageGenerateParamsEconomyAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsEconomyFieldAspectRatio)
+}
+
 func (i *ImageGenerateParamsEconomy) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageGenerateParamsEconomy
 	var value unmarshaler
@@ -7371,12 +8526,82 @@ func (i *ImageGenerateParamsEconomy) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsEconomyAspectRatio string
+
+const (
+	ImageGenerateParamsEconomyAspectRatioOne1       ImageGenerateParamsEconomyAspectRatio = "1:1"
+	ImageGenerateParamsEconomyAspectRatioSixteen9   ImageGenerateParamsEconomyAspectRatio = "16:9"
+	ImageGenerateParamsEconomyAspectRatioNine16     ImageGenerateParamsEconomyAspectRatio = "9:16"
+	ImageGenerateParamsEconomyAspectRatioFour3      ImageGenerateParamsEconomyAspectRatio = "4:3"
+	ImageGenerateParamsEconomyAspectRatioThree4     ImageGenerateParamsEconomyAspectRatio = "3:4"
+	ImageGenerateParamsEconomyAspectRatioThree2     ImageGenerateParamsEconomyAspectRatio = "3:2"
+	ImageGenerateParamsEconomyAspectRatioTwo3       ImageGenerateParamsEconomyAspectRatio = "2:3"
+	ImageGenerateParamsEconomyAspectRatioTwentyOne9 ImageGenerateParamsEconomyAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsEconomyAspectRatioFromString(s string) (ImageGenerateParamsEconomyAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsEconomyAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsEconomyAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsEconomyAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsEconomyAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsEconomyAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsEconomyAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsEconomyAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsEconomyAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsEconomyAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsEconomyAspectRatio) Ptr() *ImageGenerateParamsEconomyAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsEconomyFormat string
+
+const (
+	ImageGenerateParamsEconomyFormatWebp ImageGenerateParamsEconomyFormat = "webp"
+	ImageGenerateParamsEconomyFormatPng  ImageGenerateParamsEconomyFormat = "png"
+	ImageGenerateParamsEconomyFormatJpeg ImageGenerateParamsEconomyFormat = "jpeg"
+)
+
+func NewImageGenerateParamsEconomyFormatFromString(s string) (ImageGenerateParamsEconomyFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsEconomyFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsEconomyFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsEconomyFormatJpeg, nil
+	}
+	var t ImageGenerateParamsEconomyFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsEconomyFormat) Ptr() *ImageGenerateParamsEconomyFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsErnieImageTurboFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsErnieImageTurboFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsErnieImageTurboFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsErnieImageTurboFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsErnieImageTurboFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageGenerateParamsErnieImageTurboFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsErnieImageTurboFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsErnieImageTurboFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageGenerateParamsErnieImageTurbo struct {
@@ -7390,6 +8615,12 @@ type ImageGenerateParamsErnieImageTurbo struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsErnieImageTurboFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsErnieImageTurboAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7431,6 +8662,27 @@ func (i *ImageGenerateParamsErnieImageTurbo) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsErnieImageTurbo) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsErnieImageTurbo) GetFormat() *ImageGenerateParamsErnieImageTurboFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsErnieImageTurbo) GetAspectRatio() *ImageGenerateParamsErnieImageTurboAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsErnieImageTurbo) GetExtraProperties() map[string]interface{} {
@@ -7484,6 +8736,27 @@ func (i *ImageGenerateParamsErnieImageTurbo) SetEnhancePrompt(enhancePrompt *boo
 	i.require(imageGenerateParamsErnieImageTurboFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsErnieImageTurbo) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsErnieImageTurboFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsErnieImageTurbo) SetFormat(format *ImageGenerateParamsErnieImageTurboFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsErnieImageTurboFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsErnieImageTurbo) SetAspectRatio(aspectRatio *ImageGenerateParamsErnieImageTurboAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsErnieImageTurboFieldAspectRatio)
+}
+
 func (i *ImageGenerateParamsErnieImageTurbo) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageGenerateParamsErnieImageTurbo
 	var value unmarshaler
@@ -7526,14 +8799,84 @@ func (i *ImageGenerateParamsErnieImageTurbo) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsErnieImageTurboAspectRatio string
+
+const (
+	ImageGenerateParamsErnieImageTurboAspectRatioOne1       ImageGenerateParamsErnieImageTurboAspectRatio = "1:1"
+	ImageGenerateParamsErnieImageTurboAspectRatioSixteen9   ImageGenerateParamsErnieImageTurboAspectRatio = "16:9"
+	ImageGenerateParamsErnieImageTurboAspectRatioNine16     ImageGenerateParamsErnieImageTurboAspectRatio = "9:16"
+	ImageGenerateParamsErnieImageTurboAspectRatioFour3      ImageGenerateParamsErnieImageTurboAspectRatio = "4:3"
+	ImageGenerateParamsErnieImageTurboAspectRatioThree4     ImageGenerateParamsErnieImageTurboAspectRatio = "3:4"
+	ImageGenerateParamsErnieImageTurboAspectRatioThree2     ImageGenerateParamsErnieImageTurboAspectRatio = "3:2"
+	ImageGenerateParamsErnieImageTurboAspectRatioTwo3       ImageGenerateParamsErnieImageTurboAspectRatio = "2:3"
+	ImageGenerateParamsErnieImageTurboAspectRatioTwentyOne9 ImageGenerateParamsErnieImageTurboAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsErnieImageTurboAspectRatioFromString(s string) (ImageGenerateParamsErnieImageTurboAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsErnieImageTurboAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsErnieImageTurboAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsErnieImageTurboAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsErnieImageTurboAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsErnieImageTurboAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsErnieImageTurboAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsErnieImageTurboAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsErnieImageTurboAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsErnieImageTurboAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsErnieImageTurboAspectRatio) Ptr() *ImageGenerateParamsErnieImageTurboAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsErnieImageTurboFormat string
+
+const (
+	ImageGenerateParamsErnieImageTurboFormatWebp ImageGenerateParamsErnieImageTurboFormat = "webp"
+	ImageGenerateParamsErnieImageTurboFormatPng  ImageGenerateParamsErnieImageTurboFormat = "png"
+	ImageGenerateParamsErnieImageTurboFormatJpeg ImageGenerateParamsErnieImageTurboFormat = "jpeg"
+)
+
+func NewImageGenerateParamsErnieImageTurboFormatFromString(s string) (ImageGenerateParamsErnieImageTurboFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsErnieImageTurboFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsErnieImageTurboFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsErnieImageTurboFormatJpeg, nil
+	}
+	var t ImageGenerateParamsErnieImageTurboFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsErnieImageTurboFormat) Ptr() *ImageGenerateParamsErnieImageTurboFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsFlux2DevFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsFlux2DevFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsFlux2DevFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsFlux2DevFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsFlux2DevFieldEnhancePrompt = big.NewInt(1 << 4)
-	imageGenerateParamsFlux2DevFieldGuidance      = big.NewInt(1 << 5)
-	imageGenerateParamsFlux2DevFieldSteps         = big.NewInt(1 << 6)
+	imageGenerateParamsFlux2DevFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsFlux2DevFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsFlux2DevFieldAspectRatio   = big.NewInt(1 << 7)
+	imageGenerateParamsFlux2DevFieldGuidance      = big.NewInt(1 << 8)
+	imageGenerateParamsFlux2DevFieldSteps         = big.NewInt(1 << 9)
 )
 
 type ImageGenerateParamsFlux2Dev struct {
@@ -7547,6 +8890,12 @@ type ImageGenerateParamsFlux2Dev struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsFlux2DevFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsFlux2DevAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 	// How strictly to follow the prompt. Higher is stricter.
 	Guidance *float64 `json:"guidance,omitempty" url:"guidance,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
@@ -7592,6 +8941,27 @@ func (i *ImageGenerateParamsFlux2Dev) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsFlux2Dev) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsFlux2Dev) GetFormat() *ImageGenerateParamsFlux2DevFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsFlux2Dev) GetAspectRatio() *ImageGenerateParamsFlux2DevAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsFlux2Dev) GetGuidance() *float64 {
@@ -7659,6 +9029,27 @@ func (i *ImageGenerateParamsFlux2Dev) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageGenerateParamsFlux2DevFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsFlux2Dev) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsFlux2DevFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsFlux2Dev) SetFormat(format *ImageGenerateParamsFlux2DevFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsFlux2DevFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsFlux2Dev) SetAspectRatio(aspectRatio *ImageGenerateParamsFlux2DevAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsFlux2DevFieldAspectRatio)
+}
+
 // SetGuidance sets the Guidance field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *ImageGenerateParamsFlux2Dev) SetGuidance(guidance *float64) {
@@ -7715,12 +9106,82 @@ func (i *ImageGenerateParamsFlux2Dev) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsFlux2DevAspectRatio string
+
+const (
+	ImageGenerateParamsFlux2DevAspectRatioOne1       ImageGenerateParamsFlux2DevAspectRatio = "1:1"
+	ImageGenerateParamsFlux2DevAspectRatioSixteen9   ImageGenerateParamsFlux2DevAspectRatio = "16:9"
+	ImageGenerateParamsFlux2DevAspectRatioNine16     ImageGenerateParamsFlux2DevAspectRatio = "9:16"
+	ImageGenerateParamsFlux2DevAspectRatioFour3      ImageGenerateParamsFlux2DevAspectRatio = "4:3"
+	ImageGenerateParamsFlux2DevAspectRatioThree4     ImageGenerateParamsFlux2DevAspectRatio = "3:4"
+	ImageGenerateParamsFlux2DevAspectRatioThree2     ImageGenerateParamsFlux2DevAspectRatio = "3:2"
+	ImageGenerateParamsFlux2DevAspectRatioTwo3       ImageGenerateParamsFlux2DevAspectRatio = "2:3"
+	ImageGenerateParamsFlux2DevAspectRatioTwentyOne9 ImageGenerateParamsFlux2DevAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsFlux2DevAspectRatioFromString(s string) (ImageGenerateParamsFlux2DevAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsFlux2DevAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsFlux2DevAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsFlux2DevAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsFlux2DevAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsFlux2DevAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsFlux2DevAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsFlux2DevAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsFlux2DevAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsFlux2DevAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsFlux2DevAspectRatio) Ptr() *ImageGenerateParamsFlux2DevAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsFlux2DevFormat string
+
+const (
+	ImageGenerateParamsFlux2DevFormatWebp ImageGenerateParamsFlux2DevFormat = "webp"
+	ImageGenerateParamsFlux2DevFormatPng  ImageGenerateParamsFlux2DevFormat = "png"
+	ImageGenerateParamsFlux2DevFormatJpeg ImageGenerateParamsFlux2DevFormat = "jpeg"
+)
+
+func NewImageGenerateParamsFlux2DevFormatFromString(s string) (ImageGenerateParamsFlux2DevFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsFlux2DevFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsFlux2DevFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsFlux2DevFormatJpeg, nil
+	}
+	var t ImageGenerateParamsFlux2DevFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsFlux2DevFormat) Ptr() *ImageGenerateParamsFlux2DevFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsFlux2Klein4BFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsFlux2Klein4BFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsFlux2Klein4BFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsFlux2Klein4BFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsFlux2Klein4BFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageGenerateParamsFlux2Klein4BFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsFlux2Klein4BFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsFlux2Klein4BFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageGenerateParamsFlux2Klein4B struct {
@@ -7734,6 +9195,12 @@ type ImageGenerateParamsFlux2Klein4B struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsFlux2Klein4BFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsFlux2Klein4BAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7775,6 +9242,27 @@ func (i *ImageGenerateParamsFlux2Klein4B) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsFlux2Klein4B) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsFlux2Klein4B) GetFormat() *ImageGenerateParamsFlux2Klein4BFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsFlux2Klein4B) GetAspectRatio() *ImageGenerateParamsFlux2Klein4BAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsFlux2Klein4B) GetExtraProperties() map[string]interface{} {
@@ -7828,6 +9316,27 @@ func (i *ImageGenerateParamsFlux2Klein4B) SetEnhancePrompt(enhancePrompt *bool) 
 	i.require(imageGenerateParamsFlux2Klein4BFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsFlux2Klein4B) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsFlux2Klein4BFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsFlux2Klein4B) SetFormat(format *ImageGenerateParamsFlux2Klein4BFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsFlux2Klein4BFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsFlux2Klein4B) SetAspectRatio(aspectRatio *ImageGenerateParamsFlux2Klein4BAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsFlux2Klein4BFieldAspectRatio)
+}
+
 func (i *ImageGenerateParamsFlux2Klein4B) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageGenerateParamsFlux2Klein4B
 	var value unmarshaler
@@ -7870,12 +9379,355 @@ func (i *ImageGenerateParamsFlux2Klein4B) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsFlux2Klein4BAspectRatio string
+
+const (
+	ImageGenerateParamsFlux2Klein4BAspectRatioOne1       ImageGenerateParamsFlux2Klein4BAspectRatio = "1:1"
+	ImageGenerateParamsFlux2Klein4BAspectRatioSixteen9   ImageGenerateParamsFlux2Klein4BAspectRatio = "16:9"
+	ImageGenerateParamsFlux2Klein4BAspectRatioNine16     ImageGenerateParamsFlux2Klein4BAspectRatio = "9:16"
+	ImageGenerateParamsFlux2Klein4BAspectRatioFour3      ImageGenerateParamsFlux2Klein4BAspectRatio = "4:3"
+	ImageGenerateParamsFlux2Klein4BAspectRatioThree4     ImageGenerateParamsFlux2Klein4BAspectRatio = "3:4"
+	ImageGenerateParamsFlux2Klein4BAspectRatioThree2     ImageGenerateParamsFlux2Klein4BAspectRatio = "3:2"
+	ImageGenerateParamsFlux2Klein4BAspectRatioTwo3       ImageGenerateParamsFlux2Klein4BAspectRatio = "2:3"
+	ImageGenerateParamsFlux2Klein4BAspectRatioTwentyOne9 ImageGenerateParamsFlux2Klein4BAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsFlux2Klein4BAspectRatioFromString(s string) (ImageGenerateParamsFlux2Klein4BAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsFlux2Klein4BAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsFlux2Klein4BAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsFlux2Klein4BAspectRatio) Ptr() *ImageGenerateParamsFlux2Klein4BAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsFlux2Klein4BFormat string
+
+const (
+	ImageGenerateParamsFlux2Klein4BFormatWebp ImageGenerateParamsFlux2Klein4BFormat = "webp"
+	ImageGenerateParamsFlux2Klein4BFormatPng  ImageGenerateParamsFlux2Klein4BFormat = "png"
+	ImageGenerateParamsFlux2Klein4BFormatJpeg ImageGenerateParamsFlux2Klein4BFormat = "jpeg"
+)
+
+func NewImageGenerateParamsFlux2Klein4BFormatFromString(s string) (ImageGenerateParamsFlux2Klein4BFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsFlux2Klein4BFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsFlux2Klein4BFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsFlux2Klein4BFormatJpeg, nil
+	}
+	var t ImageGenerateParamsFlux2Klein4BFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsFlux2Klein4BFormat) Ptr() *ImageGenerateParamsFlux2Klein4BFormat {
+	return &i
+}
+
+var (
+	imageGenerateParamsMingImage02DesignFieldPrompt        = big.NewInt(1 << 0)
+	imageGenerateParamsMingImage02DesignFieldWidth         = big.NewInt(1 << 1)
+	imageGenerateParamsMingImage02DesignFieldHeight        = big.NewInt(1 << 2)
+	imageGenerateParamsMingImage02DesignFieldSeed          = big.NewInt(1 << 3)
+	imageGenerateParamsMingImage02DesignFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageGenerateParamsMingImage02DesignFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsMingImage02DesignFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsMingImage02DesignFieldAspectRatio   = big.NewInt(1 << 7)
+)
+
+type ImageGenerateParamsMingImage02Design struct {
+	// What you want. For image.edit, describe the change to make. Plain language, no special syntax.
+	Prompt string `json:"prompt" url:"prompt"`
+	// Requested output width in pixels. Snapped to what the model can render.
+	Width *int `json:"width,omitempty" url:"width,omitempty"`
+	// Requested output height in pixels. Snapped to what the model can render.
+	Height *int `json:"height,omitempty" url:"height,omitempty"`
+	// Fixed seed for a reproducible result. The seed used is echoed back.
+	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
+	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsMingImage02DesignFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsMingImage02DesignAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetPrompt() string {
+	if i == nil {
+		return ""
+	}
+	return i.Prompt
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetWidth() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Width
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetHeight() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Height
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetSeed() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Seed
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetEnhancePrompt() *bool {
+	if i == nil {
+		return nil
+	}
+	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetFormat() *ImageGenerateParamsMingImage02DesignFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetAspectRatio() *ImageGenerateParamsMingImage02DesignAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
+}
+
+func (i *ImageGenerateParamsMingImage02Design) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *ImageGenerateParamsMingImage02Design) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetPrompt(prompt string) {
+	i.Prompt = prompt
+	i.require(imageGenerateParamsMingImage02DesignFieldPrompt)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetWidth(width *int) {
+	i.Width = width
+	i.require(imageGenerateParamsMingImage02DesignFieldWidth)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetHeight(height *int) {
+	i.Height = height
+	i.require(imageGenerateParamsMingImage02DesignFieldHeight)
+}
+
+// SetSeed sets the Seed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetSeed(seed *int) {
+	i.Seed = seed
+	i.require(imageGenerateParamsMingImage02DesignFieldSeed)
+}
+
+// SetEnhancePrompt sets the EnhancePrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetEnhancePrompt(enhancePrompt *bool) {
+	i.EnhancePrompt = enhancePrompt
+	i.require(imageGenerateParamsMingImage02DesignFieldEnhancePrompt)
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsMingImage02DesignFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetFormat(format *ImageGenerateParamsMingImage02DesignFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsMingImage02DesignFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsMingImage02Design) SetAspectRatio(aspectRatio *ImageGenerateParamsMingImage02DesignAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsMingImage02DesignFieldAspectRatio)
+}
+
+func (i *ImageGenerateParamsMingImage02Design) UnmarshalJSON(data []byte) error {
+	type unmarshaler ImageGenerateParamsMingImage02Design
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = ImageGenerateParamsMingImage02Design(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *ImageGenerateParamsMingImage02Design) MarshalJSON() ([]byte, error) {
+	type embed ImageGenerateParamsMingImage02Design
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *ImageGenerateParamsMingImage02Design) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsMingImage02DesignAspectRatio string
+
+const (
+	ImageGenerateParamsMingImage02DesignAspectRatioOne1       ImageGenerateParamsMingImage02DesignAspectRatio = "1:1"
+	ImageGenerateParamsMingImage02DesignAspectRatioSixteen9   ImageGenerateParamsMingImage02DesignAspectRatio = "16:9"
+	ImageGenerateParamsMingImage02DesignAspectRatioNine16     ImageGenerateParamsMingImage02DesignAspectRatio = "9:16"
+	ImageGenerateParamsMingImage02DesignAspectRatioFour3      ImageGenerateParamsMingImage02DesignAspectRatio = "4:3"
+	ImageGenerateParamsMingImage02DesignAspectRatioThree4     ImageGenerateParamsMingImage02DesignAspectRatio = "3:4"
+	ImageGenerateParamsMingImage02DesignAspectRatioThree2     ImageGenerateParamsMingImage02DesignAspectRatio = "3:2"
+	ImageGenerateParamsMingImage02DesignAspectRatioTwo3       ImageGenerateParamsMingImage02DesignAspectRatio = "2:3"
+	ImageGenerateParamsMingImage02DesignAspectRatioTwentyOne9 ImageGenerateParamsMingImage02DesignAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsMingImage02DesignAspectRatioFromString(s string) (ImageGenerateParamsMingImage02DesignAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsMingImage02DesignAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsMingImage02DesignAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsMingImage02DesignAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsMingImage02DesignAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsMingImage02DesignAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsMingImage02DesignAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsMingImage02DesignAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsMingImage02DesignAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsMingImage02DesignAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsMingImage02DesignAspectRatio) Ptr() *ImageGenerateParamsMingImage02DesignAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsMingImage02DesignFormat string
+
+const (
+	ImageGenerateParamsMingImage02DesignFormatWebp ImageGenerateParamsMingImage02DesignFormat = "webp"
+	ImageGenerateParamsMingImage02DesignFormatPng  ImageGenerateParamsMingImage02DesignFormat = "png"
+	ImageGenerateParamsMingImage02DesignFormatJpeg ImageGenerateParamsMingImage02DesignFormat = "jpeg"
+)
+
+func NewImageGenerateParamsMingImage02DesignFormatFromString(s string) (ImageGenerateParamsMingImage02DesignFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsMingImage02DesignFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsMingImage02DesignFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsMingImage02DesignFormatJpeg, nil
+	}
+	var t ImageGenerateParamsMingImage02DesignFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsMingImage02DesignFormat) Ptr() *ImageGenerateParamsMingImage02DesignFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsPremiumFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsPremiumFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsPremiumFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsPremiumFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsPremiumFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageGenerateParamsPremiumFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsPremiumFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsPremiumFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageGenerateParamsPremium struct {
@@ -7889,6 +9741,12 @@ type ImageGenerateParamsPremium struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsPremiumFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsPremiumAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7930,6 +9788,27 @@ func (i *ImageGenerateParamsPremium) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsPremium) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsPremium) GetFormat() *ImageGenerateParamsPremiumFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsPremium) GetAspectRatio() *ImageGenerateParamsPremiumAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsPremium) GetExtraProperties() map[string]interface{} {
@@ -7983,6 +9862,27 @@ func (i *ImageGenerateParamsPremium) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageGenerateParamsPremiumFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsPremium) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsPremiumFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsPremium) SetFormat(format *ImageGenerateParamsPremiumFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsPremiumFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsPremium) SetAspectRatio(aspectRatio *ImageGenerateParamsPremiumAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsPremiumFieldAspectRatio)
+}
+
 func (i *ImageGenerateParamsPremium) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageGenerateParamsPremium
 	var value unmarshaler
@@ -8025,15 +9925,85 @@ func (i *ImageGenerateParamsPremium) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsPremiumAspectRatio string
+
+const (
+	ImageGenerateParamsPremiumAspectRatioOne1       ImageGenerateParamsPremiumAspectRatio = "1:1"
+	ImageGenerateParamsPremiumAspectRatioSixteen9   ImageGenerateParamsPremiumAspectRatio = "16:9"
+	ImageGenerateParamsPremiumAspectRatioNine16     ImageGenerateParamsPremiumAspectRatio = "9:16"
+	ImageGenerateParamsPremiumAspectRatioFour3      ImageGenerateParamsPremiumAspectRatio = "4:3"
+	ImageGenerateParamsPremiumAspectRatioThree4     ImageGenerateParamsPremiumAspectRatio = "3:4"
+	ImageGenerateParamsPremiumAspectRatioThree2     ImageGenerateParamsPremiumAspectRatio = "3:2"
+	ImageGenerateParamsPremiumAspectRatioTwo3       ImageGenerateParamsPremiumAspectRatio = "2:3"
+	ImageGenerateParamsPremiumAspectRatioTwentyOne9 ImageGenerateParamsPremiumAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsPremiumAspectRatioFromString(s string) (ImageGenerateParamsPremiumAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsPremiumAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsPremiumAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsPremiumAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsPremiumAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsPremiumAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsPremiumAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsPremiumAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsPremiumAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsPremiumAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsPremiumAspectRatio) Ptr() *ImageGenerateParamsPremiumAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsPremiumFormat string
+
+const (
+	ImageGenerateParamsPremiumFormatWebp ImageGenerateParamsPremiumFormat = "webp"
+	ImageGenerateParamsPremiumFormatPng  ImageGenerateParamsPremiumFormat = "png"
+	ImageGenerateParamsPremiumFormatJpeg ImageGenerateParamsPremiumFormat = "jpeg"
+)
+
+func NewImageGenerateParamsPremiumFormatFromString(s string) (ImageGenerateParamsPremiumFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsPremiumFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsPremiumFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsPremiumFormatJpeg, nil
+	}
+	var t ImageGenerateParamsPremiumFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsPremiumFormat) Ptr() *ImageGenerateParamsPremiumFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsQwenImage2512FieldPrompt         = big.NewInt(1 << 0)
 	imageGenerateParamsQwenImage2512FieldWidth          = big.NewInt(1 << 1)
 	imageGenerateParamsQwenImage2512FieldHeight         = big.NewInt(1 << 2)
 	imageGenerateParamsQwenImage2512FieldSeed           = big.NewInt(1 << 3)
 	imageGenerateParamsQwenImage2512FieldEnhancePrompt  = big.NewInt(1 << 4)
-	imageGenerateParamsQwenImage2512FieldNegativePrompt = big.NewInt(1 << 5)
-	imageGenerateParamsQwenImage2512FieldGuidance       = big.NewInt(1 << 6)
-	imageGenerateParamsQwenImage2512FieldSteps          = big.NewInt(1 << 7)
+	imageGenerateParamsQwenImage2512FieldCount          = big.NewInt(1 << 5)
+	imageGenerateParamsQwenImage2512FieldFormat         = big.NewInt(1 << 6)
+	imageGenerateParamsQwenImage2512FieldAspectRatio    = big.NewInt(1 << 7)
+	imageGenerateParamsQwenImage2512FieldNegativePrompt = big.NewInt(1 << 8)
+	imageGenerateParamsQwenImage2512FieldGuidance       = big.NewInt(1 << 9)
+	imageGenerateParamsQwenImage2512FieldSteps          = big.NewInt(1 << 10)
 )
 
 type ImageGenerateParamsQwenImage2512 struct {
@@ -8047,6 +10017,12 @@ type ImageGenerateParamsQwenImage2512 struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsQwenImage2512Format `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsQwenImage2512AspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 	// What to keep out of the image.
 	NegativePrompt *string `json:"negativePrompt,omitempty" url:"negativePrompt,omitempty"`
 	// How strictly to follow the prompt. Higher is stricter.
@@ -8094,6 +10070,27 @@ func (i *ImageGenerateParamsQwenImage2512) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsQwenImage2512) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsQwenImage2512) GetFormat() *ImageGenerateParamsQwenImage2512Format {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsQwenImage2512) GetAspectRatio() *ImageGenerateParamsQwenImage2512AspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsQwenImage2512) GetNegativePrompt() *string {
@@ -8168,6 +10165,27 @@ func (i *ImageGenerateParamsQwenImage2512) SetEnhancePrompt(enhancePrompt *bool)
 	i.require(imageGenerateParamsQwenImage2512FieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsQwenImage2512FieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512) SetFormat(format *ImageGenerateParamsQwenImage2512Format) {
+	i.Format = format
+	i.require(imageGenerateParamsQwenImage2512FieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512) SetAspectRatio(aspectRatio *ImageGenerateParamsQwenImage2512AspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsQwenImage2512FieldAspectRatio)
+}
+
 // SetNegativePrompt sets the NegativePrompt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *ImageGenerateParamsQwenImage2512) SetNegativePrompt(negativePrompt *string) {
@@ -8231,13 +10249,407 @@ func (i *ImageGenerateParamsQwenImage2512) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsQwenImage2512AspectRatio string
+
+const (
+	ImageGenerateParamsQwenImage2512AspectRatioOne1       ImageGenerateParamsQwenImage2512AspectRatio = "1:1"
+	ImageGenerateParamsQwenImage2512AspectRatioSixteen9   ImageGenerateParamsQwenImage2512AspectRatio = "16:9"
+	ImageGenerateParamsQwenImage2512AspectRatioNine16     ImageGenerateParamsQwenImage2512AspectRatio = "9:16"
+	ImageGenerateParamsQwenImage2512AspectRatioFour3      ImageGenerateParamsQwenImage2512AspectRatio = "4:3"
+	ImageGenerateParamsQwenImage2512AspectRatioThree4     ImageGenerateParamsQwenImage2512AspectRatio = "3:4"
+	ImageGenerateParamsQwenImage2512AspectRatioThree2     ImageGenerateParamsQwenImage2512AspectRatio = "3:2"
+	ImageGenerateParamsQwenImage2512AspectRatioTwo3       ImageGenerateParamsQwenImage2512AspectRatio = "2:3"
+	ImageGenerateParamsQwenImage2512AspectRatioTwentyOne9 ImageGenerateParamsQwenImage2512AspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsQwenImage2512AspectRatioFromString(s string) (ImageGenerateParamsQwenImage2512AspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsQwenImage2512AspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsQwenImage2512AspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsQwenImage2512AspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsQwenImage2512AspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsQwenImage2512AspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsQwenImage2512AspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsQwenImage2512AspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsQwenImage2512AspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsQwenImage2512AspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsQwenImage2512AspectRatio) Ptr() *ImageGenerateParamsQwenImage2512AspectRatio {
+	return &i
+}
+
+var (
+	imageGenerateParamsQwenImage2512Bf16FieldPrompt         = big.NewInt(1 << 0)
+	imageGenerateParamsQwenImage2512Bf16FieldWidth          = big.NewInt(1 << 1)
+	imageGenerateParamsQwenImage2512Bf16FieldHeight         = big.NewInt(1 << 2)
+	imageGenerateParamsQwenImage2512Bf16FieldSeed           = big.NewInt(1 << 3)
+	imageGenerateParamsQwenImage2512Bf16FieldEnhancePrompt  = big.NewInt(1 << 4)
+	imageGenerateParamsQwenImage2512Bf16FieldCount          = big.NewInt(1 << 5)
+	imageGenerateParamsQwenImage2512Bf16FieldFormat         = big.NewInt(1 << 6)
+	imageGenerateParamsQwenImage2512Bf16FieldAspectRatio    = big.NewInt(1 << 7)
+	imageGenerateParamsQwenImage2512Bf16FieldNegativePrompt = big.NewInt(1 << 8)
+	imageGenerateParamsQwenImage2512Bf16FieldGuidance       = big.NewInt(1 << 9)
+	imageGenerateParamsQwenImage2512Bf16FieldSteps          = big.NewInt(1 << 10)
+)
+
+type ImageGenerateParamsQwenImage2512Bf16 struct {
+	// What you want. For image.edit, describe the change to make. Plain language, no special syntax.
+	Prompt string `json:"prompt" url:"prompt"`
+	// Requested output width in pixels. Snapped to what the model can render.
+	Width *int `json:"width,omitempty" url:"width,omitempty"`
+	// Requested output height in pixels. Snapped to what the model can render.
+	Height *int `json:"height,omitempty" url:"height,omitempty"`
+	// Fixed seed for a reproducible result. The seed used is echoed back.
+	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
+	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsQwenImage2512Bf16Format `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsQwenImage2512Bf16AspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
+	// What to keep out of the image.
+	NegativePrompt *string `json:"negativePrompt,omitempty" url:"negativePrompt,omitempty"`
+	// How strictly to follow the prompt. Higher is stricter.
+	Guidance *float64 `json:"guidance,omitempty" url:"guidance,omitempty"`
+	// Denoise steps. More steps means more detail and more time.
+	Steps *int `json:"steps,omitempty" url:"steps,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetPrompt() string {
+	if i == nil {
+		return ""
+	}
+	return i.Prompt
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetWidth() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Width
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetHeight() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Height
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetSeed() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Seed
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetEnhancePrompt() *bool {
+	if i == nil {
+		return nil
+	}
+	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetFormat() *ImageGenerateParamsQwenImage2512Bf16Format {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetAspectRatio() *ImageGenerateParamsQwenImage2512Bf16AspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetNegativePrompt() *string {
+	if i == nil {
+		return nil
+	}
+	return i.NegativePrompt
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetGuidance() *float64 {
+	if i == nil {
+		return nil
+	}
+	return i.Guidance
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetSteps() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Steps
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetPrompt(prompt string) {
+	i.Prompt = prompt
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldPrompt)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetWidth(width *int) {
+	i.Width = width
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldWidth)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetHeight(height *int) {
+	i.Height = height
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldHeight)
+}
+
+// SetSeed sets the Seed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetSeed(seed *int) {
+	i.Seed = seed
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldSeed)
+}
+
+// SetEnhancePrompt sets the EnhancePrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetEnhancePrompt(enhancePrompt *bool) {
+	i.EnhancePrompt = enhancePrompt
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldEnhancePrompt)
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetFormat(format *ImageGenerateParamsQwenImage2512Bf16Format) {
+	i.Format = format
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetAspectRatio(aspectRatio *ImageGenerateParamsQwenImage2512Bf16AspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldAspectRatio)
+}
+
+// SetNegativePrompt sets the NegativePrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetNegativePrompt(negativePrompt *string) {
+	i.NegativePrompt = negativePrompt
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldNegativePrompt)
+}
+
+// SetGuidance sets the Guidance field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetGuidance(guidance *float64) {
+	i.Guidance = guidance
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldGuidance)
+}
+
+// SetSteps sets the Steps field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Bf16) SetSteps(steps *int) {
+	i.Steps = steps
+	i.require(imageGenerateParamsQwenImage2512Bf16FieldSteps)
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) UnmarshalJSON(data []byte) error {
+	type unmarshaler ImageGenerateParamsQwenImage2512Bf16
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = ImageGenerateParamsQwenImage2512Bf16(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) MarshalJSON() ([]byte, error) {
+	type embed ImageGenerateParamsQwenImage2512Bf16
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *ImageGenerateParamsQwenImage2512Bf16) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsQwenImage2512Bf16AspectRatio string
+
+const (
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioOne1       ImageGenerateParamsQwenImage2512Bf16AspectRatio = "1:1"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioSixteen9   ImageGenerateParamsQwenImage2512Bf16AspectRatio = "16:9"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioNine16     ImageGenerateParamsQwenImage2512Bf16AspectRatio = "9:16"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioFour3      ImageGenerateParamsQwenImage2512Bf16AspectRatio = "4:3"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioThree4     ImageGenerateParamsQwenImage2512Bf16AspectRatio = "3:4"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioThree2     ImageGenerateParamsQwenImage2512Bf16AspectRatio = "3:2"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioTwo3       ImageGenerateParamsQwenImage2512Bf16AspectRatio = "2:3"
+	ImageGenerateParamsQwenImage2512Bf16AspectRatioTwentyOne9 ImageGenerateParamsQwenImage2512Bf16AspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsQwenImage2512Bf16AspectRatioFromString(s string) (ImageGenerateParamsQwenImage2512Bf16AspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsQwenImage2512Bf16AspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsQwenImage2512Bf16AspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsQwenImage2512Bf16AspectRatio) Ptr() *ImageGenerateParamsQwenImage2512Bf16AspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsQwenImage2512Bf16Format string
+
+const (
+	ImageGenerateParamsQwenImage2512Bf16FormatWebp ImageGenerateParamsQwenImage2512Bf16Format = "webp"
+	ImageGenerateParamsQwenImage2512Bf16FormatPng  ImageGenerateParamsQwenImage2512Bf16Format = "png"
+	ImageGenerateParamsQwenImage2512Bf16FormatJpeg ImageGenerateParamsQwenImage2512Bf16Format = "jpeg"
+)
+
+func NewImageGenerateParamsQwenImage2512Bf16FormatFromString(s string) (ImageGenerateParamsQwenImage2512Bf16Format, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsQwenImage2512Bf16FormatWebp, nil
+	case "png":
+		return ImageGenerateParamsQwenImage2512Bf16FormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsQwenImage2512Bf16FormatJpeg, nil
+	}
+	var t ImageGenerateParamsQwenImage2512Bf16Format
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsQwenImage2512Bf16Format) Ptr() *ImageGenerateParamsQwenImage2512Bf16Format {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsQwenImage2512Format string
+
+const (
+	ImageGenerateParamsQwenImage2512FormatWebp ImageGenerateParamsQwenImage2512Format = "webp"
+	ImageGenerateParamsQwenImage2512FormatPng  ImageGenerateParamsQwenImage2512Format = "png"
+	ImageGenerateParamsQwenImage2512FormatJpeg ImageGenerateParamsQwenImage2512Format = "jpeg"
+)
+
+func NewImageGenerateParamsQwenImage2512FormatFromString(s string) (ImageGenerateParamsQwenImage2512Format, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsQwenImage2512FormatWebp, nil
+	case "png":
+		return ImageGenerateParamsQwenImage2512FormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsQwenImage2512FormatJpeg, nil
+	}
+	var t ImageGenerateParamsQwenImage2512Format
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsQwenImage2512Format) Ptr() *ImageGenerateParamsQwenImage2512Format {
+	return &i
+}
+
 var (
 	imageGenerateParamsQwenImage2512LightningFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsQwenImage2512LightningFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsQwenImage2512LightningFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsQwenImage2512LightningFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsQwenImage2512LightningFieldEnhancePrompt = big.NewInt(1 << 4)
-	imageGenerateParamsQwenImage2512LightningFieldSteps         = big.NewInt(1 << 5)
+	imageGenerateParamsQwenImage2512LightningFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsQwenImage2512LightningFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsQwenImage2512LightningFieldAspectRatio   = big.NewInt(1 << 7)
+	imageGenerateParamsQwenImage2512LightningFieldSteps         = big.NewInt(1 << 8)
 )
 
 type ImageGenerateParamsQwenImage2512Lightning struct {
@@ -8251,6 +10663,12 @@ type ImageGenerateParamsQwenImage2512Lightning struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsQwenImage2512LightningFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsQwenImage2512LightningAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
 	Steps *int `json:"steps,omitempty" url:"steps,omitempty"`
 
@@ -8294,6 +10712,27 @@ func (i *ImageGenerateParamsQwenImage2512Lightning) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsQwenImage2512Lightning) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsQwenImage2512Lightning) GetFormat() *ImageGenerateParamsQwenImage2512LightningFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsQwenImage2512Lightning) GetAspectRatio() *ImageGenerateParamsQwenImage2512LightningAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsQwenImage2512Lightning) GetSteps() *int {
@@ -8354,6 +10793,27 @@ func (i *ImageGenerateParamsQwenImage2512Lightning) SetEnhancePrompt(enhanceProm
 	i.require(imageGenerateParamsQwenImage2512LightningFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Lightning) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsQwenImage2512LightningFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Lightning) SetFormat(format *ImageGenerateParamsQwenImage2512LightningFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsQwenImage2512LightningFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsQwenImage2512Lightning) SetAspectRatio(aspectRatio *ImageGenerateParamsQwenImage2512LightningAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsQwenImage2512LightningFieldAspectRatio)
+}
+
 // SetSteps sets the Steps field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *ImageGenerateParamsQwenImage2512Lightning) SetSteps(steps *int) {
@@ -8403,12 +10863,82 @@ func (i *ImageGenerateParamsQwenImage2512Lightning) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsQwenImage2512LightningAspectRatio string
+
+const (
+	ImageGenerateParamsQwenImage2512LightningAspectRatioOne1       ImageGenerateParamsQwenImage2512LightningAspectRatio = "1:1"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioSixteen9   ImageGenerateParamsQwenImage2512LightningAspectRatio = "16:9"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioNine16     ImageGenerateParamsQwenImage2512LightningAspectRatio = "9:16"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioFour3      ImageGenerateParamsQwenImage2512LightningAspectRatio = "4:3"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioThree4     ImageGenerateParamsQwenImage2512LightningAspectRatio = "3:4"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioThree2     ImageGenerateParamsQwenImage2512LightningAspectRatio = "3:2"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioTwo3       ImageGenerateParamsQwenImage2512LightningAspectRatio = "2:3"
+	ImageGenerateParamsQwenImage2512LightningAspectRatioTwentyOne9 ImageGenerateParamsQwenImage2512LightningAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsQwenImage2512LightningAspectRatioFromString(s string) (ImageGenerateParamsQwenImage2512LightningAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsQwenImage2512LightningAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsQwenImage2512LightningAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsQwenImage2512LightningAspectRatio) Ptr() *ImageGenerateParamsQwenImage2512LightningAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsQwenImage2512LightningFormat string
+
+const (
+	ImageGenerateParamsQwenImage2512LightningFormatWebp ImageGenerateParamsQwenImage2512LightningFormat = "webp"
+	ImageGenerateParamsQwenImage2512LightningFormatPng  ImageGenerateParamsQwenImage2512LightningFormat = "png"
+	ImageGenerateParamsQwenImage2512LightningFormatJpeg ImageGenerateParamsQwenImage2512LightningFormat = "jpeg"
+)
+
+func NewImageGenerateParamsQwenImage2512LightningFormatFromString(s string) (ImageGenerateParamsQwenImage2512LightningFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsQwenImage2512LightningFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsQwenImage2512LightningFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsQwenImage2512LightningFormatJpeg, nil
+	}
+	var t ImageGenerateParamsQwenImage2512LightningFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsQwenImage2512LightningFormat) Ptr() *ImageGenerateParamsQwenImage2512LightningFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsStandardFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsStandardFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsStandardFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsStandardFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsStandardFieldEnhancePrompt = big.NewInt(1 << 4)
+	imageGenerateParamsStandardFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsStandardFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsStandardFieldAspectRatio   = big.NewInt(1 << 7)
 )
 
 type ImageGenerateParamsStandard struct {
@@ -8422,6 +10952,12 @@ type ImageGenerateParamsStandard struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsStandardFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsStandardAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -8463,6 +10999,27 @@ func (i *ImageGenerateParamsStandard) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsStandard) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsStandard) GetFormat() *ImageGenerateParamsStandardFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsStandard) GetAspectRatio() *ImageGenerateParamsStandardAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsStandard) GetExtraProperties() map[string]interface{} {
@@ -8516,6 +11073,27 @@ func (i *ImageGenerateParamsStandard) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageGenerateParamsStandardFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsStandard) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsStandardFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsStandard) SetFormat(format *ImageGenerateParamsStandardFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsStandardFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsStandard) SetAspectRatio(aspectRatio *ImageGenerateParamsStandardAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsStandardFieldAspectRatio)
+}
+
 func (i *ImageGenerateParamsStandard) UnmarshalJSON(data []byte) error {
 	type unmarshaler ImageGenerateParamsStandard
 	var value unmarshaler
@@ -8558,13 +11136,83 @@ func (i *ImageGenerateParamsStandard) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsStandardAspectRatio string
+
+const (
+	ImageGenerateParamsStandardAspectRatioOne1       ImageGenerateParamsStandardAspectRatio = "1:1"
+	ImageGenerateParamsStandardAspectRatioSixteen9   ImageGenerateParamsStandardAspectRatio = "16:9"
+	ImageGenerateParamsStandardAspectRatioNine16     ImageGenerateParamsStandardAspectRatio = "9:16"
+	ImageGenerateParamsStandardAspectRatioFour3      ImageGenerateParamsStandardAspectRatio = "4:3"
+	ImageGenerateParamsStandardAspectRatioThree4     ImageGenerateParamsStandardAspectRatio = "3:4"
+	ImageGenerateParamsStandardAspectRatioThree2     ImageGenerateParamsStandardAspectRatio = "3:2"
+	ImageGenerateParamsStandardAspectRatioTwo3       ImageGenerateParamsStandardAspectRatio = "2:3"
+	ImageGenerateParamsStandardAspectRatioTwentyOne9 ImageGenerateParamsStandardAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsStandardAspectRatioFromString(s string) (ImageGenerateParamsStandardAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsStandardAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsStandardAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsStandardAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsStandardAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsStandardAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsStandardAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsStandardAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsStandardAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsStandardAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsStandardAspectRatio) Ptr() *ImageGenerateParamsStandardAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsStandardFormat string
+
+const (
+	ImageGenerateParamsStandardFormatWebp ImageGenerateParamsStandardFormat = "webp"
+	ImageGenerateParamsStandardFormatPng  ImageGenerateParamsStandardFormat = "png"
+	ImageGenerateParamsStandardFormatJpeg ImageGenerateParamsStandardFormat = "jpeg"
+)
+
+func NewImageGenerateParamsStandardFormatFromString(s string) (ImageGenerateParamsStandardFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsStandardFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsStandardFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsStandardFormatJpeg, nil
+	}
+	var t ImageGenerateParamsStandardFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsStandardFormat) Ptr() *ImageGenerateParamsStandardFormat {
+	return &i
+}
+
 var (
 	imageGenerateParamsZImageTurboFieldPrompt        = big.NewInt(1 << 0)
 	imageGenerateParamsZImageTurboFieldWidth         = big.NewInt(1 << 1)
 	imageGenerateParamsZImageTurboFieldHeight        = big.NewInt(1 << 2)
 	imageGenerateParamsZImageTurboFieldSeed          = big.NewInt(1 << 3)
 	imageGenerateParamsZImageTurboFieldEnhancePrompt = big.NewInt(1 << 4)
-	imageGenerateParamsZImageTurboFieldSteps         = big.NewInt(1 << 5)
+	imageGenerateParamsZImageTurboFieldCount         = big.NewInt(1 << 5)
+	imageGenerateParamsZImageTurboFieldFormat        = big.NewInt(1 << 6)
+	imageGenerateParamsZImageTurboFieldAspectRatio   = big.NewInt(1 << 7)
+	imageGenerateParamsZImageTurboFieldSteps         = big.NewInt(1 << 8)
 )
 
 type ImageGenerateParamsZImageTurbo struct {
@@ -8578,6 +11226,12 @@ type ImageGenerateParamsZImageTurbo struct {
 	Seed *int `json:"seed,omitempty" url:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty" url:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int `json:"count,omitempty" url:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format *ImageGenerateParamsZImageTurboFormat `json:"format,omitempty" url:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio *ImageGenerateParamsZImageTurboAspectRatio `json:"aspectRatio,omitempty" url:"aspectRatio,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
 	Steps *int `json:"steps,omitempty" url:"steps,omitempty"`
 
@@ -8621,6 +11275,27 @@ func (i *ImageGenerateParamsZImageTurbo) GetEnhancePrompt() *bool {
 		return nil
 	}
 	return i.EnhancePrompt
+}
+
+func (i *ImageGenerateParamsZImageTurbo) GetCount() *int {
+	if i == nil {
+		return nil
+	}
+	return i.Count
+}
+
+func (i *ImageGenerateParamsZImageTurbo) GetFormat() *ImageGenerateParamsZImageTurboFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
+}
+
+func (i *ImageGenerateParamsZImageTurbo) GetAspectRatio() *ImageGenerateParamsZImageTurboAspectRatio {
+	if i == nil {
+		return nil
+	}
+	return i.AspectRatio
 }
 
 func (i *ImageGenerateParamsZImageTurbo) GetSteps() *int {
@@ -8681,6 +11356,27 @@ func (i *ImageGenerateParamsZImageTurbo) SetEnhancePrompt(enhancePrompt *bool) {
 	i.require(imageGenerateParamsZImageTurboFieldEnhancePrompt)
 }
 
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsZImageTurbo) SetCount(count *int) {
+	i.Count = count
+	i.require(imageGenerateParamsZImageTurboFieldCount)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsZImageTurbo) SetFormat(format *ImageGenerateParamsZImageTurboFormat) {
+	i.Format = format
+	i.require(imageGenerateParamsZImageTurboFieldFormat)
+}
+
+// SetAspectRatio sets the AspectRatio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ImageGenerateParamsZImageTurbo) SetAspectRatio(aspectRatio *ImageGenerateParamsZImageTurboAspectRatio) {
+	i.AspectRatio = aspectRatio
+	i.require(imageGenerateParamsZImageTurboFieldAspectRatio)
+}
+
 // SetSteps sets the Steps field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *ImageGenerateParamsZImageTurbo) SetSteps(steps *int) {
@@ -8728,6 +11424,73 @@ func (i *ImageGenerateParamsZImageTurbo) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", i)
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+type ImageGenerateParamsZImageTurboAspectRatio string
+
+const (
+	ImageGenerateParamsZImageTurboAspectRatioOne1       ImageGenerateParamsZImageTurboAspectRatio = "1:1"
+	ImageGenerateParamsZImageTurboAspectRatioSixteen9   ImageGenerateParamsZImageTurboAspectRatio = "16:9"
+	ImageGenerateParamsZImageTurboAspectRatioNine16     ImageGenerateParamsZImageTurboAspectRatio = "9:16"
+	ImageGenerateParamsZImageTurboAspectRatioFour3      ImageGenerateParamsZImageTurboAspectRatio = "4:3"
+	ImageGenerateParamsZImageTurboAspectRatioThree4     ImageGenerateParamsZImageTurboAspectRatio = "3:4"
+	ImageGenerateParamsZImageTurboAspectRatioThree2     ImageGenerateParamsZImageTurboAspectRatio = "3:2"
+	ImageGenerateParamsZImageTurboAspectRatioTwo3       ImageGenerateParamsZImageTurboAspectRatio = "2:3"
+	ImageGenerateParamsZImageTurboAspectRatioTwentyOne9 ImageGenerateParamsZImageTurboAspectRatio = "21:9"
+)
+
+func NewImageGenerateParamsZImageTurboAspectRatioFromString(s string) (ImageGenerateParamsZImageTurboAspectRatio, error) {
+	switch s {
+	case "1:1":
+		return ImageGenerateParamsZImageTurboAspectRatioOne1, nil
+	case "16:9":
+		return ImageGenerateParamsZImageTurboAspectRatioSixteen9, nil
+	case "9:16":
+		return ImageGenerateParamsZImageTurboAspectRatioNine16, nil
+	case "4:3":
+		return ImageGenerateParamsZImageTurboAspectRatioFour3, nil
+	case "3:4":
+		return ImageGenerateParamsZImageTurboAspectRatioThree4, nil
+	case "3:2":
+		return ImageGenerateParamsZImageTurboAspectRatioThree2, nil
+	case "2:3":
+		return ImageGenerateParamsZImageTurboAspectRatioTwo3, nil
+	case "21:9":
+		return ImageGenerateParamsZImageTurboAspectRatioTwentyOne9, nil
+	}
+	var t ImageGenerateParamsZImageTurboAspectRatio
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsZImageTurboAspectRatio) Ptr() *ImageGenerateParamsZImageTurboAspectRatio {
+	return &i
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+type ImageGenerateParamsZImageTurboFormat string
+
+const (
+	ImageGenerateParamsZImageTurboFormatWebp ImageGenerateParamsZImageTurboFormat = "webp"
+	ImageGenerateParamsZImageTurboFormatPng  ImageGenerateParamsZImageTurboFormat = "png"
+	ImageGenerateParamsZImageTurboFormatJpeg ImageGenerateParamsZImageTurboFormat = "jpeg"
+)
+
+func NewImageGenerateParamsZImageTurboFormatFromString(s string) (ImageGenerateParamsZImageTurboFormat, error) {
+	switch s {
+	case "webp":
+		return ImageGenerateParamsZImageTurboFormatWebp, nil
+	case "png":
+		return ImageGenerateParamsZImageTurboFormatPng, nil
+	case "jpeg":
+		return ImageGenerateParamsZImageTurboFormatJpeg, nil
+	}
+	var t ImageGenerateParamsZImageTurboFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i ImageGenerateParamsZImageTurboFormat) Ptr() *ImageGenerateParamsZImageTurboFormat {
+	return &i
 }
 
 var (
@@ -13065,7 +15828,7 @@ var jobOutputNullableFields = map[string]*big.Int{
 
 // Job output. Present only when status is complete.
 type JobOutput struct {
-	// Job-type-specific computed result (probe result, detections, transcript). Shape varies per job type. Null when the job produced no structured data. For an ffprobe job it is an FfprobeResult (#/components/schemas/FfprobeResult).
+	// Job-type-specific computed result (probe result, detections, transcript). Shape varies per job type. Null when the job produced no structured data. For an ffprobe job it is an FfprobeResult (#/components/schemas/FfprobeResult). For an image set (count above 1) that came back short it is { requested, produced }.
 	Data any `json:"data,omitempty" url:"data,omitempty"`
 	// Convenience shortcut to the single headline result: the one output file, or the stream manifest (.m3u8/.mpd). Read `file.url` directly when you expect one output. Always one of `files`. Null for pure file sets and data-only jobs (which have no single headline).
 	File *JobOutputFile `json:"file,omitempty" url:"file,omitempty"`

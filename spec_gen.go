@@ -1387,7 +1387,7 @@ type CompressTargetParams struct {
 	Effort CompressTargetEffort `json:"effort,omitempty"`
 	// Re-encode even if the input already meets the target. Default: false.
 	ForceReencode *bool `json:"forceReencode,omitempty"`
-	// Return a predicted result (size, quality, cost) without encoding. Default: false.
+	// Run the probe encodes and return the predicted size, quality and cost without writing an output file. Billed about the same as the real job; use it to pick settings, not to check price. Default: false.
 	DryRun *bool `json:"dryRun,omitempty"`
 	// Video stream handling: whether soft subtitle tracks survive the encode, and which audio tracks are kept.
 	Video *CompressTargetVideo `json:"video,omitempty"`
@@ -1578,6 +1578,51 @@ func (v FfprobeParams) validate(c *check, path string) {
 	}
 }
 
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditEconomyFormat string
+
+// The ImageEditEconomyFormat values this SDK knows.
+const (
+	ImageEditEconomyFormatWebp ImageEditEconomyFormat = "webp"
+	ImageEditEconomyFormatPng  ImageEditEconomyFormat = "png"
+	ImageEditEconomyFormatJpeg ImageEditEconomyFormat = "jpeg"
+)
+
+func (v ImageEditEconomyFormat) known() bool {
+	switch v {
+	case ImageEditEconomyFormatWebp, ImageEditEconomyFormatPng, ImageEditEconomyFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditEconomyAspectRatio string
+
+// The ImageEditEconomyAspectRatio values this SDK knows.
+const (
+	ImageEditEconomyAspectRatio11  ImageEditEconomyAspectRatio = "1:1"
+	ImageEditEconomyAspectRatio169 ImageEditEconomyAspectRatio = "16:9"
+	ImageEditEconomyAspectRatio916 ImageEditEconomyAspectRatio = "9:16"
+	ImageEditEconomyAspectRatio43  ImageEditEconomyAspectRatio = "4:3"
+	ImageEditEconomyAspectRatio34  ImageEditEconomyAspectRatio = "3:4"
+	ImageEditEconomyAspectRatio32  ImageEditEconomyAspectRatio = "3:2"
+	ImageEditEconomyAspectRatio23  ImageEditEconomyAspectRatio = "2:3"
+	ImageEditEconomyAspectRatio219 ImageEditEconomyAspectRatio = "21:9"
+)
+
+func (v ImageEditEconomyAspectRatio) known() bool {
+	switch v {
+	case ImageEditEconomyAspectRatio11, ImageEditEconomyAspectRatio169, ImageEditEconomyAspectRatio916, ImageEditEconomyAspectRatio43, ImageEditEconomyAspectRatio34, ImageEditEconomyAspectRatio32, ImageEditEconomyAspectRatio23, ImageEditEconomyAspectRatio219:
+		return true
+	}
+	return false
+}
+
 // ImageEditEconomyParams are the params of an image.edit job.
 //
 // It sends model "economy".
@@ -1592,6 +1637,12 @@ type ImageEditEconomyParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditEconomyFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditEconomyAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "economy" with the fields.
@@ -1637,6 +1688,65 @@ func (v ImageEditEconomyParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditStandardFormat string
+
+// The ImageEditStandardFormat values this SDK knows.
+const (
+	ImageEditStandardFormatWebp ImageEditStandardFormat = "webp"
+	ImageEditStandardFormatPng  ImageEditStandardFormat = "png"
+	ImageEditStandardFormatJpeg ImageEditStandardFormat = "jpeg"
+)
+
+func (v ImageEditStandardFormat) known() bool {
+	switch v {
+	case ImageEditStandardFormatWebp, ImageEditStandardFormatPng, ImageEditStandardFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditStandardAspectRatio string
+
+// The ImageEditStandardAspectRatio values this SDK knows.
+const (
+	ImageEditStandardAspectRatio11  ImageEditStandardAspectRatio = "1:1"
+	ImageEditStandardAspectRatio169 ImageEditStandardAspectRatio = "16:9"
+	ImageEditStandardAspectRatio916 ImageEditStandardAspectRatio = "9:16"
+	ImageEditStandardAspectRatio43  ImageEditStandardAspectRatio = "4:3"
+	ImageEditStandardAspectRatio34  ImageEditStandardAspectRatio = "3:4"
+	ImageEditStandardAspectRatio32  ImageEditStandardAspectRatio = "3:2"
+	ImageEditStandardAspectRatio23  ImageEditStandardAspectRatio = "2:3"
+	ImageEditStandardAspectRatio219 ImageEditStandardAspectRatio = "21:9"
+)
+
+func (v ImageEditStandardAspectRatio) known() bool {
+	switch v {
+	case ImageEditStandardAspectRatio11, ImageEditStandardAspectRatio169, ImageEditStandardAspectRatio916, ImageEditStandardAspectRatio43, ImageEditStandardAspectRatio34, ImageEditStandardAspectRatio32, ImageEditStandardAspectRatio23, ImageEditStandardAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageEditStandardParams are the params of an image.edit job.
@@ -1653,6 +1763,12 @@ type ImageEditStandardParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditStandardFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditStandardAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "standard" with the fields.
@@ -1698,6 +1814,65 @@ func (v ImageEditStandardParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditPremiumFormat string
+
+// The ImageEditPremiumFormat values this SDK knows.
+const (
+	ImageEditPremiumFormatWebp ImageEditPremiumFormat = "webp"
+	ImageEditPremiumFormatPng  ImageEditPremiumFormat = "png"
+	ImageEditPremiumFormatJpeg ImageEditPremiumFormat = "jpeg"
+)
+
+func (v ImageEditPremiumFormat) known() bool {
+	switch v {
+	case ImageEditPremiumFormatWebp, ImageEditPremiumFormatPng, ImageEditPremiumFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditPremiumAspectRatio string
+
+// The ImageEditPremiumAspectRatio values this SDK knows.
+const (
+	ImageEditPremiumAspectRatio11  ImageEditPremiumAspectRatio = "1:1"
+	ImageEditPremiumAspectRatio169 ImageEditPremiumAspectRatio = "16:9"
+	ImageEditPremiumAspectRatio916 ImageEditPremiumAspectRatio = "9:16"
+	ImageEditPremiumAspectRatio43  ImageEditPremiumAspectRatio = "4:3"
+	ImageEditPremiumAspectRatio34  ImageEditPremiumAspectRatio = "3:4"
+	ImageEditPremiumAspectRatio32  ImageEditPremiumAspectRatio = "3:2"
+	ImageEditPremiumAspectRatio23  ImageEditPremiumAspectRatio = "2:3"
+	ImageEditPremiumAspectRatio219 ImageEditPremiumAspectRatio = "21:9"
+)
+
+func (v ImageEditPremiumAspectRatio) known() bool {
+	switch v {
+	case ImageEditPremiumAspectRatio11, ImageEditPremiumAspectRatio169, ImageEditPremiumAspectRatio916, ImageEditPremiumAspectRatio43, ImageEditPremiumAspectRatio34, ImageEditPremiumAspectRatio32, ImageEditPremiumAspectRatio23, ImageEditPremiumAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageEditPremiumParams are the params of an image.edit job.
@@ -1714,6 +1889,12 @@ type ImageEditPremiumParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditPremiumFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditPremiumAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "premium" with the fields.
@@ -1759,6 +1940,65 @@ func (v ImageEditPremiumParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditFlux2Klein4bFormat string
+
+// The ImageEditFlux2Klein4bFormat values this SDK knows.
+const (
+	ImageEditFlux2Klein4bFormatWebp ImageEditFlux2Klein4bFormat = "webp"
+	ImageEditFlux2Klein4bFormatPng  ImageEditFlux2Klein4bFormat = "png"
+	ImageEditFlux2Klein4bFormatJpeg ImageEditFlux2Klein4bFormat = "jpeg"
+)
+
+func (v ImageEditFlux2Klein4bFormat) known() bool {
+	switch v {
+	case ImageEditFlux2Klein4bFormatWebp, ImageEditFlux2Klein4bFormatPng, ImageEditFlux2Klein4bFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditFlux2Klein4bAspectRatio string
+
+// The ImageEditFlux2Klein4bAspectRatio values this SDK knows.
+const (
+	ImageEditFlux2Klein4bAspectRatio11  ImageEditFlux2Klein4bAspectRatio = "1:1"
+	ImageEditFlux2Klein4bAspectRatio169 ImageEditFlux2Klein4bAspectRatio = "16:9"
+	ImageEditFlux2Klein4bAspectRatio916 ImageEditFlux2Klein4bAspectRatio = "9:16"
+	ImageEditFlux2Klein4bAspectRatio43  ImageEditFlux2Klein4bAspectRatio = "4:3"
+	ImageEditFlux2Klein4bAspectRatio34  ImageEditFlux2Klein4bAspectRatio = "3:4"
+	ImageEditFlux2Klein4bAspectRatio32  ImageEditFlux2Klein4bAspectRatio = "3:2"
+	ImageEditFlux2Klein4bAspectRatio23  ImageEditFlux2Klein4bAspectRatio = "2:3"
+	ImageEditFlux2Klein4bAspectRatio219 ImageEditFlux2Klein4bAspectRatio = "21:9"
+)
+
+func (v ImageEditFlux2Klein4bAspectRatio) known() bool {
+	switch v {
+	case ImageEditFlux2Klein4bAspectRatio11, ImageEditFlux2Klein4bAspectRatio169, ImageEditFlux2Klein4bAspectRatio916, ImageEditFlux2Klein4bAspectRatio43, ImageEditFlux2Klein4bAspectRatio34, ImageEditFlux2Klein4bAspectRatio32, ImageEditFlux2Klein4bAspectRatio23, ImageEditFlux2Klein4bAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageEditFlux2Klein4bParams are the params of an image.edit job.
@@ -1775,6 +2015,12 @@ type ImageEditFlux2Klein4bParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditFlux2Klein4bFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditFlux2Klein4bAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "flux-2-klein-4b" with the fields.
@@ -1820,6 +2066,65 @@ func (v ImageEditFlux2Klein4bParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditQwenImageEdit2511Format string
+
+// The ImageEditQwenImageEdit2511Format values this SDK knows.
+const (
+	ImageEditQwenImageEdit2511FormatWebp ImageEditQwenImageEdit2511Format = "webp"
+	ImageEditQwenImageEdit2511FormatPng  ImageEditQwenImageEdit2511Format = "png"
+	ImageEditQwenImageEdit2511FormatJpeg ImageEditQwenImageEdit2511Format = "jpeg"
+)
+
+func (v ImageEditQwenImageEdit2511Format) known() bool {
+	switch v {
+	case ImageEditQwenImageEdit2511FormatWebp, ImageEditQwenImageEdit2511FormatPng, ImageEditQwenImageEdit2511FormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditQwenImageEdit2511AspectRatio string
+
+// The ImageEditQwenImageEdit2511AspectRatio values this SDK knows.
+const (
+	ImageEditQwenImageEdit2511AspectRatio11  ImageEditQwenImageEdit2511AspectRatio = "1:1"
+	ImageEditQwenImageEdit2511AspectRatio169 ImageEditQwenImageEdit2511AspectRatio = "16:9"
+	ImageEditQwenImageEdit2511AspectRatio916 ImageEditQwenImageEdit2511AspectRatio = "9:16"
+	ImageEditQwenImageEdit2511AspectRatio43  ImageEditQwenImageEdit2511AspectRatio = "4:3"
+	ImageEditQwenImageEdit2511AspectRatio34  ImageEditQwenImageEdit2511AspectRatio = "3:4"
+	ImageEditQwenImageEdit2511AspectRatio32  ImageEditQwenImageEdit2511AspectRatio = "3:2"
+	ImageEditQwenImageEdit2511AspectRatio23  ImageEditQwenImageEdit2511AspectRatio = "2:3"
+	ImageEditQwenImageEdit2511AspectRatio219 ImageEditQwenImageEdit2511AspectRatio = "21:9"
+)
+
+func (v ImageEditQwenImageEdit2511AspectRatio) known() bool {
+	switch v {
+	case ImageEditQwenImageEdit2511AspectRatio11, ImageEditQwenImageEdit2511AspectRatio169, ImageEditQwenImageEdit2511AspectRatio916, ImageEditQwenImageEdit2511AspectRatio43, ImageEditQwenImageEdit2511AspectRatio34, ImageEditQwenImageEdit2511AspectRatio32, ImageEditQwenImageEdit2511AspectRatio23, ImageEditQwenImageEdit2511AspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageEditQwenImageEdit2511Params are the params of an image.edit job.
@@ -1836,6 +2141,12 @@ type ImageEditQwenImageEdit2511Params struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditQwenImageEdit2511Format `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditQwenImageEdit2511AspectRatio `json:"aspectRatio,omitempty"`
 	// What to keep out of the edited image.
 	NegativePrompt string `json:"negativePrompt,omitempty"`
 	// How strictly to follow the instruction. Higher is stricter.
@@ -1887,6 +2198,20 @@ func (v ImageEditQwenImageEdit2511Params) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
 	if v.NegativePrompt != "" {
 		if utf8.RuneCountInString(string(v.NegativePrompt)) > 1000 {
 			c.fail(join(path, "negativePrompt"), "must be at most 1000 characters")
@@ -1910,6 +2235,204 @@ func (v ImageEditQwenImageEdit2511Params) validate(c *check, path string) {
 	}
 }
 
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditQwenImageEdit2511Bf16Format string
+
+// The ImageEditQwenImageEdit2511Bf16Format values this SDK knows.
+const (
+	ImageEditQwenImageEdit2511Bf16FormatWebp ImageEditQwenImageEdit2511Bf16Format = "webp"
+	ImageEditQwenImageEdit2511Bf16FormatPng  ImageEditQwenImageEdit2511Bf16Format = "png"
+	ImageEditQwenImageEdit2511Bf16FormatJpeg ImageEditQwenImageEdit2511Bf16Format = "jpeg"
+)
+
+func (v ImageEditQwenImageEdit2511Bf16Format) known() bool {
+	switch v {
+	case ImageEditQwenImageEdit2511Bf16FormatWebp, ImageEditQwenImageEdit2511Bf16FormatPng, ImageEditQwenImageEdit2511Bf16FormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditQwenImageEdit2511Bf16AspectRatio string
+
+// The ImageEditQwenImageEdit2511Bf16AspectRatio values this SDK knows.
+const (
+	ImageEditQwenImageEdit2511Bf16AspectRatio11  ImageEditQwenImageEdit2511Bf16AspectRatio = "1:1"
+	ImageEditQwenImageEdit2511Bf16AspectRatio169 ImageEditQwenImageEdit2511Bf16AspectRatio = "16:9"
+	ImageEditQwenImageEdit2511Bf16AspectRatio916 ImageEditQwenImageEdit2511Bf16AspectRatio = "9:16"
+	ImageEditQwenImageEdit2511Bf16AspectRatio43  ImageEditQwenImageEdit2511Bf16AspectRatio = "4:3"
+	ImageEditQwenImageEdit2511Bf16AspectRatio34  ImageEditQwenImageEdit2511Bf16AspectRatio = "3:4"
+	ImageEditQwenImageEdit2511Bf16AspectRatio32  ImageEditQwenImageEdit2511Bf16AspectRatio = "3:2"
+	ImageEditQwenImageEdit2511Bf16AspectRatio23  ImageEditQwenImageEdit2511Bf16AspectRatio = "2:3"
+	ImageEditQwenImageEdit2511Bf16AspectRatio219 ImageEditQwenImageEdit2511Bf16AspectRatio = "21:9"
+)
+
+func (v ImageEditQwenImageEdit2511Bf16AspectRatio) known() bool {
+	switch v {
+	case ImageEditQwenImageEdit2511Bf16AspectRatio11, ImageEditQwenImageEdit2511Bf16AspectRatio169, ImageEditQwenImageEdit2511Bf16AspectRatio916, ImageEditQwenImageEdit2511Bf16AspectRatio43, ImageEditQwenImageEdit2511Bf16AspectRatio34, ImageEditQwenImageEdit2511Bf16AspectRatio32, ImageEditQwenImageEdit2511Bf16AspectRatio23, ImageEditQwenImageEdit2511Bf16AspectRatio219:
+		return true
+	}
+	return false
+}
+
+// ImageEditQwenImageEdit2511Bf16Params are the params of an image.edit job.
+//
+// It sends model "qwen-image-edit-2511-bf16".
+type ImageEditQwenImageEdit2511Bf16Params struct {
+	// What you want. For image.edit, describe the change to make. Plain language, no special syntax.
+	Prompt string `json:"prompt,omitempty"`
+	// Requested output width in pixels. Snapped to what the model can render.
+	Width *int64 `json:"width,omitempty"`
+	// Requested output height in pixels. Snapped to what the model can render.
+	Height *int64 `json:"height,omitempty"`
+	// Fixed seed for a reproducible result. The seed used is echoed back.
+	Seed *int64 `json:"seed,omitempty"`
+	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditQwenImageEdit2511Bf16Format `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditQwenImageEdit2511Bf16AspectRatio `json:"aspectRatio,omitempty"`
+	// What to keep out of the edited image.
+	NegativePrompt string `json:"negativePrompt,omitempty"`
+	// How strictly to follow the instruction. Higher is stricter.
+	Guidance *float64 `json:"guidance,omitempty"`
+	// Denoise steps. More steps means more detail and more time.
+	Steps *int64 `json:"steps,omitempty"`
+}
+
+// MarshalJSON sends model "qwen-image-edit-2511-bf16" with the fields.
+func (v ImageEditQwenImageEdit2511Bf16Params) MarshalJSON() ([]byte, error) {
+	type plain ImageEditQwenImageEdit2511Bf16Params
+	return marshalWith(plain(v), "model", "qwen-image-edit-2511-bf16")
+}
+
+// JobType returns JobTypeImageEdit.
+func (ImageEditQwenImageEdit2511Bf16Params) JobType() JobType { return JobTypeImageEdit }
+
+// Validate checks the params against the job type's schema without sending anything.
+// It returns an *Error with code INVALID_ARGUMENT listing each problem.
+func (v ImageEditQwenImageEdit2511Bf16Params) Validate() error {
+	var c check
+	v.validate(&c, "")
+	return c.err()
+}
+
+func (ImageEditQwenImageEdit2511Bf16Params) isJobParams() {}
+
+func (v ImageEditQwenImageEdit2511Bf16Params) validate(c *check, path string) {
+	if v.Prompt == "" {
+		c.fail(join(path, "prompt"), "is required")
+	} else {
+		if utf8.RuneCountInString(string(v.Prompt)) > 4000 {
+			c.fail(join(path, "prompt"), "must be at most 4000 characters")
+		}
+	}
+	if v.Width != nil {
+		if float64(*v.Width) <= 0 {
+			c.fail(join(path, "width"), "must be more than 0")
+		}
+		if float64(*v.Width) > 4096 {
+			c.fail(join(path, "width"), "must be at most 4096")
+		}
+	}
+	if v.Height != nil {
+		if float64(*v.Height) <= 0 {
+			c.fail(join(path, "height"), "must be more than 0")
+		}
+		if float64(*v.Height) > 4096 {
+			c.fail(join(path, "height"), "must be at most 4096")
+		}
+	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+	if v.NegativePrompt != "" {
+		if utf8.RuneCountInString(string(v.NegativePrompt)) > 1000 {
+			c.fail(join(path, "negativePrompt"), "must be at most 1000 characters")
+		}
+	}
+	if v.Guidance != nil {
+		if float64(*v.Guidance) < 1 {
+			c.fail(join(path, "guidance"), "must be at least 1")
+		}
+		if float64(*v.Guidance) > 10 {
+			c.fail(join(path, "guidance"), "must be at most 10")
+		}
+	}
+	if v.Steps != nil {
+		if float64(*v.Steps) < 20 {
+			c.fail(join(path, "steps"), "must be at least 20")
+		}
+		if float64(*v.Steps) > 40 {
+			c.fail(join(path, "steps"), "must be at most 40")
+		}
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageEditQwenImageEdit2511LightningFormat string
+
+// The ImageEditQwenImageEdit2511LightningFormat values this SDK knows.
+const (
+	ImageEditQwenImageEdit2511LightningFormatWebp ImageEditQwenImageEdit2511LightningFormat = "webp"
+	ImageEditQwenImageEdit2511LightningFormatPng  ImageEditQwenImageEdit2511LightningFormat = "png"
+	ImageEditQwenImageEdit2511LightningFormatJpeg ImageEditQwenImageEdit2511LightningFormat = "jpeg"
+)
+
+func (v ImageEditQwenImageEdit2511LightningFormat) known() bool {
+	switch v {
+	case ImageEditQwenImageEdit2511LightningFormatWebp, ImageEditQwenImageEdit2511LightningFormatPng, ImageEditQwenImageEdit2511LightningFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageEditQwenImageEdit2511LightningAspectRatio string
+
+// The ImageEditQwenImageEdit2511LightningAspectRatio values this SDK knows.
+const (
+	ImageEditQwenImageEdit2511LightningAspectRatio11  ImageEditQwenImageEdit2511LightningAspectRatio = "1:1"
+	ImageEditQwenImageEdit2511LightningAspectRatio169 ImageEditQwenImageEdit2511LightningAspectRatio = "16:9"
+	ImageEditQwenImageEdit2511LightningAspectRatio916 ImageEditQwenImageEdit2511LightningAspectRatio = "9:16"
+	ImageEditQwenImageEdit2511LightningAspectRatio43  ImageEditQwenImageEdit2511LightningAspectRatio = "4:3"
+	ImageEditQwenImageEdit2511LightningAspectRatio34  ImageEditQwenImageEdit2511LightningAspectRatio = "3:4"
+	ImageEditQwenImageEdit2511LightningAspectRatio32  ImageEditQwenImageEdit2511LightningAspectRatio = "3:2"
+	ImageEditQwenImageEdit2511LightningAspectRatio23  ImageEditQwenImageEdit2511LightningAspectRatio = "2:3"
+	ImageEditQwenImageEdit2511LightningAspectRatio219 ImageEditQwenImageEdit2511LightningAspectRatio = "21:9"
+)
+
+func (v ImageEditQwenImageEdit2511LightningAspectRatio) known() bool {
+	switch v {
+	case ImageEditQwenImageEdit2511LightningAspectRatio11, ImageEditQwenImageEdit2511LightningAspectRatio169, ImageEditQwenImageEdit2511LightningAspectRatio916, ImageEditQwenImageEdit2511LightningAspectRatio43, ImageEditQwenImageEdit2511LightningAspectRatio34, ImageEditQwenImageEdit2511LightningAspectRatio32, ImageEditQwenImageEdit2511LightningAspectRatio23, ImageEditQwenImageEdit2511LightningAspectRatio219:
+		return true
+	}
+	return false
+}
+
 // ImageEditQwenImageEdit2511LightningParams are the params of an image.edit job.
 //
 // It sends model "qwen-image-edit-2511-lightning".
@@ -1924,6 +2447,12 @@ type ImageEditQwenImageEdit2511LightningParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageEditQwenImageEdit2511LightningFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageEditQwenImageEdit2511LightningAspectRatio `json:"aspectRatio,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
 	Steps *int64 `json:"steps,omitempty"`
 }
@@ -1971,6 +2500,20 @@ func (v ImageEditQwenImageEdit2511LightningParams) validate(c *check, path strin
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
 	if v.Steps != nil {
 		if float64(*v.Steps) < 4 {
 			c.fail(join(path, "steps"), "must be at least 4")
@@ -1979,6 +2522,51 @@ func (v ImageEditQwenImageEdit2511LightningParams) validate(c *check, path strin
 			c.fail(join(path, "steps"), "must be at most 8")
 		}
 	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateEconomyFormat string
+
+// The ImageGenerateEconomyFormat values this SDK knows.
+const (
+	ImageGenerateEconomyFormatWebp ImageGenerateEconomyFormat = "webp"
+	ImageGenerateEconomyFormatPng  ImageGenerateEconomyFormat = "png"
+	ImageGenerateEconomyFormatJpeg ImageGenerateEconomyFormat = "jpeg"
+)
+
+func (v ImageGenerateEconomyFormat) known() bool {
+	switch v {
+	case ImageGenerateEconomyFormatWebp, ImageGenerateEconomyFormatPng, ImageGenerateEconomyFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateEconomyAspectRatio string
+
+// The ImageGenerateEconomyAspectRatio values this SDK knows.
+const (
+	ImageGenerateEconomyAspectRatio11  ImageGenerateEconomyAspectRatio = "1:1"
+	ImageGenerateEconomyAspectRatio169 ImageGenerateEconomyAspectRatio = "16:9"
+	ImageGenerateEconomyAspectRatio916 ImageGenerateEconomyAspectRatio = "9:16"
+	ImageGenerateEconomyAspectRatio43  ImageGenerateEconomyAspectRatio = "4:3"
+	ImageGenerateEconomyAspectRatio34  ImageGenerateEconomyAspectRatio = "3:4"
+	ImageGenerateEconomyAspectRatio32  ImageGenerateEconomyAspectRatio = "3:2"
+	ImageGenerateEconomyAspectRatio23  ImageGenerateEconomyAspectRatio = "2:3"
+	ImageGenerateEconomyAspectRatio219 ImageGenerateEconomyAspectRatio = "21:9"
+)
+
+func (v ImageGenerateEconomyAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateEconomyAspectRatio11, ImageGenerateEconomyAspectRatio169, ImageGenerateEconomyAspectRatio916, ImageGenerateEconomyAspectRatio43, ImageGenerateEconomyAspectRatio34, ImageGenerateEconomyAspectRatio32, ImageGenerateEconomyAspectRatio23, ImageGenerateEconomyAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateEconomyParams are the params of an image.generate job.
@@ -1995,6 +2583,12 @@ type ImageGenerateEconomyParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateEconomyFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateEconomyAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "economy" with the fields.
@@ -2040,6 +2634,65 @@ func (v ImageGenerateEconomyParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateStandardFormat string
+
+// The ImageGenerateStandardFormat values this SDK knows.
+const (
+	ImageGenerateStandardFormatWebp ImageGenerateStandardFormat = "webp"
+	ImageGenerateStandardFormatPng  ImageGenerateStandardFormat = "png"
+	ImageGenerateStandardFormatJpeg ImageGenerateStandardFormat = "jpeg"
+)
+
+func (v ImageGenerateStandardFormat) known() bool {
+	switch v {
+	case ImageGenerateStandardFormatWebp, ImageGenerateStandardFormatPng, ImageGenerateStandardFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateStandardAspectRatio string
+
+// The ImageGenerateStandardAspectRatio values this SDK knows.
+const (
+	ImageGenerateStandardAspectRatio11  ImageGenerateStandardAspectRatio = "1:1"
+	ImageGenerateStandardAspectRatio169 ImageGenerateStandardAspectRatio = "16:9"
+	ImageGenerateStandardAspectRatio916 ImageGenerateStandardAspectRatio = "9:16"
+	ImageGenerateStandardAspectRatio43  ImageGenerateStandardAspectRatio = "4:3"
+	ImageGenerateStandardAspectRatio34  ImageGenerateStandardAspectRatio = "3:4"
+	ImageGenerateStandardAspectRatio32  ImageGenerateStandardAspectRatio = "3:2"
+	ImageGenerateStandardAspectRatio23  ImageGenerateStandardAspectRatio = "2:3"
+	ImageGenerateStandardAspectRatio219 ImageGenerateStandardAspectRatio = "21:9"
+)
+
+func (v ImageGenerateStandardAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateStandardAspectRatio11, ImageGenerateStandardAspectRatio169, ImageGenerateStandardAspectRatio916, ImageGenerateStandardAspectRatio43, ImageGenerateStandardAspectRatio34, ImageGenerateStandardAspectRatio32, ImageGenerateStandardAspectRatio23, ImageGenerateStandardAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateStandardParams are the params of an image.generate job.
@@ -2056,6 +2709,12 @@ type ImageGenerateStandardParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateStandardFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateStandardAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "standard" with the fields.
@@ -2101,6 +2760,65 @@ func (v ImageGenerateStandardParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGeneratePremiumFormat string
+
+// The ImageGeneratePremiumFormat values this SDK knows.
+const (
+	ImageGeneratePremiumFormatWebp ImageGeneratePremiumFormat = "webp"
+	ImageGeneratePremiumFormatPng  ImageGeneratePremiumFormat = "png"
+	ImageGeneratePremiumFormatJpeg ImageGeneratePremiumFormat = "jpeg"
+)
+
+func (v ImageGeneratePremiumFormat) known() bool {
+	switch v {
+	case ImageGeneratePremiumFormatWebp, ImageGeneratePremiumFormatPng, ImageGeneratePremiumFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGeneratePremiumAspectRatio string
+
+// The ImageGeneratePremiumAspectRatio values this SDK knows.
+const (
+	ImageGeneratePremiumAspectRatio11  ImageGeneratePremiumAspectRatio = "1:1"
+	ImageGeneratePremiumAspectRatio169 ImageGeneratePremiumAspectRatio = "16:9"
+	ImageGeneratePremiumAspectRatio916 ImageGeneratePremiumAspectRatio = "9:16"
+	ImageGeneratePremiumAspectRatio43  ImageGeneratePremiumAspectRatio = "4:3"
+	ImageGeneratePremiumAspectRatio34  ImageGeneratePremiumAspectRatio = "3:4"
+	ImageGeneratePremiumAspectRatio32  ImageGeneratePremiumAspectRatio = "3:2"
+	ImageGeneratePremiumAspectRatio23  ImageGeneratePremiumAspectRatio = "2:3"
+	ImageGeneratePremiumAspectRatio219 ImageGeneratePremiumAspectRatio = "21:9"
+)
+
+func (v ImageGeneratePremiumAspectRatio) known() bool {
+	switch v {
+	case ImageGeneratePremiumAspectRatio11, ImageGeneratePremiumAspectRatio169, ImageGeneratePremiumAspectRatio916, ImageGeneratePremiumAspectRatio43, ImageGeneratePremiumAspectRatio34, ImageGeneratePremiumAspectRatio32, ImageGeneratePremiumAspectRatio23, ImageGeneratePremiumAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGeneratePremiumParams are the params of an image.generate job.
@@ -2117,6 +2835,12 @@ type ImageGeneratePremiumParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGeneratePremiumFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGeneratePremiumAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "premium" with the fields.
@@ -2162,6 +2886,65 @@ func (v ImageGeneratePremiumParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateFlux2Klein4bFormat string
+
+// The ImageGenerateFlux2Klein4bFormat values this SDK knows.
+const (
+	ImageGenerateFlux2Klein4bFormatWebp ImageGenerateFlux2Klein4bFormat = "webp"
+	ImageGenerateFlux2Klein4bFormatPng  ImageGenerateFlux2Klein4bFormat = "png"
+	ImageGenerateFlux2Klein4bFormatJpeg ImageGenerateFlux2Klein4bFormat = "jpeg"
+)
+
+func (v ImageGenerateFlux2Klein4bFormat) known() bool {
+	switch v {
+	case ImageGenerateFlux2Klein4bFormatWebp, ImageGenerateFlux2Klein4bFormatPng, ImageGenerateFlux2Klein4bFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateFlux2Klein4bAspectRatio string
+
+// The ImageGenerateFlux2Klein4bAspectRatio values this SDK knows.
+const (
+	ImageGenerateFlux2Klein4bAspectRatio11  ImageGenerateFlux2Klein4bAspectRatio = "1:1"
+	ImageGenerateFlux2Klein4bAspectRatio169 ImageGenerateFlux2Klein4bAspectRatio = "16:9"
+	ImageGenerateFlux2Klein4bAspectRatio916 ImageGenerateFlux2Klein4bAspectRatio = "9:16"
+	ImageGenerateFlux2Klein4bAspectRatio43  ImageGenerateFlux2Klein4bAspectRatio = "4:3"
+	ImageGenerateFlux2Klein4bAspectRatio34  ImageGenerateFlux2Klein4bAspectRatio = "3:4"
+	ImageGenerateFlux2Klein4bAspectRatio32  ImageGenerateFlux2Klein4bAspectRatio = "3:2"
+	ImageGenerateFlux2Klein4bAspectRatio23  ImageGenerateFlux2Klein4bAspectRatio = "2:3"
+	ImageGenerateFlux2Klein4bAspectRatio219 ImageGenerateFlux2Klein4bAspectRatio = "21:9"
+)
+
+func (v ImageGenerateFlux2Klein4bAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateFlux2Klein4bAspectRatio11, ImageGenerateFlux2Klein4bAspectRatio169, ImageGenerateFlux2Klein4bAspectRatio916, ImageGenerateFlux2Klein4bAspectRatio43, ImageGenerateFlux2Klein4bAspectRatio34, ImageGenerateFlux2Klein4bAspectRatio32, ImageGenerateFlux2Klein4bAspectRatio23, ImageGenerateFlux2Klein4bAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateFlux2Klein4bParams are the params of an image.generate job.
@@ -2178,6 +2961,12 @@ type ImageGenerateFlux2Klein4bParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateFlux2Klein4bFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateFlux2Klein4bAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "flux-2-klein-4b" with the fields.
@@ -2223,6 +3012,65 @@ func (v ImageGenerateFlux2Klein4bParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateErnieImageTurboFormat string
+
+// The ImageGenerateErnieImageTurboFormat values this SDK knows.
+const (
+	ImageGenerateErnieImageTurboFormatWebp ImageGenerateErnieImageTurboFormat = "webp"
+	ImageGenerateErnieImageTurboFormatPng  ImageGenerateErnieImageTurboFormat = "png"
+	ImageGenerateErnieImageTurboFormatJpeg ImageGenerateErnieImageTurboFormat = "jpeg"
+)
+
+func (v ImageGenerateErnieImageTurboFormat) known() bool {
+	switch v {
+	case ImageGenerateErnieImageTurboFormatWebp, ImageGenerateErnieImageTurboFormatPng, ImageGenerateErnieImageTurboFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateErnieImageTurboAspectRatio string
+
+// The ImageGenerateErnieImageTurboAspectRatio values this SDK knows.
+const (
+	ImageGenerateErnieImageTurboAspectRatio11  ImageGenerateErnieImageTurboAspectRatio = "1:1"
+	ImageGenerateErnieImageTurboAspectRatio169 ImageGenerateErnieImageTurboAspectRatio = "16:9"
+	ImageGenerateErnieImageTurboAspectRatio916 ImageGenerateErnieImageTurboAspectRatio = "9:16"
+	ImageGenerateErnieImageTurboAspectRatio43  ImageGenerateErnieImageTurboAspectRatio = "4:3"
+	ImageGenerateErnieImageTurboAspectRatio34  ImageGenerateErnieImageTurboAspectRatio = "3:4"
+	ImageGenerateErnieImageTurboAspectRatio32  ImageGenerateErnieImageTurboAspectRatio = "3:2"
+	ImageGenerateErnieImageTurboAspectRatio23  ImageGenerateErnieImageTurboAspectRatio = "2:3"
+	ImageGenerateErnieImageTurboAspectRatio219 ImageGenerateErnieImageTurboAspectRatio = "21:9"
+)
+
+func (v ImageGenerateErnieImageTurboAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateErnieImageTurboAspectRatio11, ImageGenerateErnieImageTurboAspectRatio169, ImageGenerateErnieImageTurboAspectRatio916, ImageGenerateErnieImageTurboAspectRatio43, ImageGenerateErnieImageTurboAspectRatio34, ImageGenerateErnieImageTurboAspectRatio32, ImageGenerateErnieImageTurboAspectRatio23, ImageGenerateErnieImageTurboAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateErnieImageTurboParams are the params of an image.generate job.
@@ -2239,6 +3087,12 @@ type ImageGenerateErnieImageTurboParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateErnieImageTurboFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateErnieImageTurboAspectRatio `json:"aspectRatio,omitempty"`
 }
 
 // MarshalJSON sends model "ernie-image-turbo" with the fields.
@@ -2284,6 +3138,65 @@ func (v ImageGenerateErnieImageTurboParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateZImageTurboFormat string
+
+// The ImageGenerateZImageTurboFormat values this SDK knows.
+const (
+	ImageGenerateZImageTurboFormatWebp ImageGenerateZImageTurboFormat = "webp"
+	ImageGenerateZImageTurboFormatPng  ImageGenerateZImageTurboFormat = "png"
+	ImageGenerateZImageTurboFormatJpeg ImageGenerateZImageTurboFormat = "jpeg"
+)
+
+func (v ImageGenerateZImageTurboFormat) known() bool {
+	switch v {
+	case ImageGenerateZImageTurboFormatWebp, ImageGenerateZImageTurboFormatPng, ImageGenerateZImageTurboFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateZImageTurboAspectRatio string
+
+// The ImageGenerateZImageTurboAspectRatio values this SDK knows.
+const (
+	ImageGenerateZImageTurboAspectRatio11  ImageGenerateZImageTurboAspectRatio = "1:1"
+	ImageGenerateZImageTurboAspectRatio169 ImageGenerateZImageTurboAspectRatio = "16:9"
+	ImageGenerateZImageTurboAspectRatio916 ImageGenerateZImageTurboAspectRatio = "9:16"
+	ImageGenerateZImageTurboAspectRatio43  ImageGenerateZImageTurboAspectRatio = "4:3"
+	ImageGenerateZImageTurboAspectRatio34  ImageGenerateZImageTurboAspectRatio = "3:4"
+	ImageGenerateZImageTurboAspectRatio32  ImageGenerateZImageTurboAspectRatio = "3:2"
+	ImageGenerateZImageTurboAspectRatio23  ImageGenerateZImageTurboAspectRatio = "2:3"
+	ImageGenerateZImageTurboAspectRatio219 ImageGenerateZImageTurboAspectRatio = "21:9"
+)
+
+func (v ImageGenerateZImageTurboAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateZImageTurboAspectRatio11, ImageGenerateZImageTurboAspectRatio169, ImageGenerateZImageTurboAspectRatio916, ImageGenerateZImageTurboAspectRatio43, ImageGenerateZImageTurboAspectRatio34, ImageGenerateZImageTurboAspectRatio32, ImageGenerateZImageTurboAspectRatio23, ImageGenerateZImageTurboAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateZImageTurboParams are the params of an image.generate job.
@@ -2300,6 +3213,12 @@ type ImageGenerateZImageTurboParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateZImageTurboFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateZImageTurboAspectRatio `json:"aspectRatio,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
 	Steps *int64 `json:"steps,omitempty"`
 }
@@ -2347,6 +3266,20 @@ func (v ImageGenerateZImageTurboParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
 	if v.Steps != nil {
 		if float64(*v.Steps) < 8 {
 			c.fail(join(path, "steps"), "must be at least 8")
@@ -2355,6 +3288,51 @@ func (v ImageGenerateZImageTurboParams) validate(c *check, path string) {
 			c.fail(join(path, "steps"), "must be at most 12")
 		}
 	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateQwenImage2512Format string
+
+// The ImageGenerateQwenImage2512Format values this SDK knows.
+const (
+	ImageGenerateQwenImage2512FormatWebp ImageGenerateQwenImage2512Format = "webp"
+	ImageGenerateQwenImage2512FormatPng  ImageGenerateQwenImage2512Format = "png"
+	ImageGenerateQwenImage2512FormatJpeg ImageGenerateQwenImage2512Format = "jpeg"
+)
+
+func (v ImageGenerateQwenImage2512Format) known() bool {
+	switch v {
+	case ImageGenerateQwenImage2512FormatWebp, ImageGenerateQwenImage2512FormatPng, ImageGenerateQwenImage2512FormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateQwenImage2512AspectRatio string
+
+// The ImageGenerateQwenImage2512AspectRatio values this SDK knows.
+const (
+	ImageGenerateQwenImage2512AspectRatio11  ImageGenerateQwenImage2512AspectRatio = "1:1"
+	ImageGenerateQwenImage2512AspectRatio169 ImageGenerateQwenImage2512AspectRatio = "16:9"
+	ImageGenerateQwenImage2512AspectRatio916 ImageGenerateQwenImage2512AspectRatio = "9:16"
+	ImageGenerateQwenImage2512AspectRatio43  ImageGenerateQwenImage2512AspectRatio = "4:3"
+	ImageGenerateQwenImage2512AspectRatio34  ImageGenerateQwenImage2512AspectRatio = "3:4"
+	ImageGenerateQwenImage2512AspectRatio32  ImageGenerateQwenImage2512AspectRatio = "3:2"
+	ImageGenerateQwenImage2512AspectRatio23  ImageGenerateQwenImage2512AspectRatio = "2:3"
+	ImageGenerateQwenImage2512AspectRatio219 ImageGenerateQwenImage2512AspectRatio = "21:9"
+)
+
+func (v ImageGenerateQwenImage2512AspectRatio) known() bool {
+	switch v {
+	case ImageGenerateQwenImage2512AspectRatio11, ImageGenerateQwenImage2512AspectRatio169, ImageGenerateQwenImage2512AspectRatio916, ImageGenerateQwenImage2512AspectRatio43, ImageGenerateQwenImage2512AspectRatio34, ImageGenerateQwenImage2512AspectRatio32, ImageGenerateQwenImage2512AspectRatio23, ImageGenerateQwenImage2512AspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateQwenImage2512Params are the params of an image.generate job.
@@ -2371,6 +3349,12 @@ type ImageGenerateQwenImage2512Params struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateQwenImage2512Format `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateQwenImage2512AspectRatio `json:"aspectRatio,omitempty"`
 	// What to keep out of the image.
 	NegativePrompt string `json:"negativePrompt,omitempty"`
 	// How strictly to follow the prompt. Higher is stricter.
@@ -2422,6 +3406,20 @@ func (v ImageGenerateQwenImage2512Params) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
 	if v.NegativePrompt != "" {
 		if utf8.RuneCountInString(string(v.NegativePrompt)) > 1000 {
 			c.fail(join(path, "negativePrompt"), "must be at most 1000 characters")
@@ -2445,6 +3443,204 @@ func (v ImageGenerateQwenImage2512Params) validate(c *check, path string) {
 	}
 }
 
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateQwenImage2512Bf16Format string
+
+// The ImageGenerateQwenImage2512Bf16Format values this SDK knows.
+const (
+	ImageGenerateQwenImage2512Bf16FormatWebp ImageGenerateQwenImage2512Bf16Format = "webp"
+	ImageGenerateQwenImage2512Bf16FormatPng  ImageGenerateQwenImage2512Bf16Format = "png"
+	ImageGenerateQwenImage2512Bf16FormatJpeg ImageGenerateQwenImage2512Bf16Format = "jpeg"
+)
+
+func (v ImageGenerateQwenImage2512Bf16Format) known() bool {
+	switch v {
+	case ImageGenerateQwenImage2512Bf16FormatWebp, ImageGenerateQwenImage2512Bf16FormatPng, ImageGenerateQwenImage2512Bf16FormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateQwenImage2512Bf16AspectRatio string
+
+// The ImageGenerateQwenImage2512Bf16AspectRatio values this SDK knows.
+const (
+	ImageGenerateQwenImage2512Bf16AspectRatio11  ImageGenerateQwenImage2512Bf16AspectRatio = "1:1"
+	ImageGenerateQwenImage2512Bf16AspectRatio169 ImageGenerateQwenImage2512Bf16AspectRatio = "16:9"
+	ImageGenerateQwenImage2512Bf16AspectRatio916 ImageGenerateQwenImage2512Bf16AspectRatio = "9:16"
+	ImageGenerateQwenImage2512Bf16AspectRatio43  ImageGenerateQwenImage2512Bf16AspectRatio = "4:3"
+	ImageGenerateQwenImage2512Bf16AspectRatio34  ImageGenerateQwenImage2512Bf16AspectRatio = "3:4"
+	ImageGenerateQwenImage2512Bf16AspectRatio32  ImageGenerateQwenImage2512Bf16AspectRatio = "3:2"
+	ImageGenerateQwenImage2512Bf16AspectRatio23  ImageGenerateQwenImage2512Bf16AspectRatio = "2:3"
+	ImageGenerateQwenImage2512Bf16AspectRatio219 ImageGenerateQwenImage2512Bf16AspectRatio = "21:9"
+)
+
+func (v ImageGenerateQwenImage2512Bf16AspectRatio) known() bool {
+	switch v {
+	case ImageGenerateQwenImage2512Bf16AspectRatio11, ImageGenerateQwenImage2512Bf16AspectRatio169, ImageGenerateQwenImage2512Bf16AspectRatio916, ImageGenerateQwenImage2512Bf16AspectRatio43, ImageGenerateQwenImage2512Bf16AspectRatio34, ImageGenerateQwenImage2512Bf16AspectRatio32, ImageGenerateQwenImage2512Bf16AspectRatio23, ImageGenerateQwenImage2512Bf16AspectRatio219:
+		return true
+	}
+	return false
+}
+
+// ImageGenerateQwenImage2512Bf16Params are the params of an image.generate job.
+//
+// It sends model "qwen-image-2512-bf16".
+type ImageGenerateQwenImage2512Bf16Params struct {
+	// What you want. For image.edit, describe the change to make. Plain language, no special syntax.
+	Prompt string `json:"prompt,omitempty"`
+	// Requested output width in pixels. Snapped to what the model can render.
+	Width *int64 `json:"width,omitempty"`
+	// Requested output height in pixels. Snapped to what the model can render.
+	Height *int64 `json:"height,omitempty"`
+	// Fixed seed for a reproducible result. The seed used is echoed back.
+	Seed *int64 `json:"seed,omitempty"`
+	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateQwenImage2512Bf16Format `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateQwenImage2512Bf16AspectRatio `json:"aspectRatio,omitempty"`
+	// What to keep out of the image.
+	NegativePrompt string `json:"negativePrompt,omitempty"`
+	// How strictly to follow the prompt. Higher is stricter.
+	Guidance *float64 `json:"guidance,omitempty"`
+	// Denoise steps. More steps means more detail and more time.
+	Steps *int64 `json:"steps,omitempty"`
+}
+
+// MarshalJSON sends model "qwen-image-2512-bf16" with the fields.
+func (v ImageGenerateQwenImage2512Bf16Params) MarshalJSON() ([]byte, error) {
+	type plain ImageGenerateQwenImage2512Bf16Params
+	return marshalWith(plain(v), "model", "qwen-image-2512-bf16")
+}
+
+// JobType returns JobTypeImageGenerate.
+func (ImageGenerateQwenImage2512Bf16Params) JobType() JobType { return JobTypeImageGenerate }
+
+// Validate checks the params against the job type's schema without sending anything.
+// It returns an *Error with code INVALID_ARGUMENT listing each problem.
+func (v ImageGenerateQwenImage2512Bf16Params) Validate() error {
+	var c check
+	v.validate(&c, "")
+	return c.err()
+}
+
+func (ImageGenerateQwenImage2512Bf16Params) isJobParams() {}
+
+func (v ImageGenerateQwenImage2512Bf16Params) validate(c *check, path string) {
+	if v.Prompt == "" {
+		c.fail(join(path, "prompt"), "is required")
+	} else {
+		if utf8.RuneCountInString(string(v.Prompt)) > 4000 {
+			c.fail(join(path, "prompt"), "must be at most 4000 characters")
+		}
+	}
+	if v.Width != nil {
+		if float64(*v.Width) <= 0 {
+			c.fail(join(path, "width"), "must be more than 0")
+		}
+		if float64(*v.Width) > 4096 {
+			c.fail(join(path, "width"), "must be at most 4096")
+		}
+	}
+	if v.Height != nil {
+		if float64(*v.Height) <= 0 {
+			c.fail(join(path, "height"), "must be more than 0")
+		}
+		if float64(*v.Height) > 4096 {
+			c.fail(join(path, "height"), "must be at most 4096")
+		}
+	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
+	if v.NegativePrompt != "" {
+		if utf8.RuneCountInString(string(v.NegativePrompt)) > 1000 {
+			c.fail(join(path, "negativePrompt"), "must be at most 1000 characters")
+		}
+	}
+	if v.Guidance != nil {
+		if float64(*v.Guidance) < 1 {
+			c.fail(join(path, "guidance"), "must be at least 1")
+		}
+		if float64(*v.Guidance) > 10 {
+			c.fail(join(path, "guidance"), "must be at most 10")
+		}
+	}
+	if v.Steps != nil {
+		if float64(*v.Steps) < 20 {
+			c.fail(join(path, "steps"), "must be at least 20")
+		}
+		if float64(*v.Steps) > 50 {
+			c.fail(join(path, "steps"), "must be at most 50")
+		}
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateQwenImage2512LightningFormat string
+
+// The ImageGenerateQwenImage2512LightningFormat values this SDK knows.
+const (
+	ImageGenerateQwenImage2512LightningFormatWebp ImageGenerateQwenImage2512LightningFormat = "webp"
+	ImageGenerateQwenImage2512LightningFormatPng  ImageGenerateQwenImage2512LightningFormat = "png"
+	ImageGenerateQwenImage2512LightningFormatJpeg ImageGenerateQwenImage2512LightningFormat = "jpeg"
+)
+
+func (v ImageGenerateQwenImage2512LightningFormat) known() bool {
+	switch v {
+	case ImageGenerateQwenImage2512LightningFormatWebp, ImageGenerateQwenImage2512LightningFormatPng, ImageGenerateQwenImage2512LightningFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateQwenImage2512LightningAspectRatio string
+
+// The ImageGenerateQwenImage2512LightningAspectRatio values this SDK knows.
+const (
+	ImageGenerateQwenImage2512LightningAspectRatio11  ImageGenerateQwenImage2512LightningAspectRatio = "1:1"
+	ImageGenerateQwenImage2512LightningAspectRatio169 ImageGenerateQwenImage2512LightningAspectRatio = "16:9"
+	ImageGenerateQwenImage2512LightningAspectRatio916 ImageGenerateQwenImage2512LightningAspectRatio = "9:16"
+	ImageGenerateQwenImage2512LightningAspectRatio43  ImageGenerateQwenImage2512LightningAspectRatio = "4:3"
+	ImageGenerateQwenImage2512LightningAspectRatio34  ImageGenerateQwenImage2512LightningAspectRatio = "3:4"
+	ImageGenerateQwenImage2512LightningAspectRatio32  ImageGenerateQwenImage2512LightningAspectRatio = "3:2"
+	ImageGenerateQwenImage2512LightningAspectRatio23  ImageGenerateQwenImage2512LightningAspectRatio = "2:3"
+	ImageGenerateQwenImage2512LightningAspectRatio219 ImageGenerateQwenImage2512LightningAspectRatio = "21:9"
+)
+
+func (v ImageGenerateQwenImage2512LightningAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateQwenImage2512LightningAspectRatio11, ImageGenerateQwenImage2512LightningAspectRatio169, ImageGenerateQwenImage2512LightningAspectRatio916, ImageGenerateQwenImage2512LightningAspectRatio43, ImageGenerateQwenImage2512LightningAspectRatio34, ImageGenerateQwenImage2512LightningAspectRatio32, ImageGenerateQwenImage2512LightningAspectRatio23, ImageGenerateQwenImage2512LightningAspectRatio219:
+		return true
+	}
+	return false
+}
+
 // ImageGenerateQwenImage2512LightningParams are the params of an image.generate job.
 //
 // It sends model "qwen-image-2512-lightning".
@@ -2459,6 +3655,12 @@ type ImageGenerateQwenImage2512LightningParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateQwenImage2512LightningFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateQwenImage2512LightningAspectRatio `json:"aspectRatio,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
 	Steps *int64 `json:"steps,omitempty"`
 }
@@ -2506,6 +3708,20 @@ func (v ImageGenerateQwenImage2512LightningParams) validate(c *check, path strin
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
 	if v.Steps != nil {
 		if float64(*v.Steps) < 4 {
 			c.fail(join(path, "steps"), "must be at least 4")
@@ -2514,6 +3730,51 @@ func (v ImageGenerateQwenImage2512LightningParams) validate(c *check, path strin
 			c.fail(join(path, "steps"), "must be at most 8")
 		}
 	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateFlux2DevFormat string
+
+// The ImageGenerateFlux2DevFormat values this SDK knows.
+const (
+	ImageGenerateFlux2DevFormatWebp ImageGenerateFlux2DevFormat = "webp"
+	ImageGenerateFlux2DevFormatPng  ImageGenerateFlux2DevFormat = "png"
+	ImageGenerateFlux2DevFormatJpeg ImageGenerateFlux2DevFormat = "jpeg"
+)
+
+func (v ImageGenerateFlux2DevFormat) known() bool {
+	switch v {
+	case ImageGenerateFlux2DevFormatWebp, ImageGenerateFlux2DevFormatPng, ImageGenerateFlux2DevFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateFlux2DevAspectRatio string
+
+// The ImageGenerateFlux2DevAspectRatio values this SDK knows.
+const (
+	ImageGenerateFlux2DevAspectRatio11  ImageGenerateFlux2DevAspectRatio = "1:1"
+	ImageGenerateFlux2DevAspectRatio169 ImageGenerateFlux2DevAspectRatio = "16:9"
+	ImageGenerateFlux2DevAspectRatio916 ImageGenerateFlux2DevAspectRatio = "9:16"
+	ImageGenerateFlux2DevAspectRatio43  ImageGenerateFlux2DevAspectRatio = "4:3"
+	ImageGenerateFlux2DevAspectRatio34  ImageGenerateFlux2DevAspectRatio = "3:4"
+	ImageGenerateFlux2DevAspectRatio32  ImageGenerateFlux2DevAspectRatio = "3:2"
+	ImageGenerateFlux2DevAspectRatio23  ImageGenerateFlux2DevAspectRatio = "2:3"
+	ImageGenerateFlux2DevAspectRatio219 ImageGenerateFlux2DevAspectRatio = "21:9"
+)
+
+func (v ImageGenerateFlux2DevAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateFlux2DevAspectRatio11, ImageGenerateFlux2DevAspectRatio169, ImageGenerateFlux2DevAspectRatio916, ImageGenerateFlux2DevAspectRatio43, ImageGenerateFlux2DevAspectRatio34, ImageGenerateFlux2DevAspectRatio32, ImageGenerateFlux2DevAspectRatio23, ImageGenerateFlux2DevAspectRatio219:
+		return true
+	}
+	return false
 }
 
 // ImageGenerateFlux2DevParams are the params of an image.generate job.
@@ -2530,6 +3791,12 @@ type ImageGenerateFlux2DevParams struct {
 	Seed *int64 `json:"seed,omitempty"`
 	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
 	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateFlux2DevFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateFlux2DevAspectRatio `json:"aspectRatio,omitempty"`
 	// How strictly to follow the prompt. Higher is stricter.
 	Guidance *float64 `json:"guidance,omitempty"`
 	// Denoise steps. More steps means more detail and more time.
@@ -2579,6 +3846,20 @@ func (v ImageGenerateFlux2DevParams) validate(c *check, path string) {
 			c.fail(join(path, "height"), "must be at most 4096")
 		}
 	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
+	}
 	if v.Guidance != nil {
 		if float64(*v.Guidance) < 1 {
 			c.fail(join(path, "guidance"), "must be at least 1")
@@ -2594,6 +3875,132 @@ func (v ImageGenerateFlux2DevParams) validate(c *check, path string) {
 		if float64(*v.Steps) > 50 {
 			c.fail(join(path, "steps"), "must be at most 50")
 		}
+	}
+}
+
+// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateMingImage02DesignFormat string
+
+// The ImageGenerateMingImage02DesignFormat values this SDK knows.
+const (
+	ImageGenerateMingImage02DesignFormatWebp ImageGenerateMingImage02DesignFormat = "webp"
+	ImageGenerateMingImage02DesignFormatPng  ImageGenerateMingImage02DesignFormat = "png"
+	ImageGenerateMingImage02DesignFormatJpeg ImageGenerateMingImage02DesignFormat = "jpeg"
+)
+
+func (v ImageGenerateMingImage02DesignFormat) known() bool {
+	switch v {
+	case ImageGenerateMingImage02DesignFormatWebp, ImageGenerateMingImage02DesignFormatPng, ImageGenerateMingImage02DesignFormatJpeg:
+		return true
+	}
+	return false
+}
+
+// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+//
+// Validate refuses a value outside the list below.
+type ImageGenerateMingImage02DesignAspectRatio string
+
+// The ImageGenerateMingImage02DesignAspectRatio values this SDK knows.
+const (
+	ImageGenerateMingImage02DesignAspectRatio11  ImageGenerateMingImage02DesignAspectRatio = "1:1"
+	ImageGenerateMingImage02DesignAspectRatio169 ImageGenerateMingImage02DesignAspectRatio = "16:9"
+	ImageGenerateMingImage02DesignAspectRatio916 ImageGenerateMingImage02DesignAspectRatio = "9:16"
+	ImageGenerateMingImage02DesignAspectRatio43  ImageGenerateMingImage02DesignAspectRatio = "4:3"
+	ImageGenerateMingImage02DesignAspectRatio34  ImageGenerateMingImage02DesignAspectRatio = "3:4"
+	ImageGenerateMingImage02DesignAspectRatio32  ImageGenerateMingImage02DesignAspectRatio = "3:2"
+	ImageGenerateMingImage02DesignAspectRatio23  ImageGenerateMingImage02DesignAspectRatio = "2:3"
+	ImageGenerateMingImage02DesignAspectRatio219 ImageGenerateMingImage02DesignAspectRatio = "21:9"
+)
+
+func (v ImageGenerateMingImage02DesignAspectRatio) known() bool {
+	switch v {
+	case ImageGenerateMingImage02DesignAspectRatio11, ImageGenerateMingImage02DesignAspectRatio169, ImageGenerateMingImage02DesignAspectRatio916, ImageGenerateMingImage02DesignAspectRatio43, ImageGenerateMingImage02DesignAspectRatio34, ImageGenerateMingImage02DesignAspectRatio32, ImageGenerateMingImage02DesignAspectRatio23, ImageGenerateMingImage02DesignAspectRatio219:
+		return true
+	}
+	return false
+}
+
+// ImageGenerateMingImage02DesignParams are the params of an image.generate job.
+//
+// It sends model "ming-image-0.2-design".
+type ImageGenerateMingImage02DesignParams struct {
+	// What you want. For image.edit, describe the change to make. Plain language, no special syntax.
+	Prompt string `json:"prompt,omitempty"`
+	// Requested output width in pixels. Snapped to what the model can render.
+	Width *int64 `json:"width,omitempty"`
+	// Requested output height in pixels. Snapped to what the model can render.
+	Height *int64 `json:"height,omitempty"`
+	// Fixed seed for a reproducible result. The seed used is echoed back.
+	Seed *int64 `json:"seed,omitempty"`
+	// Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+	EnhancePrompt *bool `json:"enhancePrompt,omitempty"`
+	// How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+	Count *int64 `json:"count,omitempty"`
+	// File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+	Format ImageGenerateMingImage02DesignFormat `json:"format,omitempty"`
+	// Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
+	AspectRatio ImageGenerateMingImage02DesignAspectRatio `json:"aspectRatio,omitempty"`
+}
+
+// MarshalJSON sends model "ming-image-0.2-design" with the fields.
+func (v ImageGenerateMingImage02DesignParams) MarshalJSON() ([]byte, error) {
+	type plain ImageGenerateMingImage02DesignParams
+	return marshalWith(plain(v), "model", "ming-image-0.2-design")
+}
+
+// JobType returns JobTypeImageGenerate.
+func (ImageGenerateMingImage02DesignParams) JobType() JobType { return JobTypeImageGenerate }
+
+// Validate checks the params against the job type's schema without sending anything.
+// It returns an *Error with code INVALID_ARGUMENT listing each problem.
+func (v ImageGenerateMingImage02DesignParams) Validate() error {
+	var c check
+	v.validate(&c, "")
+	return c.err()
+}
+
+func (ImageGenerateMingImage02DesignParams) isJobParams() {}
+
+func (v ImageGenerateMingImage02DesignParams) validate(c *check, path string) {
+	if v.Prompt == "" {
+		c.fail(join(path, "prompt"), "is required")
+	} else {
+		if utf8.RuneCountInString(string(v.Prompt)) > 4000 {
+			c.fail(join(path, "prompt"), "must be at most 4000 characters")
+		}
+	}
+	if v.Width != nil {
+		if float64(*v.Width) <= 0 {
+			c.fail(join(path, "width"), "must be more than 0")
+		}
+		if float64(*v.Width) > 4096 {
+			c.fail(join(path, "width"), "must be at most 4096")
+		}
+	}
+	if v.Height != nil {
+		if float64(*v.Height) <= 0 {
+			c.fail(join(path, "height"), "must be more than 0")
+		}
+		if float64(*v.Height) > 4096 {
+			c.fail(join(path, "height"), "must be at most 4096")
+		}
+	}
+	if v.Count != nil {
+		if float64(*v.Count) < 1 {
+			c.fail(join(path, "count"), "must be at least 1")
+		}
+		if float64(*v.Count) > 10 {
+			c.fail(join(path, "count"), "must be at most 10")
+		}
+	}
+	if v.Format != "" && !v.Format.known() {
+		c.fail(join(path, "format"), "is not one of the known values")
+	}
+	if v.AspectRatio != "" && !v.AspectRatio.known() {
+		c.fail(join(path, "aspectRatio"), "is not one of the known values")
 	}
 }
 
@@ -4371,6 +5778,8 @@ type Transaction struct {
 	BalanceAfter float64 `json:"balanceAfter"`
 	// How a credit purchase was paid, such as "Visa ending 4242"; null for other entries and for older purchases
 	PaymentMethod string `json:"paymentMethod"`
+	// The integration that made a usage_charge entry; null for other entries
+	Client string `json:"client"`
 	// Unix timestamp in milliseconds
 	CreatedAt UnixMillis `json:"createdAt"`
 }
